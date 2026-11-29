@@ -1,0 +1,91 @@
+---
+import { weeklyHours } from '~/entities/opening/weekly-hours'
+---
+
+<header class="pill">
+  <span class="logo">sc</span>
+  <p class="status" data-status>
+    <span class="dot" aria-hidden="true"></span>
+    <span data-label>{weeklyHours()}</span>
+  </p>
+</header>
+
+<script src="./status-pill.ts"></script>
+
+<style>
+  .pill {
+    position: fixed;
+    top: calc(env(safe-area-inset-top) + var(--frame-inset) + 12px);
+    left: 50%;
+    translate: -50% 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border: 1px solid var(--glass-edge);
+    border-radius: 999px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    white-space: nowrap;
+  }
+
+  .logo {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    font: italic 500 17px/1 var(--serif);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .dot {
+    display: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--state);
+    animation: ping 2s infinite;
+  }
+
+  [data-state='open'] {
+    --state: var(--open);
+  }
+
+  [data-state='closed'] {
+    --state: var(--closed);
+  }
+
+  [data-state] .dot {
+    display: block;
+  }
+
+  @keyframes ping {
+    0% {
+      box-shadow: 0 0 0 0 var(--state);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 7px transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none;
+    }
+  }
+</style>
