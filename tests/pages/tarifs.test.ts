@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { experimental_AstroContainer } from 'astro/container'
 import { expect, test } from 'vitest'
 import Tarifs from '~/pages/tarifs.astro'
@@ -24,9 +25,22 @@ test('TarifsShowEveryAmount', async () => {
 
 test('TarifsTableIsAccessible', async () => {
   const html = await page()
-  expect(html).toContain('<caption')
+  expect(html).toMatch(/<div[^>]*tabindex="0"[^>]*role="region"[^>]*aria-labelledby="price-caption"/)
+  expect(html).toMatch(/<caption[^>]*id="price-caption"/)
   expect(html).toContain('scope="col"')
   expect(html).toContain('scope="row"')
+})
+
+test('TarifsCellsCarryTheirLengthLabel', async () => {
+  const html = await page()
+  expect(html).toMatch(/<td[^>]*style="--label: &quot;Courts&quot;"[^>]*>19\u00a0€<\/td>/)
+  expect(html).toMatch(/<td[^>]*style="--label: &quot;Longs&quot;"[^>]*>82\u00a0€<\/td>/)
+})
+
+test('TarifsTableStacksInNarrowContainer', () => {
+  const table = readFileSync('src/widgets/price-table/PriceTable.astro', 'utf8')
+  expect(table).toMatch(/container-type: inline-size;/)
+  expect(table).toMatch(/@container \(width < 36rem\) \{[^@]*thead \{\s*display: none;[^@]*td::before \{\s*content: var\(--label\);/)
 })
 
 test('TarifsStatesBookingOnly', async () => {
