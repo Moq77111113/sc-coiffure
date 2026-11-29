@@ -1,6 +1,6 @@
 import { PerspectiveCamera, Scene } from 'three'
-import { ambianceAt, type Ambiance } from '~/entities/ambiance/ambiance'
 import { blendLooks, looks, type Blend, type Look } from '~/entities/look/look'
+import { followAmbiance } from '~/widgets/stage/follow-ambiance'
 import { playStage, type Shot, type Stage } from '~/widgets/stage/renderer'
 import { createSky, fitSky, paintSky } from '~/widgets/stage/sky'
 import { approach } from './approach'
@@ -68,14 +68,6 @@ function blendAt(step: number): { blend: Blend; share: number } {
   const to = Math.min(all.length - 1, from + 1)
   const share = ease(step - from)
   return { blend: blendLooks(all[from] as Look, all[to] as Look, share), share }
-}
-
-function followAmbiance(): () => Ambiance {
-  let ambiance = ambianceAt(location.search, new Date())
-  document.addEventListener('ambiance', (event) => {
-    ambiance = (event as CustomEvent<Ambiance>).detail
-  })
-  return () => ambiance
 }
 
 function pointer(): Pointer {

@@ -1,0 +1,75 @@
+<section id="port" aria-label="Le salon sur le port">
+  <div class="stage">
+    <img
+      src="/port.webp"
+      alt="Maquette du port de La Seyne, le salon au 5 avenue Garibaldi"
+      width="780"
+      height="1688"
+      loading="lazy"
+    />
+    <div class="mount"></div>
+    <p class="credit"><a lang="en" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+  </div>
+  <div class="overlay">
+    <slot />
+  </div>
+</section>
+
+<script>
+  import '~/widgets/port-map/port-map'
+</script>
+
+<style>
+  section {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    background: var(--sand);
+  }
+
+  img,
+  .mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+  }
+
+  .credit {
+    position: absolute;
+    right: var(--gutter);
+    bottom: calc(env(safe-area-inset-bottom) + var(--frame-inset) + 84px);
+    margin: 0;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--glass);
+    font-size: 0.8125rem;
+  }
+
+  .overlay {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 250svh;
+    margin-block-start: -100svh;
+    padding: 0 var(--gutter) calc(var(--bar-clearance) + 2rem);
+    pointer-events: none;
+  }
+
+  .overlay > :global(*) {
+    width: 100%;
+    max-width: var(--column);
+    margin-inline: auto;
+    pointer-events: auto;
+  }
+</style>

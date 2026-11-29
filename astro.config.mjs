@@ -6,6 +6,6 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [sitemap()],
-  // kB, fits the lazy three.js chunk of the experience lock
-  vite: { build: { chunkSizeWarningLimit: 560 } },
+  // kB, fits the lazy three.js chunk shared by the lock and the port
+  vite: { build: { chunkSizeWarningLimit: 600 } },
 })

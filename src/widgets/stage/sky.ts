@@ -1,4 +1,5 @@
 import { Mesh, PlaneGeometry, ShaderMaterial, Vector2, Vector3 } from 'three'
+import { caustic } from './caustic'
 
 export type Sky = { mesh: Mesh; uniforms: ReturnType<typeof skyUniforms> }
 
@@ -13,16 +14,14 @@ const fragmentShader = `
   uniform float uTime, uDark;
   uniform vec3 uTone;
   uniform vec2 uRes;
+  ${caustic}
   void main() {
     vec2 uv = gl_FragCoord.xy / uRes;
     vec2 p = uv * vec2(uRes.x / uRes.y, 1.0);
-    vec2 q = p * 2.2;
-    float t = uTime * 0.3;
-    for (int k = 0; k < 4; k++) q += 0.42 * vec2(sin(q.y * 1.3 + t + float(k) * 1.7), cos(q.x * 1.1 - t * 1.2 + float(k) * 2.3));
-    float caustic = pow(1.0 - abs(sin(q.x) * sin(q.y)), 9.0);
+    float ripple = caustic(p * 2.2, uTime * 0.3);
     float glow = max(0.0, 1.0 - length((uv - vec2(0.5, 0.52)) * vec2(1.0, 0.8)) * 1.5);
-    vec3 day = uTone * mix(0.86, 1.06, uv.y) + vec3(1.0, 0.96, 0.88) * caustic * 0.22 * smoothstep(-0.1, 1.0, uv.y) + 0.1 * glow;
-    vec3 night = vec3(0.075, 0.05, 0.05) + uTone * 0.42 * pow(glow, 1.4) + uTone * caustic * 0.035 * glow;
+    vec3 day = uTone * mix(0.86, 1.06, uv.y) + vec3(1.0, 0.96, 0.88) * ripple * 0.22 * smoothstep(-0.1, 1.0, uv.y) + 0.1 * glow;
+    vec3 night = vec3(0.075, 0.05, 0.05) + uTone * 0.42 * pow(glow, 1.4) + uTone * ripple * 0.035 * glow;
     night += (fract(sin(dot(uv * 900.0, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.012;
     gl_FragColor = vec4(mix(day, night, uDark), 1.0);
   }`

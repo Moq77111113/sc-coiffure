@@ -26,6 +26,15 @@ const { address, phone, phoneLink } = salon()
     border: 1px solid var(--glass-edge);
     border-radius: 24px;
     background: var(--glass);
+    box-shadow: var(--lift);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .card {
+      background: var(--cream);
+    }
   }
 
   address {

@@ -4,6 +4,7 @@ import BackstageSection from '~/widgets/backstage/BackstageSection.astro'
 import BrandList from '~/widgets/brands/BrandList.astro'
 import Cover from '~/widgets/cover/Cover.astro'
 import Experience from '~/widgets/experience/Experience.astro'
+import PortMap from '~/widgets/port-map/PortMap.astro'
 import ServiceList from '~/widgets/services/ServiceList.astro'
 import TeamSection from '~/widgets/team/TeamSection.astro'
 import VisitSection from '~/widgets/visit/VisitSection.astro'
@@ -20,5 +21,7 @@ import VisitSection from '~/widgets/visit/VisitSection.astro'
   <BrandList />
   <BackstageSection />
   <TeamSection />
-  <VisitSection />
+  <PortMap>
+    <VisitSection />
+  </PortMap>
 </Page>

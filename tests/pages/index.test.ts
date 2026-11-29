@@ -139,6 +139,27 @@ test('IndexLinksInstagramBackstage', async () => {
   expect(html).toMatch(/<a[^>]*href="https:\/\/www\.instagram\.com\/sccoiffure83\/"[^>]*>Suivre @sccoiffure83<\/a>/)
 })
 
+function portMap(html: string): string {
+  return html.match(/<section[^>]*id="port".*?<\/section>/s)?.[0] ?? ''
+}
+
+test('PortMapCreditsOpenStreetMap', async () => {
+  const html = portMap(await page())
+  expect(html).toMatch(/<a[^>]*href="https:\/\/www\.openstreetmap\.org\/copyright"[^>]*>© OpenStreetMap contributors<\/a>/)
+})
+
+test('PortMapKeepsVisitCard', async () => {
+  const html = portMap(await page())
+  expect(html).toContain('aria-labelledby="visit"')
+  expect(html).toContain('5 Av. Garibaldi')
+  expect(html).toMatch(/<a[^>]*href="tel:\+33988048576"[^>]*>09 88 04 85 76<\/a>/)
+})
+
+test('PortMapShowsStillWithAlt', async () => {
+  const html = portMap(await page())
+  expect(html).toMatch(/<img[^>]*src="\/port\.webp"[^>]*alt="Maquette du port de La Seyne, le salon au 5 avenue Garibaldi"/)
+})
+
 test('IndexShowsVisitDetails', async () => {
   const html = visit(await page())
   expect(html).toContain('5 Av. Garibaldi')
