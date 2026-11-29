@@ -119,7 +119,30 @@ test('PageStartsInDayAmbiance', async () => {
   expect(await page()).toMatch(/<html lang="fr" data-ambiance="day"/)
 })
 
-test('NightAmbianceTurnsInkIntoCreamText', () => {
+function nightTokens(): string {
   const css = readFileSync('src/app/style/tokens.css', 'utf8')
-  expect(css).toMatch(/:root\[data-ambiance='night'\]\s*\{[^}]*--ink: #efe8df;[^}]*--sand: #16110e;[^}]*--glass: rgb\(22 17 14/)
+  return css.match(/:root\[data-ambiance='night'\]\s*\{([^}]*)\}/)?.[1] ?? ''
+}
+
+test('NightAmbianceTurnsInkIntoCreamText', () => {
+  expect(nightTokens()).toMatch(/--ink: #efe8df;/)
+  expect(nightTokens()).toMatch(/--sand: #16110e;/)
+  expect(nightTokens()).toMatch(/--glass: rgb\(22 17 14/)
+})
+
+test('NightAmbianceSwapsTheTextOnInkAndTheButtonOnGlass', () => {
+  expect(nightTokens()).toMatch(/--on-ink: #16110e;/)
+  expect(nightTokens()).toMatch(/--glass-button: rgb\(255 255 255 \/ 0\.14\);/)
+})
+
+test('InkFilledControlsReadTheirTextFromTokens', () => {
+  const bar = readFileSync('src/widgets/action-bar/ActionBar.astro', 'utf8')
+  const pill = readFileSync('src/widgets/status-pill/StatusPill.astro', 'utf8')
+  expect(bar).toMatch(/\.action \{[^}]*color: var\(--on-ink\);/)
+  expect(pill).toMatch(/\.call \{[^}]*background: var\(--glass-button\);/)
+})
+
+test('BookingWidgetKeepsItsDayPaletteAtNight', () => {
+  const module = readFileSync('src/widgets/booking/BookingModule.astro', 'utf8')
+  expect(module).toMatch(/\.booking \{[^}]*background: #e8dccb;[^}]*color: #1a1412;/)
 })

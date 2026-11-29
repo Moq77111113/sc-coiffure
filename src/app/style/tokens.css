@@ -7,6 +7,8 @@
   --closed: #e0453a;
   --glass: rgb(255 255 255 / 0.72);
   --glass-edge: rgb(255 255 255 / 0.7);
+  --glass-button: rgb(255 255 255 / 0.85);
+  --on-ink: #fff;
   --serif: 'Fraunces Variable', Georgia, serif;
   --sans: 'Inter Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -34,4 +36,6 @@
   --sand: #16110e;
   --glass: rgb(22 17 14 / 0.72);
   --glass-edge: rgb(255 255 255 / 0.14);
+  --glass-button: rgb(255 255 255 / 0.14);
+  --on-ink: #16110e;
 }
