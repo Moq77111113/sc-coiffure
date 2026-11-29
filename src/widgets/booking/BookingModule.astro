@@ -6,8 +6,10 @@ const { links, phone, phoneLink } = salon()
 const key = bookingKey()
 ---
 
-<div id="planity">
-  <p>Chargement des disponibilités…</p>
+<div class="booking">
+  <div id="planity">
+    <p>Chargement des disponibilités…</p>
+  </div>
 </div>
 <noscript>
   <p>
@@ -26,6 +28,11 @@ const key = bookingKey()
 <script is:inline src="https://d2skjte8udjqxw.cloudfront.net/widget/production/2/app.latest.js"></script>
 
 <style>
+  .booking :global(.planity_appointment_mobile_container) {
+    width: auto;
+    margin-inline: 0;
+  }
+
   @media (scripting: none) {
     #planity {
       display: none;

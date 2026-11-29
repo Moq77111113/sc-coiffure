@@ -77,3 +77,11 @@ test('ReserverHidesLoadingLineWithoutScript', () => {
   const component = readFileSync('src/widgets/booking/BookingModule.astro', 'utf8')
   expect(component).toMatch(/@media \(scripting: none\) \{\s*#planity \{\s*display: none;\s*\}\s*\}/)
 })
+
+test('ReserverKeepsPlanityInsideColumn', async () => {
+  expect(await page()).toMatch(/<div class="booking"[^>]*>\s*<div id="planity"/)
+  const component = readFileSync('src/widgets/booking/BookingModule.astro', 'utf8')
+  expect(component).toMatch(
+    /\.booking :global\(\.planity_appointment_mobile_container\) \{\s*width: auto;\s*margin-inline: 0;\s*\}/,
+  )
+})
