@@ -1,17 +1,22 @@
 {
-  "name": "sc-monorepo",
-  "version": "1.0.0",
-  "description": "monorepo for tools related to sc-coiffure ",
+  "name": "sc-coiffure",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "build": "pnpm -r build",
-    "dev": "pnpm --filter=@sc-coiffure/site dev",
-    "build:site": "pnpm --filter=@sc-coiffure/site build",
-    "cli": "pnpm --filter=@sc-coiffure/cli start"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "check": "astro check"
   },
-  "author": {
-    "name": "Quentin Moessner",
-    "email": "quentin.moessner@gmail.com"
-  },
-  "license": "MIT"
+  "dependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/sitemap": "3.7.6",
+    "astro": "7.4.13",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
 }
