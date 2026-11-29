@@ -1,5 +1,6 @@
-import { BufferAttribute, BufferGeometry, ShapeUtils, Vector2 } from 'three'
+import { BufferGeometry, ShapeUtils, Vector2 } from 'three'
 import type { Footprint } from '~/entities/port/port'
+import { gpuAttribute } from '~/widgets/stage/gpu-attribute'
 
 type Ring = Footprint['ring']
 
@@ -16,10 +17,11 @@ export function buildingGeometry(footprints: Footprint[]): BufferGeometry {
     addRoof(buffers, outline, height)
   })
   const geometry = new BufferGeometry()
-  geometry.setAttribute('position', new BufferAttribute(new Float32Array(buffers.position), 3))
-  geometry.setAttribute('normal', new BufferAttribute(new Float32Array(buffers.normal), 3))
-  geometry.setAttribute('aAlong', new BufferAttribute(new Float32Array(buffers.along), 1))
-  geometry.setIndex(new BufferAttribute(new Uint32Array(buffers.index), 1))
+  geometry.setAttribute('position', gpuAttribute(new Float32Array(buffers.position), 3))
+  geometry.setAttribute('normal', gpuAttribute(new Float32Array(buffers.normal), 3))
+  geometry.setAttribute('aAlong', gpuAttribute(new Float32Array(buffers.along), 1))
+  geometry.setIndex(gpuAttribute(new Uint32Array(buffers.index), 1))
+  geometry.computeBoundingSphere()
   return geometry
 }
 

@@ -1,4 +1,4 @@
-import { Vector3, type BufferGeometry } from 'three'
+import { Vector3, type BufferAttribute, type BufferGeometry } from 'three'
 import { expect, test } from 'vitest'
 import type { Footprint } from '~/entities/port/port'
 import { buildingGeometry } from './building-geometry'
@@ -64,4 +64,14 @@ test('BuildingsMergeIntoOneGeometry', () => {
   const corners = all.reduce((sum, { ring }) => sum + ring.length, 0)
   expect(geometry.getAttribute('position').count).toBe(corners * 5)
   expect(geometry.getAttribute('normal').count).toBe(corners * 5)
+})
+
+test('BuildingBoundsSurviveUpload', () => {
+  const geometry = buildingGeometry(Object.values(footprints))
+  const attributes = ['position', 'normal', 'aAlong'].map((name) => geometry.getAttribute(name) as BufferAttribute)
+  for (const attribute of [...attributes, geometry.getIndex()]) {
+    attribute?.onUploadCallback()
+  }
+  expect(geometry.getAttribute('position').array).toHaveLength(0)
+  expect(geometry.boundingSphere?.radius).toBeGreaterThan(0)
 })

@@ -1,5 +1,6 @@
-import { BufferAttribute, BufferGeometry, DataTexture, FloatType, Group, Mesh, RGBAFormat } from 'three'
+import { BufferGeometry, DataTexture, FloatType, Group, Mesh, RGBAFormat } from 'three'
 import type { Blend } from '~/entities/look/look'
+import { gpuAttribute } from '~/widgets/stage/gpu-attribute'
 import { centreFrames } from './centre-frames'
 import { lockMaterial, lockUniforms, type LockUniforms } from './lock-material'
 import { strandCount, type Pointer } from './strand-count'
@@ -43,10 +44,10 @@ export function poseLock(lock: Lock, blend: Blend, pose: Pose): void {
 function strandGeometry(count: number): BufferGeometry {
   const strands = strandAttributes(count, segments, Math.random)
   const geometry = new BufferGeometry()
-  geometry.setAttribute('aAlong', new BufferAttribute(strands.along, 1))
-  geometry.setAttribute('aSide', new BufferAttribute(strands.side, 1))
-  geometry.setAttribute('aStrand', new BufferAttribute(strands.strand, 4))
-  geometry.setAttribute('aExtra', new BufferAttribute(strands.extra, 3))
-  geometry.setIndex(new BufferAttribute(strands.index, 1))
+  geometry.setAttribute('aAlong', gpuAttribute(strands.along, 1))
+  geometry.setAttribute('aSide', gpuAttribute(strands.side, 1))
+  geometry.setAttribute('aStrand', gpuAttribute(strands.strand, 4))
+  geometry.setAttribute('aExtra', gpuAttribute(strands.extra, 3))
+  geometry.setIndex(gpuAttribute(strands.index, 1))
   return geometry
 }
