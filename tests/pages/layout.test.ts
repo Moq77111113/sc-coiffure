@@ -46,7 +46,14 @@ test('PageRendersItsContent', async () => {
 
 test('PillShowsWeeklyHoursWithoutScript', async () => {
   const html = await page()
-  expect(pill(html)).toContain('Mar–Ven 9h–18h · Sam 9h–17h')
+  expect(pill(html)).toMatch(
+    /<span data-label title="Mar–Ven 9h–18h · Sam 9h–17h"[^>]*>Mar–Ven 9h–18h · Sam 9h–17h<\/span>/,
+  )
+})
+
+test('PillHidesLogoFromScreenReaders', async () => {
+  const html = await page()
+  expect(pill(html)).toMatch(/<span class="logo" aria-hidden="true"/)
 })
 
 test('PillCallsTheSalon', async () => {

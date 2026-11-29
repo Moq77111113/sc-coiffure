@@ -25,7 +25,11 @@ const { links } = salon()
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
-    box-shadow: 0 16px 40px -14px rgb(0 0 0 / 0.55);
+    box-shadow: var(--lift);
+  }
+
+  .book:focus-visible {
+    box-shadow: var(--halo), var(--lift);
   }
 
   .book span {

@@ -8,14 +8,20 @@ function start(): void {
   if (!pill) {
     return
   }
-  show(pill)
-  setInterval(() => show(pill), minute)
+  const label = pill.querySelector<HTMLElement>('[data-label]')
+  if (!label) {
+    return
+  }
+  show(pill, label)
+  setInterval(() => show(pill, label), minute)
 }
 
-function show(pill: HTMLElement): void {
+function show(pill: HTMLElement, label: HTMLElement): void {
   const status = openingStatus(new Date())
+  const text = statusLabel(status)
   pill.dataset['state'] = status.kind
-  pill.querySelector('[data-label]')!.textContent = statusLabel(status)
+  label.textContent = text
+  label.title = text
 }
 
 start()

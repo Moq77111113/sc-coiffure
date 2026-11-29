@@ -3,13 +3,14 @@ import { weeklyHours } from '~/entities/opening/weekly-hours'
 import { salon } from '~/entities/salon/salon'
 
 const { phoneLink } = salon()
+const hours = weeklyHours()
 ---
 
 <header class="pill">
-  <span class="logo">sc</span>
+  <span class="logo" aria-hidden="true">sc</span>
   <p class="status" data-status>
     <span class="dot" aria-hidden="true"></span>
-    <span data-label>{weeklyHours()}</span>
+    <span data-label title={hours}>{hours}</span>
   </p>
   <a class="call" href={phoneLink} aria-label="Appeler le salon">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -32,6 +33,7 @@ const { phoneLink } = salon()
     display: flex;
     align-items: center;
     gap: 6px;
+    max-width: calc(100vw - 2 * var(--frame-inset) - 12px);
     padding: 6px;
     border: 1px solid var(--glass-edge);
     border-radius: 999px;
@@ -41,11 +43,18 @@ const { phoneLink } = salon()
     white-space: nowrap;
   }
 
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .pill {
+      background: var(--cream);
+    }
+  }
+
   .logo {
     display: grid;
+    flex: none;
     place-items: center;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: var(--ink);
     color: var(--cream);
@@ -56,17 +65,25 @@ const { phoneLink } = salon()
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
     margin: 0;
-    padding: 0 10px;
+    padding: 0 6px;
     font-size: 15px;
     font-weight: 600;
   }
 
+  [data-label] {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .call {
     display: grid;
+    flex: none;
     place-items: center;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: rgb(255 255 255 / 0.85);
     color: var(--ink);
@@ -79,6 +96,7 @@ const { phoneLink } = salon()
 
   .dot {
     display: none;
+    flex: none;
     width: 7px;
     height: 7px;
     border-radius: 50%;

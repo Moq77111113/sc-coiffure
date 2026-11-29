@@ -17,11 +17,13 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: var(--ring);
   outline-offset: 3px;
+  box-shadow: var(--halo);
 }
 
 .frame {
+  display: flow-root;
   position: relative;
   min-height: calc(100dvh - 2 * var(--frame-inset));
   margin: var(--frame-inset);

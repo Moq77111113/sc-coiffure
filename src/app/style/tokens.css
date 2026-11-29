@@ -5,11 +5,14 @@
   --night: #141110;
   --open: #23a85a;
   --closed: #e0453a;
-  --glass: rgb(255 255 255 / 0.5);
+  --glass: rgb(255 255 255 / 0.72);
   --glass-edge: rgb(255 255 255 / 0.7);
   --serif: 'Fraunces Variable', Georgia, serif;
   --sans: 'Inter Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --ring: 3px solid var(--ink);
+  --halo: 0 0 0 3px var(--cream);
+  --lift: 0 16px 40px -14px rgb(0 0 0 / 0.55);
   --frame-inset: 8px;
   --frame-radius: 26px;
 }
