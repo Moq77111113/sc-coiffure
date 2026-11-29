@@ -20,7 +20,7 @@ function visit(html: string): string {
 test('IndexOpensWithNameAndLine', async () => {
   const html = await page()
   expect(html).toMatch(/<h1[^>]*>SC Coiffure<\/h1>/)
-  expect(html).toContain('>Salon de coiffure · La Seyne-sur-Mer<')
+  expect(html).toContain('>Salon de coiffure\u00a0· La Seyne-sur-Mer<')
 })
 
 test('IndexHasExperienceMount', async () => {
