@@ -1,0 +1,80 @@
+---
+import { euros } from '~/entities/price/euros'
+import { type Length, lengthLabel, treatments } from '~/entities/price/catalogue'
+
+const lengths: Length[] = ['short', 'medium', 'long']
+const rows = treatments()
+---
+
+<div class="scroll">
+  <table>
+    <caption>Tarifs par longueur de cheveux</caption>
+    <thead>
+      <tr>
+        <th scope="col">Prestation</th>
+        {lengths.map((length) => <th scope="col">{lengthLabel(length)}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((treatment) => (
+          <tr>
+            <th scope="row">{treatment.name}</th>
+            {lengths.map((length) => <td>{euros(treatment.amounts[length])}</td>)}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p>Sur rendez-vous · Planity ou téléphone</p>
+
+<style>
+  .scroll {
+    overflow-x: auto;
+    border: 1px solid var(--glass-edge);
+    border-radius: 24px;
+    background: var(--glass);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  caption {
+    padding: 20px 16px 8px;
+    text-align: left;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 24px;
+  }
+
+  th,
+  td {
+    padding: 12px 16px;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  th[scope='row'],
+  thead th:first-child {
+    text-align: left;
+    white-space: normal;
+    font-weight: 600;
+  }
+
+  thead th {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--glass-edge);
+  }
+
+  p {
+    margin: 16px 0 0;
+  }
+</style>

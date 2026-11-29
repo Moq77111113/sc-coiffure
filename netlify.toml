@@ -4,3 +4,13 @@ publish = "dist"
 
 [build.environment]
 NODE_VERSION = "24"
+
+[[redirects]]
+from = "/legal"
+to = "/mentions-legales"
+status = 301
+
+[[redirects]]
+from = "/privacy"
+to = "/confidentialite"
+status = 301

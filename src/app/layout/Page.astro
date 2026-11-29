@@ -7,6 +7,7 @@ import '~/app/style/tokens.css'
 import '~/app/style/base.css'
 import { hairSalonSchema } from '~/entities/salon/hair-salon-schema'
 import BookingBar from '~/widgets/booking-bar/BookingBar.astro'
+import SiteFooter from '~/widgets/footer/SiteFooter.astro'
 import StatusPill from '~/widgets/status-pill/StatusPill.astro'
 
 type Props = { title: string; description: string }
@@ -42,6 +43,7 @@ function siteUrl(site: URL | undefined): URL {
     <StatusPill />
     <main class="frame">
       <slot />
+      <SiteFooter />
     </main>
     <BookingBar />
   </body>
