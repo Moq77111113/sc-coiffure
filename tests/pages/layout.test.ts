@@ -18,6 +18,14 @@ function jsonLd(html: string): Record<string, unknown> {
   return JSON.parse(script?.[1] ?? '{}')
 }
 
+function pill(html: string): string {
+  return html.match(/<header class="pill".*?<\/header>/s)?.[0] ?? ''
+}
+
+function bookingBar(html: string): string {
+  return html.match(/<a class="book".*?<\/a>/s)?.[0] ?? ''
+}
+
 test('PageHeadCarriesJsonLd', async () => {
   const html = await page()
   expect(jsonLd(html)['@type']).toBe('HairSalon')
@@ -38,12 +46,15 @@ test('PageRendersItsContent', async () => {
 
 test('PillShowsWeeklyHoursWithoutScript', async () => {
   const html = await page()
-  expect(html).toContain('Mar–Ven 9h–18h · Sam 9h–17h')
+  expect(pill(html)).toContain('Mar–Ven 9h–18h · Sam 9h–17h')
 })
 
-test('BookingBarLinksPlanityAndPhone', async () => {
+test('PillCallsTheSalon', async () => {
   const html = await page()
-  expect(html).toContain('href="#a-fournir"')
-  expect(html).toContain('href="tel:+33988048576"')
-  expect(html).toContain('aria-label="Appeler le salon"')
+  expect(pill(html)).toMatch(/<a class="call" href="tel:\+33988048576" aria-label="Appeler le salon"/)
+})
+
+test('BookingBarLinksPlanity', async () => {
+  const html = await page()
+  expect(bookingBar(html)).toMatch(/^<a class="book" href="#a-fournir"[^>]*>Réserver sur Planity/)
 })

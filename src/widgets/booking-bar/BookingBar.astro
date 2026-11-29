@@ -1,34 +1,18 @@
 ---
 import { salon } from '~/entities/salon/salon'
 
-const { links, phoneLink } = salon()
+const { links } = salon()
 ---
 
-<div class="bar">
-  <a class="book" href={links.planity}>Réserver sur Planity<span aria-hidden="true">→</span></a>
-  <a class="call" href={phoneLink} aria-label="Appeler le salon">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path
-        d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"
-      ></path>
-    </svg>
-  </a>
-</div>
+<a class="book" href={links.planity}>Réserver sur Planity<span aria-hidden="true">→</span></a>
 
 <style>
-  .bar {
+  .book {
     position: fixed;
     bottom: calc(env(safe-area-inset-bottom) + var(--frame-inset) + 18px);
     left: 50%;
     translate: -50% 0;
     z-index: 5;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-  }
-
-  .book {
     display: inline-flex;
     align-items: center;
     gap: 12px;
@@ -40,6 +24,7 @@ const { links, phoneLink } = salon()
     font-size: 16px;
     font-weight: 700;
     text-decoration: none;
+    white-space: nowrap;
     box-shadow: 0 16px 40px -14px rgb(0 0 0 / 0.55);
   }
 
@@ -52,22 +37,5 @@ const { links, phoneLink } = salon()
     background: var(--cream);
     color: var(--ink);
     font-size: 18px;
-  }
-
-  .call {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    border: 1px solid var(--glass-edge);
-    border-radius: 50%;
-    background: rgb(255 255 255 / 0.85);
-    color: var(--ink);
-    box-shadow: 0 16px 40px -14px rgb(0 0 0 / 0.55);
-  }
-
-  .call svg {
-    width: 20px;
-    height: 20px;
   }
 </style>
