@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { experimental_AstroContainer } from 'astro/container'
 import { expect, test } from 'vitest'
 import Page from '~/app/layout/Page.astro'
@@ -78,4 +79,9 @@ test('PillCallsTheSalon', async () => {
 test('BookingBarLeadsToReserver', async () => {
   const html = await page()
   expect(bookingBar(html)).toMatch(/^<a class="book" href="\/reserver"[^>]*>Réserver/)
+})
+
+test('FocusScrollsClearOfPillAndBookingBar', () => {
+  const css = readFileSync('src/app/style/base.css', 'utf8')
+  expect(css).toMatch(/html\s*\{[^}]*scroll-padding-block: var\(--pill-clearance\) var\(--bar-clearance\);/)
 })

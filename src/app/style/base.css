@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-padding-block: var(--pill-clearance) var(--bar-clearance);
+}
+
 html,
 body {
   margin: 0;
