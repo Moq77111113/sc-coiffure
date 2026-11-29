@@ -4,11 +4,11 @@ import { shading, type PortLight } from './port-light'
 import { surfaceEdge, surfaceVertex } from './surface'
 
 /** Metres the sea sits above the ground plane, enough for the depth buffer at 1 km. */
-const surface = 0.3
+const seaLevel = 0.3
 
 export function createSea(water: [number, number][][], size: number, light: PortLight): Mesh {
   const shapes = water.map((ring) => new Shape(ring.map(([x, y]) => new Vector2(x, y))))
-  const geometry = new ShapeGeometry(shapes).rotateX(-Math.PI / 2).translate(0, surface, 0)
+  const geometry = new ShapeGeometry(shapes).rotateX(-Math.PI / 2).translate(0, seaLevel, 0)
   const fragmentShader = `
     ${shading}
     ${caustic}

@@ -2,18 +2,18 @@ export type Point = [number, number, number]
 
 export type View = { position: Point; target: Point }
 
-type Keyframe = { distance: number; height: number; bearing: number }
+type Keyframe = { metresOut: number; metresUp: number; degreesFromNorth: number }
 
-/** Metres from the salon, bearing in degrees from north; three.js axes: x east, y up, z south. */
-const bay: Keyframe = { distance: 900, height: 450, bearing: 35 }
-const salon: Keyframe = { distance: 120, height: 60, bearing: 15 }
+const bay: Keyframe = { metresOut: 900, metresUp: 450, degreesFromNorth: 35 }
+const salon: Keyframe = { metresOut: 35, metresUp: 60, degreesFromNorth: 15 }
 
+/** three.js axes: x east, y up, z south. */
 export function flyIn(progress: number): View {
   const share = ease(Math.min(1, Math.max(0, progress)))
-  const distance = mix(bay.distance, salon.distance, share)
-  const bearing = (mix(bay.bearing, salon.bearing, share) * Math.PI) / 180
+  const out = mix(bay.metresOut, salon.metresOut, share)
+  const bearing = (mix(bay.degreesFromNorth, salon.degreesFromNorth, share) * Math.PI) / 180
   return {
-    position: [distance * Math.sin(bearing), mix(bay.height, salon.height, share), -distance * Math.cos(bearing)],
+    position: [out * Math.sin(bearing), mix(bay.metresUp, salon.metresUp, share), -out * Math.cos(bearing)],
     target: [0, 0, 0],
   }
 }

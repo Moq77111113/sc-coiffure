@@ -26,6 +26,7 @@ export function createPin(): Sprite {
 function draw(canvas: HTMLCanvasElement): void {
   const context = canvas.getContext('2d')
   if (!context) {
+    console.warn('port map: pin not drawn, no 2d context')
     return
   }
   context.clearRect(0, 0, canvas.width, canvas.height)

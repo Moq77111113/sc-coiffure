@@ -1,8 +1,8 @@
 import { Vector3, type BufferGeometry } from 'three'
 import { expect, test } from 'vitest'
 import type { Footprint } from '~/entities/port/port'
-import { buildingGeometry } from './buildings'
-import shapes from './buildings.test.json'
+import { buildingGeometry } from './building-geometry'
+import shapes from './building-geometry.test.json'
 
 type Triangle = { corners: [Vector3, Vector3, Vector3]; normal: Vector3; area: number }
 

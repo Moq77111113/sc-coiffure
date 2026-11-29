@@ -1,78 +1,54 @@
-import { BufferAttribute, BufferGeometry, ShapeUtils, Vector2 } from 'three'
+import { Mesh, ShaderMaterial } from 'three'
 import type { Footprint } from '~/entities/port/port'
+import { buildingGeometry } from './building-geometry'
+import { shading, type PortLight } from './port-light'
+import { surfaceEdge } from './surface'
 
-type Ring = Footprint['ring']
+const vertexShader = `
+  attribute float aAlong;
+  varying vec3 vWorld, vNormal;
+  varying float vAlong;
+  void main() {
+    vec4 world = modelMatrix * vec4(position, 1.0);
+    vWorld = world.xyz;
+    vNormal = normalize(mat3(modelMatrix) * normal);
+    vAlong = aAlong;
+    gl_Position = projectionMatrix * viewMatrix * world;
+  }`
 
-type Buffers = { position: number[]; normal: number[]; along: number[]; index: number[] }
-
-/** Metres added to the wall distance per building, so each facade lights its own windows. */
-const facadeSeed = 97.3
-
-export function buildingGeometry(footprints: Footprint[]): BufferGeometry {
-  const buffers: Buffers = { position: [], normal: [], along: [], index: [] }
-  footprints.forEach(({ ring, height }, number) => {
-    const outline = counterClockwise(ring)
-    addWalls(buffers, outline, height, number * facadeSeed)
-    addRoof(buffers, outline, height)
-  })
-  const geometry = new BufferGeometry()
-  geometry.setAttribute('position', new BufferAttribute(new Float32Array(buffers.position), 3))
-  geometry.setAttribute('normal', new BufferAttribute(new Float32Array(buffers.normal), 3))
-  geometry.setAttribute('aAlong', new BufferAttribute(new Float32Array(buffers.along), 1))
-  geometry.setIndex(new BufferAttribute(new Uint32Array(buffers.index), 1))
-  return geometry
-}
-
-function addWalls(buffers: Buffers, ring: Ring, height: number, seed: number): void {
-  let along = seed
-  ring.forEach(([ax, ay], i) => {
-    const [bx, by] = ring[(i + 1) % ring.length] as [number, number]
-    const length = Math.hypot(bx - ax, by - ay)
-    const normal = [(by - ay) / length, 0, (bx - ax) / length]
-    const first = buffers.position.length / 3
-    buffers.position.push(ax, 0, -ay, bx, 0, -by, bx, height, -by, ax, height, -ay)
-    buffers.normal.push(...normal, ...normal, ...normal, ...normal)
-    buffers.along.push(along, along + length, along + length, along)
-    buffers.index.push(first, first + 1, first + 2, first, first + 2, first + 3)
-    along += length
-  })
-}
-
-function addRoof(buffers: Buffers, ring: Ring, height: number): void {
-  const first = buffers.position.length / 3
-  ring.forEach(([x, y]) => {
-    buffers.position.push(x, height, -y)
-    buffers.normal.push(0, 1, 0)
-    buffers.along.push(0)
-  })
-  const faces = ShapeUtils.triangulateShape(
-    ring.map(([x, y]) => new Vector2(x, y)),
-    [],
-  )
-  for (const face of faces) {
-    const [a, b, c] = upward(ring, face as [number, number, number])
-    buffers.index.push(first + a, first + b, first + c)
+/** GLSL: one window per 3.2 m bay and 3 m floor, three in ten lit, filling its bay toward 700 m, none edge-on. */
+const windows = `
+  float chance(vec2 cell) {
+    vec3 q = fract(mod(cell, 1024.0).xyx * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
   }
-}
+  float windows(float along, vec3 world, vec3 normal) {
+    vec2 grid = vec2(along / 3.2, (world.y - 0.6) / 3.0);
+    float far = smoothstep(200.0, 700.0, distance(cameraPosition, world));
+    vec2 margin = mix(vec2(0.35, 0.3), vec2(0.12), far);
+    vec2 pane = step(margin, fract(grid)) * step(fract(grid), 1.0 - margin);
+    float on = step(0.7, chance(floor(grid)));
+    float facing = smoothstep(0.15, 0.45, abs(dot(normal, normalize(cameraPosition - world))));
+    return pane.x * pane.y * on * facing;
+  }`
 
-function upward(ring: Ring, [a, b, c]: [number, number, number]): [number, number, number] {
-  if (signedArea([ring[a], ring[b], ring[c]] as Ring) < 0) {
-    return [a, c, b]
-  }
-  return [a, b, c]
-}
-
-function counterClockwise(ring: Ring): Ring {
-  if (signedArea(ring) < 0) {
-    return [...ring].reverse()
-  }
-  return ring
-}
-
-function signedArea(ring: Ring): number {
-  const twice = ring.reduce((sum, [ax, ay], i) => {
-    const [bx, by] = ring[(i + 1) % ring.length] as [number, number]
-    return sum + ax * by - bx * ay
-  }, 0)
-  return twice / 2
+export function createBuildings(footprints: Footprint[], size: number, light: PortLight): Mesh {
+  const fragmentShader = `
+    ${shading}
+    ${windows}
+    ${surfaceEdge(size)}
+    varying vec3 vWorld, vNormal;
+    varying float vAlong;
+    void main() {
+      vec3 sand = vec3(0.894, 0.839, 0.765);
+      float wall = 1.0 - step(0.5, abs(vNormal.y));
+      vec3 color = lit(sand * mix(1.08, 1.0, wall), vNormal);
+      color += vec3(1.0, 0.84, 0.62) * windows(vAlong, vWorld, vNormal) * wall * uDark * 0.4;
+      gl_FragColor = vec4(color, edge(vWorld));
+    }`
+  const material = new ShaderMaterial({ transparent: true, uniforms: { ...light }, vertexShader, fragmentShader })
+  const mesh = new Mesh(buildingGeometry(footprints), material)
+  mesh.renderOrder = 2
+  return mesh
 }

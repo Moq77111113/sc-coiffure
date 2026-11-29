@@ -10,12 +10,23 @@ async function page(): Promise<string> {
   return container.renderToString(Index, { request: new Request('https://sccoiffure83.fr/') })
 }
 
-function team(html: string): string {
-  return html.match(/<section[^>]*aria-labelledby="team".*?<\/section>/s)?.[0] ?? ''
+function section(html: string, marker: string): string {
+  const start = html.search(new RegExp(`<section[^>]*${marker}`))
+  if (start < 0) {
+    return ''
+  }
+  let depth = 0
+  for (const tag of html.slice(start).matchAll(/<\/?section\b/g)) {
+    depth += tag[0] === '</section' ? -1 : 1
+    if (depth === 0) {
+      return html.slice(start, start + tag.index + '</section>'.length)
+    }
+  }
+  return ''
 }
 
-function visit(html: string): string {
-  return html.match(/<section[^>]*aria-labelledby="visit".*?<\/section>/s)?.[0] ?? ''
+function team(html: string): string {
+  return section(html, 'aria-labelledby="team"')
 }
 
 test('IndexOpensWithNameAndLine', async () => {
@@ -30,7 +41,7 @@ test('IndexHasExperienceMount', async () => {
 })
 
 function experience(html: string): string {
-  return html.match(/<section[^>]*id="experience".*?<\/section>/s)?.[0] ?? ''
+  return section(html, 'id="experience"')
 }
 
 test('ExperienceWrapsEveryServiceStep', async () => {
@@ -140,7 +151,7 @@ test('IndexLinksInstagramBackstage', async () => {
 })
 
 function portMap(html: string): string {
-  return html.match(/<section[^>]*id="port".*?<\/section>/s)?.[0] ?? ''
+  return section(html, 'id="port"')
 }
 
 test('PortMapCreditsOpenStreetMap', async () => {
@@ -148,20 +159,13 @@ test('PortMapCreditsOpenStreetMap', async () => {
   expect(html).toMatch(/<a[^>]*href="https:\/\/www\.openstreetmap\.org\/copyright"[^>]*>© OpenStreetMap contributors<\/a>/)
 })
 
-test('PortMapKeepsVisitCard', async () => {
-  const html = portMap(await page())
-  expect(html).toContain('aria-labelledby="visit"')
-  expect(html).toContain('5 Av. Garibaldi')
-  expect(html).toMatch(/<a[^>]*href="tel:\+33988048576"[^>]*>09 88 04 85 76<\/a>/)
-})
-
 test('PortMapShowsStillWithAlt', async () => {
   const html = portMap(await page())
   expect(html).toMatch(/<img[^>]*src="\/port\.webp"[^>]*alt="Maquette du port de La Seyne, le salon au 5 avenue Garibaldi"/)
 })
 
-test('IndexShowsVisitDetails', async () => {
-  const html = visit(await page())
+test('PortMapKeepsVisitCard', async () => {
+  const html = section(portMap(await page()), 'aria-labelledby="visit"')
   expect(html).toContain('5 Av. Garibaldi')
   expect(html).toContain(`>${weeklyHours()}<`)
   expect(html).toContain('Sur rendez-vous · Planity ou téléphone')
