@@ -18,6 +18,10 @@ export function startingAmount(treatment: Treatment): number {
   return Math.min(...Object.values(treatment.amounts))
 }
 
+export function highestAmount(treatment: Treatment): number {
+  return Math.max(...Object.values(treatment.amounts))
+}
+
 export function lengthLabel(length: Length): string {
   return labels[length]
 }

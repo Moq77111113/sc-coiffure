@@ -27,8 +27,22 @@ function bookingBar(html: string): string {
 }
 
 test('PageHeadCarriesJsonLd', async () => {
+  const schema = jsonLd(await page())
+  expect(schema['@type']).toBe('HairSalon')
+  expect(schema).toMatchObject({
+    hasOfferCatalog: { '@type': 'OfferCatalog', itemListElement: expect.arrayContaining([expect.objectContaining({ '@type': 'Offer' })]) },
+    areaServed: expect.arrayContaining([expect.objectContaining({ '@type': 'City' })]),
+  })
+})
+
+test('PageHeadHasOgImageAndIcon', async () => {
   const html = await page()
-  expect(jsonLd(html)['@type']).toBe('HairSalon')
+  expect(html).toContain('<meta property="og:image" content="https://sccoiffure83.fr/og.jpg">')
+  expect(html).toContain('<meta property="og:image:width" content="1200">')
+  expect(html).toContain('<meta property="og:image:height" content="630">')
+  expect(html).toContain('<meta name="twitter:card" content="summary_large_image">')
+  expect(html).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml">')
+  expect(html).toContain('<meta name="theme-color" content="#e8dccb">')
 })
 
 test('PageHeadCarriesCanonicalAndOpenGraph', async () => {

@@ -42,6 +42,14 @@ test('ReserverPagePassesBookingKey', async () => {
   expect(html).toContain('"dummy-key"')
 })
 
+test('ReserverHeadTargetsLocalSearch', async () => {
+  const html = await page()
+  expect(html).toContain('<title>Réserver chez SC Coiffure · La Seyne-sur-Mer</title>')
+  expect(html).toContain(
+    '<meta name="description" content="Prenez rendez-vous en ligne au salon SC Coiffure, sur le port de La Seyne-sur-Mer.">',
+  )
+})
+
 test('ReserverPageOffersPhoneFallback', async () => {
   const html = await page()
   expect(html).toContain('href="tel:+33988048576"')

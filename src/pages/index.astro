@@ -1,6 +1,7 @@
 ---
 import Page from '~/app/layout/Page.astro'
 import BackstageSection from '~/widgets/backstage/BackstageSection.astro'
+import BrandList from '~/widgets/brands/BrandList.astro'
 import Cover from '~/widgets/cover/Cover.astro'
 import ServiceList from '~/widgets/services/ServiceList.astro'
 import TeamSection from '~/widgets/team/TeamSection.astro'
@@ -8,12 +9,13 @@ import VisitSection from '~/widgets/visit/VisitSection.astro'
 ---
 
 <Page
-  title="SC Coiffure · Salon de coiffure à La Seyne-sur-Mer"
-  description="Salon de coiffure sur le port de La Seyne-sur-Mer, sur rendez-vous. Coupe, couleur, balayage, ongles et esthétique."
+  title="Coiffeur à La Seyne-sur-Mer · SC Coiffure, salon sur le port"
+  description="Salon de coiffure sur le port de La Seyne-sur-Mer : coupe, couleur, balayage, soins Color Wow, ongles et esthétique. Réservation en ligne."
 >
   <Cover />
   <div id="experience"></div>
   <ServiceList />
+  <BrandList />
   <BackstageSection />
   <TeamSection />
   <VisitSection />

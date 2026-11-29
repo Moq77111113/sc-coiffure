@@ -6,6 +6,7 @@ import '@fontsource-variable/jetbrains-mono'
 import '~/app/style/tokens.css'
 import '~/app/style/base.css'
 import { hairSalonSchema } from '~/entities/salon/hair-salon-schema'
+import { shareImage } from '~/entities/salon/share-image'
 import BookingBar from '~/widgets/booking-bar/BookingBar.astro'
 import SiteFooter from '~/widgets/footer/SiteFooter.astro'
 import StatusPill from '~/widgets/status-pill/StatusPill.astro'
@@ -15,6 +16,7 @@ type Props = { title: string; description: string }
 const { title, description } = Astro.props
 const site = siteUrl(Astro.site)
 const canonical = new URL(Astro.routePattern, site).href
+const image = shareImage(site)
 const schema = JSON.stringify(hairSalonSchema(site))
 
 function siteUrl(site: URL | undefined): URL {
@@ -29,6 +31,8 @@ function siteUrl(site: URL | undefined): URL {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e8dccb" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -37,6 +41,10 @@ function siteUrl(site: URL | undefined): URL {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content={image.url} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={schema} />
   </head>
   <body>

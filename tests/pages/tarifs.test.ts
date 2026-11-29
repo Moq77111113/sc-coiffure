@@ -33,3 +33,11 @@ test('TarifsStatesBookingOnly', async () => {
   const html = await page()
   expect(html).toContain('Sur rendez-vous · Planity ou téléphone')
 })
+
+test('TarifsHeadTargetsLocalSearch', async () => {
+  const html = await page()
+  expect(html).toContain('<title>Tarifs coiffure à La Seyne-sur-Mer · SC Coiffure</title>')
+  expect(html).toContain(
+    '<meta name="description" content="Prix des coupes, couleurs et balayages selon la longueur des cheveux. Salon SC Coiffure, sur le port de La Seyne-sur-Mer.">',
+  )
+})

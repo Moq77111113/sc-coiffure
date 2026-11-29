@@ -5,6 +5,7 @@
   "phone": "09 88 04 85 76",
   "phoneLink": "tel:+33988048576",
   "email": "contact@sccoiffure83.fr",
+  "towns": ["La Seyne-sur-Mer", "Six-Fours-les-Plages", "Sanary-sur-Mer", "Toulon", "Saint-Mandrier-sur-Mer"],
   "links": {
     "planity": "https://www.planity.com/sc-coiffure-83500-la-seyne-sur-mer",
     "instagram": "https://www.instagram.com/sccoiffure83/",

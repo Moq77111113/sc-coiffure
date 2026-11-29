@@ -1,0 +1,35 @@
+---
+import { brands } from '~/entities/salon/brands'
+---
+
+<section aria-labelledby="brands">
+  <h2 id="brands">Nos marques</h2>
+  <ul class="brands">
+    {
+      brands().map((brand) => (
+        <li>
+          <h3>{brand.name}</h3>
+          <p>{brand.line}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .brands {
+    display: grid;
+    gap: 20px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  h3 {
+    font-size: 26px;
+  }
+
+  p {
+    margin: 2px 0 0;
+  }
+</style>

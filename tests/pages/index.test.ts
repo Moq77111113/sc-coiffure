@@ -30,7 +30,7 @@ test('IndexHasExperienceMount', async () => {
 
 test('IndexOrdersSections', async () => {
   const html = await page()
-  const positions = ['>SC Coiffure<', 'id="experience"', '>Coupe<', '>Les coulisses<', '>L’équipe<', '>Passez nous voir<'].map(
+  const positions = ['>SC Coiffure<', 'id="experience"', '>Coupe<', '>Nos marques<', '>Les coulisses<', '>L’équipe<', '>Passez nous voir<'].map(
     (text) => html.indexOf(text),
   )
   expect(positions).not.toContain(-1)
@@ -42,6 +42,29 @@ test('IndexListsEveryService', async () => {
   for (const name of ['Coupe', 'Couleur', 'Balayage', 'Brillance', 'Ongles', 'Esthétique']) {
     expect(html).toContain(`>${name}<`)
   }
+})
+
+test('IndexTitleLeadsWithLocalQuery', async () => {
+  const html = await page()
+  expect(html).toContain('<title>Coiffeur à La Seyne-sur-Mer · SC Coiffure, salon sur le port</title>')
+})
+
+test('IndexDescriptionNamesServices', async () => {
+  const html = await page()
+  expect(html).toContain(
+    '<meta name="description" content="Salon de coiffure sur le port de La Seyne-sur-Mer : coupe, couleur, balayage, soins Color Wow, ongles et esthétique. Réservation en ligne.">',
+  )
+})
+
+test('IndexListsBrands', async () => {
+  const html = await page()
+  expect(html).toContain('>L’Oréal Professionnel<')
+  expect(html).toContain('>Coloration INOA, sans ammoniaque<')
+  expect(html).toContain('>Color Wow<')
+  expect(html).toContain('>Soins brillance, en vente au salon<')
+  expect(html).toContain('>ghd<')
+  expect(html).toContain('>Lisseurs et brushing<')
+  expect(html).not.toContain('Subtil')
 })
 
 test('IndexShowsStartingPrices', async () => {

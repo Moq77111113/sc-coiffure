@@ -1,9 +1,9 @@
 ---
 import { weeklyHours } from '~/entities/opening/weekly-hours'
+import { itinerary } from '~/entities/salon/itinerary'
 import { salon } from '~/entities/salon/salon'
 
-const { address, geo, phone, phoneLink } = salon()
-const itinerary = `https://www.google.com/maps/dir/?api=1&destination=${geo.lat},${geo.lon}`
+const { address, phone, phoneLink } = salon()
 ---
 
 <section class="card" aria-labelledby="visit">
@@ -16,7 +16,7 @@ const itinerary = `https://www.google.com/maps/dir/?api=1&destination=${geo.lat}
   <p>Sur rendez-vous · Planity ou téléphone</p>
   <div class="actions">
     <a class="phone" href={phoneLink}>{phone}</a>
-    <a class="route" href={itinerary}>Itinéraire</a>
+    <a class="route" href={itinerary()}>Itinéraire</a>
   </div>
 </section>
 

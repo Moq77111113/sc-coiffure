@@ -15,6 +15,7 @@ export type Salon = {
   phone: string
   phoneLink: string
   email: string
+  towns: string[]
   links: { planity: string; instagram: string; facebook: string }
   team: Member[]
 }

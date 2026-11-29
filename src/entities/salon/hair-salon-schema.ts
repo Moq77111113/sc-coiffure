@@ -1,8 +1,11 @@
 import type { Weekday } from '../opening/hours'
 import { openingRuns } from '../opening/opening-runs'
-import { treatments } from '../price/catalogue'
+import { highestAmount, startingAmount, treatments, type Treatment } from '../price/catalogue'
 import { euros } from '../price/euros'
+import { brands } from './brands'
+import { itinerary } from './itinerary'
 import { salon } from './salon'
+import { shareImage } from './share-image'
 
 const dayNames: Record<Weekday, string> = {
   sunday: 'Sunday',
@@ -14,13 +17,14 @@ const dayNames: Record<Weekday, string> = {
   saturday: 'Saturday',
 }
 
-export function hairSalonSchema(site: URL): Record<string, unknown> {
-  const { name, address, geo, email, phoneLink, links } = salon()
+export function hairSalonSchema(site: URL) {
+  const { name, address, geo, email, phoneLink, links, towns } = salon()
   return {
     '@context': 'https://schema.org',
     '@type': 'HairSalon',
     name,
     url: site.href,
+    image: shareImage(site).url,
     telephone: phoneLink.replace('tel:', ''),
     email,
     address: {
@@ -31,13 +35,18 @@ export function hairSalonSchema(site: URL): Record<string, unknown> {
       addressCountry: 'FR',
     },
     geo: { '@type': 'GeoCoordinates', latitude: geo.lat, longitude: geo.lon },
+    hasMap: itinerary(),
+    areaServed: towns.map((town) => ({ '@type': 'City', name: town })),
     openingHoursSpecification: openingHours(),
     priceRange: priceRange(),
+    currenciesAccepted: 'EUR',
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Prestations', itemListElement: treatments().map(offer) },
+    knowsAbout: brands().map((brand) => brand.topic),
     sameAs: Object.values(links).filter((link) => link.startsWith('http')),
   }
 }
 
-function openingHours(): Record<string, unknown>[] {
+function openingHours() {
   return openingRuns().map(({ days, opens, closes }) => ({
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: days.map((day) => dayNames[day]),
@@ -47,6 +56,24 @@ function openingHours(): Record<string, unknown>[] {
 }
 
 function priceRange(): string {
-  const amounts = treatments().flatMap(({ amounts }) => Object.values(amounts))
-  return `${euros(Math.min(...amounts))} – ${euros(Math.max(...amounts))}`
+  const lowest = Math.min(...treatments().map(startingAmount))
+  const highest = Math.max(...treatments().map(highestAmount))
+  return `${euros(lowest)} – ${euros(highest)}`
+}
+
+function offer(treatment: Treatment) {
+  return {
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: treatment.name },
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      minPrice: inEuros(startingAmount(treatment)),
+      maxPrice: inEuros(highestAmount(treatment)),
+      priceCurrency: 'EUR',
+    },
+  }
+}
+
+function inEuros(cents: number): number {
+  return cents / 100
 }
