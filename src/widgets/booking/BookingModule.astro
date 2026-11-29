@@ -29,9 +29,46 @@ const key = bookingKey()
 
 <style>
   .booking {
+    padding: clamp(16px, 4vw, 28px) clamp(16px, 4vw, 28px) var(--bar-clearance);
     border-radius: 16px;
     background: var(--booking-surface);
     color: var(--booking-text);
+  }
+
+  /* Planity's widget paints from its :root palette, redefined here for the night. */
+  :global(html[data-ambiance='night']) .booking {
+    --white: #2a211c;
+    --surface-secondary: #1f1814;
+    --text-primary: #efe8df;
+    --grey-100: #241c18;
+    --grey-200: #3b312b;
+    --grey-300: #4a3f38;
+    --grey-400: #75685f;
+    --grey-500: #b3a79e;
+    --grey-600: #d3c9c0;
+    --grey-700: #efe8df;
+    --grey-800: #f6f1eb;
+    --grey-900: #fffaf4;
+    --primary-100: #3b2f24;
+    --primary-200: #e3c08a;
+    --primary-300: #f3d9b0;
+  }
+
+  :global(html[data-ambiance='night']) .booking :global([style*='color: black']) {
+    color: var(--booking-text) !important;
+  }
+
+  :global(html[data-ambiance='night']) .booking :global(:is(input, select, textarea)) {
+    background-color: var(--white);
+    color: var(--text-primary);
+  }
+
+  :global(html[data-ambiance='night']) .booking :global(::placeholder) {
+    color: var(--grey-500);
+  }
+
+  .booking :global([style*='color: black'] + *) {
+    margin-top: 20px !important;
   }
 
   .booking :global(.planity_appointment_mobile_container) {

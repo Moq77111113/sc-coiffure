@@ -105,3 +105,9 @@ test('ReserverActionBarCallsTheSalon', async () => {
   const bars = [...(await page()).matchAll(/<a class="action" href="([^"]*)"[^>]*>([^<]*)/g)]
   expect(bars.map(([, href, label]) => [href, label])).toEqual([['tel:+33988048576', 'Appeler le salon']])
 })
+
+test('ReserverLinksBackHomeAndCallsAsAButton', async () => {
+  const html = await page()
+  expect(html).toMatch(/<a class="home"[^>]*href="\/"[^>]*>[\s\S]*?Accueil/)
+  expect(html).toMatch(/Plutôt par téléphone : <a class="button"[^>]*href="tel:\+33988048576"[^>]*>09 88 04 85 76<\/a>/)
+})

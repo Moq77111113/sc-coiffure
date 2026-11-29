@@ -55,3 +55,7 @@ test('TarifsHeadTargetsLocalSearch', async () => {
     '<meta name="description" content="Prix des coupes, couleurs et balayages selon la longueur des cheveux. Salon SC Coiffure, sur le port de La Seyne-sur-Mer.">',
   )
 })
+
+test('TarifsLinkBackHome', async () => {
+  expect(await page()).toMatch(/<a class="home"[^>]*href="\/"[^>]*>[\s\S]*?Accueil/)
+})
