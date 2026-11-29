@@ -1,0 +1,15 @@
+import { expect, test } from 'vitest'
+import { openingStatus } from './status'
+import { statusLabel } from './status-label'
+
+test.each([
+  ['2026-12-01T09:00:00Z', 'Ouvert · ferme à 18h'],
+  ['2026-12-01T06:30:00Z', "Fermé · ouvre aujourd'hui 9h"],
+  ['2026-11-30T10:00:00Z', 'Fermé · ouvre demain 9h'],
+  ['2026-11-29T10:00:00Z', 'Fermé · ouvre mardi 9h'],
+  ['2026-12-05T16:30:00Z', 'Fermé · ouvre mardi 9h'],
+  ['2026-06-02T15:30:00Z', 'Ouvert · ferme à 18h'],
+  ['2026-05-14T08:00:00Z', 'Fermé · ouvre demain 9h'],
+  ['2026-12-25T09:00:00Z', 'Fermé · ouvre demain 9h'],
+])('StatusAt %s', (instant, label) =>
+  expect(statusLabel(openingStatus(new Date(instant)))).toBe(label))
