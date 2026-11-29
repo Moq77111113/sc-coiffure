@@ -6,4 +6,6 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [sitemap()],
+  // kB, fits the lazy three.js chunk of the experience lock
+  vite: { build: { chunkSizeWarningLimit: 560 } },
 })

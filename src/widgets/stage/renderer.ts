@@ -1,4 +1,5 @@
 import { Vector2, WebGLRenderer, type Camera, type Scene } from 'three'
+import { tick, type Clock } from './frame-clock'
 
 export type Shot = {
   scene: Scene
@@ -12,16 +13,15 @@ export type Stage = { kind: 'playing' } | { kind: 'failed'; error: string }
 type Start = { kind: 'ready'; renderer: WebGLRenderer } | { kind: 'failed'; error: string }
 
 const pixelRatioCap = 2
-/** Seconds, bounds the first step after a hidden tab or an off-screen pause. */
-const deltaCap = 0.05
 const fadeIn = 400
 
-export function playStage(mount: HTMLElement, shot: Shot): Stage {
+export function playStage(mount: HTMLElement, build: () => Shot): Stage {
   const start = startRenderer()
   if (start.kind === 'failed') {
     return start
   }
   const { renderer } = start
+  const shot = build()
   mount.append(renderer.domElement)
   fit(renderer, mount, shot)
   new ResizeObserver(() => fit(renderer, mount, shot)).observe(mount)
@@ -49,13 +49,10 @@ function fit(renderer: WebGLRenderer, mount: HTMLElement, shot: Shot): void {
 function loop(renderer: WebGLRenderer, mount: HTMLElement, shot: Shot): void {
   let visible = false
   let frame = 0
-  let last = 0
-  let time = 0
+  let clock: Clock = { last: 0, time: 0, delta: 0 }
   const draw = (now: number): void => {
-    const delta = Math.min(deltaCap, (now - last) / 1000)
-    last = now
-    time += delta
-    shot.advance(time, delta)
+    clock = tick(clock, now)
+    shot.advance(clock.time, clock.delta)
     renderer.render(shot.scene, shot.camera)
     reveal(renderer.domElement)
     frame = requestAnimationFrame(draw)
@@ -66,8 +63,8 @@ function loop(renderer: WebGLRenderer, mount: HTMLElement, shot: Shot): void {
       frame = requestAnimationFrame(draw)
     }
   }
-  new IntersectionObserver(([entry]) => {
-    visible = entry?.isIntersecting ?? false
+  new IntersectionObserver((entries) => {
+    visible = entries.at(-1)?.isIntersecting ?? false
     schedule()
   }).observe(mount)
   document.addEventListener('visibilitychange', schedule)

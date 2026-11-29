@@ -1,4 +1,4 @@
-const frameRate = 60
+import { frameRate } from './frame-rate'
 
 /** Rate is the share of the gap closed per 60 Hz frame, the prototype's tuning. */
 export function approach(from: number, to: number, rate: number, delta: number): number {

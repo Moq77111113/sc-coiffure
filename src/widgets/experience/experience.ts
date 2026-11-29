@@ -1,3 +1,5 @@
+import type { Stage } from '~/widgets/stage/renderer'
+
 const nearViewport = '200px'
 
 function wait(): void {
@@ -20,10 +22,18 @@ function wait(): void {
 }
 
 async function play(section: HTMLElement, mount: HTMLElement): Promise<void> {
-  const { playLock } = await import('./lock-scene')
-  const stage = playLock(section, mount)
+  const stage = await lockStage(section, mount)
   if (stage.kind === 'failed') {
     console.warn('experience: stills kept', stage.error)
+  }
+}
+
+async function lockStage(section: HTMLElement, mount: HTMLElement): Promise<Stage> {
+  try {
+    const { playLock } = await import('./lock-scene')
+    return playLock(section, mount)
+  } catch (error) {
+    return { kind: 'failed', error: String(error) }
   }
 }
 

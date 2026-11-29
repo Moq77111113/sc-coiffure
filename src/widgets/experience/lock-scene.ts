@@ -5,6 +5,7 @@ import { playStage, type Shot, type Stage } from '~/widgets/stage/renderer'
 import { createSky, fitSky, paintSky } from '~/widgets/stage/sky'
 import { approach } from './approach'
 import { dragSpin } from './drag-spin'
+import { frameRate } from './frame-rate'
 import { createLock, poseLock } from './lock/lock'
 import type { Pointer } from './lock/strand-count'
 import { scrollStep } from './scroll-step'
@@ -15,7 +16,7 @@ const tallScreen = 0.7
 const velocityCap = 1.2
 
 export function playLock(section: HTMLElement, mount: HTMLElement): Stage {
-  return playStage(mount, lockShot(section))
+  return playStage(mount, () => lockShot(section))
 }
 
 function lockShot(section: HTMLElement): Shot {
@@ -57,7 +58,7 @@ function move(motion: Motion, target: number, delta: number): Motion {
     return motion
   }
   const step = approach(motion.step, target, 0.06, delta)
-  const speed = ((step - motion.step) / (delta * 60)) * 10
+  const speed = ((step - motion.step) / (delta * frameRate)) * 10
   return { step, velocity: approach(motion.velocity, speed, 0.15, delta) }
 }
 

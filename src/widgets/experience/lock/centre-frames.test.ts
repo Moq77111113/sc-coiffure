@@ -45,9 +45,11 @@ test('CentreFramesSpanTheLockLength', () => {
   expect(texel(out, 0, segments)[1]).toBeCloseTo(-shape.length / 2, 5)
 })
 
-test('CentreFramesFollowTheTurns', () => {
-  const out = frames({ ...couleur.shape, wave: 0 }, 0)
-  const [x, , z] = texel(out, 0, 0)
-  expect(x).toBeCloseTo(couleur.shape.radius, 5)
-  expect(z).toBeCloseTo(0, 5)
+test('CentreFramesWindByTheTurns', () => {
+  const shape = { ...couleur.shape, wave: 0 }
+  const [x, , z] = texel(frames(shape, 0), 0, segments / 2)
+  const angle = 0.5 * shape.turns * Math.PI * 2
+  const radius = shape.radius * 0.85
+  expect(x).toBeCloseTo(Math.cos(angle) * radius, 5)
+  expect(z).toBeCloseTo(Math.sin(angle) * radius, 5)
 })
