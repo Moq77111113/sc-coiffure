@@ -19,6 +19,14 @@ function role(member: Member): string {
   <div>
     <h3>{member.name}</h3>
     <p class="role">{role(member)}</p>
+    {
+      member.kind === 'independent' && (
+        <p class="links">
+          <a href={member.link}>{member.business}</a>
+          {member.profiles.map((profile) => <a href={profile.link}>{profile.label}</a>)}
+        </p>
+      )
+    }
   </div>
 </li>
 
@@ -47,5 +55,19 @@ function role(member: Member): string {
 
   .role {
     margin: 2px 0 0;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin: 0;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
   }
 </style>

@@ -9,7 +9,7 @@ async function page(): Promise<string> {
   return container.renderToString(Page, {
     props: { title: 'SC Coiffure', description: 'Salon de coiffure à La Seyne-sur-Mer' },
     slots: { default: '<h1>Accueil</h1>' },
-    request: new Request('https://sccoiffure83.fr/tarifs/'),
+    request: new Request('https://sccoiffure83.fr/tarifs'),
   })
 }
 
@@ -33,8 +33,8 @@ test('PageHeadCarriesJsonLd', async () => {
 
 test('PageHeadCarriesCanonicalAndOpenGraph', async () => {
   const html = await page()
-  expect(html).toContain('<link rel="canonical" href="https://sccoiffure83.fr/tarifs/">')
-  expect(html).toContain('<meta property="og:url" content="https://sccoiffure83.fr/tarifs/">')
+  expect(html).toContain('<link rel="canonical" href="https://sccoiffure83.fr/tarifs">')
+  expect(html).toContain('<meta property="og:url" content="https://sccoiffure83.fr/tarifs">')
   expect(html).toContain('<meta property="og:locale" content="fr_FR">')
   expect(html).toContain('<meta name="description" content="Salon de coiffure à La Seyne-sur-Mer">')
 })

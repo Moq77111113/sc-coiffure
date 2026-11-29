@@ -14,7 +14,7 @@ type Props = { title: string; description: string }
 
 const { title, description } = Astro.props
 const site = siteUrl(Astro.site)
-const canonical = new URL(Astro.url.pathname, site).href
+const canonical = new URL(Astro.routePattern, site).href
 const schema = JSON.stringify(hairSalonSchema(site))
 
 function siteUrl(site: URL | undefined): URL {

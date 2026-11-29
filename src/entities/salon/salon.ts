@@ -2,9 +2,11 @@ import data from './salon.json'
 
 export type Craft = 'coiffure' | 'ongles' | 'esthetique'
 
+export type Profile = { label: string; link: string }
+
 export type Member =
   | { kind: 'employee'; name: string; craft: Craft }
-  | { kind: 'independent'; name: string; craft: Craft; link: string }
+  | { kind: 'independent'; name: string; craft: Craft; business: string; link: string; profiles: Profile[] }
 
 export type Salon = {
   name: string

@@ -12,14 +12,34 @@ async function page(): Promise<string> {
   })
 }
 
+function noscript(html: string): string {
+  return html.match(/<noscript>.*?<\/noscript>/s)?.[0] ?? ''
+}
+
 afterEach(() => vi.unstubAllEnvs())
 
 test('ReserverPageMountsPlanityAppointment', async () => {
   const html = await page()
-  expect(html).toContain('id="planity"')
   expect(html).toContain('appointmentContainer')
   expect(html).toContain('polyfills.latest.js')
   expect(html).toContain('app.latest.js')
+})
+
+test('ReserverPageShowsLoadingLine', async () => {
+  const html = await page()
+  expect(html).toMatch(/<div id="planity"[^>]*>\s*<p[^>]*>Chargement des disponibilités…<\/p>\s*<\/div>/)
+})
+
+test('ReserverPageDeclaresPlanityBeforeItsScripts', async () => {
+  const html = await page()
+  const config = html.indexOf('window.planity')
+  expect(config).not.toBe(-1)
+  expect(config).toBeLessThan(html.indexOf('polyfills.latest.js'))
+})
+
+test('ReserverPagePassesBookingKey', async () => {
+  const html = await page()
+  expect(html).toContain('"dummy-key"')
 })
 
 test('ReserverPageOffersPhoneFallback', async () => {
@@ -28,10 +48,9 @@ test('ReserverPageOffersPhoneFallback', async () => {
 })
 
 test('ReserverPageLinksPlanityWithoutScript', async () => {
-  const html = await page()
-  expect(html).toMatch(
-    /<noscript>.*href="https:\/\/www\.planity\.com\/sc-coiffure-83500-la-seyne-sur-mer".*<\/noscript>/s,
-  )
+  const html = noscript(await page())
+  expect(html).toContain('href="https://www.planity.com/sc-coiffure-83500-la-seyne-sur-mer"')
+  expect(html).toContain('href="tel:+33988048576"')
 })
 
 test('BookingKeyReturnsConfiguredKey', () => {

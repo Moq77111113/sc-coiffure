@@ -3,5 +3,7 @@ import { defineConfig } from 'astro/config'
 
 export default defineConfig({
   site: 'https://sccoiffure83.fr',
+  trailingSlash: 'never',
+  build: { format: 'file' },
   integrations: [sitemap()],
 })

@@ -9,6 +9,10 @@ async function page(): Promise<string> {
   return container.renderToString(Index, { request: new Request('https://sccoiffure83.fr/') })
 }
 
+function team(html: string): string {
+  return html.match(/<section[^>]*aria-labelledby="team".*?<\/section>/s)?.[0] ?? ''
+}
+
 function visit(html: string): string {
   return html.match(/<section[^>]*aria-labelledby="visit".*?<\/section>/s)?.[0] ?? ''
 }
@@ -64,6 +68,15 @@ test('IndexShowsTeamWithoutGenevieve', async () => {
     expect(html).toContain(`>${name}<`)
   }
   expect(html).not.toContain('Geneviève')
+})
+
+test('IndexLinksIndependentPages', async () => {
+  const html = team(await page())
+  expect(html).toMatch(
+    /<a[^>]*href="https:\/\/www\.planity\.com\/nails-by-jadou-chez-sc-coiffure-manucure-japonaise-russe-83500-la-seyne-sur-mer"[^>]*>Nails by Jadou<\/a>/,
+  )
+  expect(html).toMatch(/<a[^>]*href="https:\/\/www\.instagram\.com\/nailsbyjadouu\/"[^>]*>Instagram @nailsbyjadouu<\/a>/)
+  expect(html).toMatch(/<a[^>]*href="https:\/\/www\.dsbeautezen\.fr\/"[^>]*>DS Beauté Zen<\/a>/)
 })
 
 test('IndexShowsTeamInitials', async () => {

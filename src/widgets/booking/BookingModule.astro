@@ -6,7 +6,9 @@ const { links, phone, phoneLink } = salon()
 const key = bookingKey()
 ---
 
-<div id="planity"></div>
+<div id="planity">
+  <p>Chargement des disponibilités…</p>
+</div>
 <noscript>
   <p>
     <a href={links.planity}>Réserver sur Planity</a> ou appeler le <a href={phoneLink}>{phone}</a>

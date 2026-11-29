@@ -23,6 +23,11 @@ test('PrivacyPolicyKeepsContact', async () => {
   expect(html).toContain('contact@sccoiffure83.fr')
 })
 
+test('LegalTitlesUseDotSeparator', async () => {
+  expect(await render(MentionsLegales, '/mentions-legales')).toContain('<title>Mentions légales · SC Coiffure</title>')
+  expect(await render(Confidentialite, '/confidentialite')).toContain('<title>Confidentialité · SC Coiffure</title>')
+})
+
 test('FooterLinksToEveryPage', async () => {
   const html = await render(MentionsLegales, '/mentions-legales')
   expect(html).toContain('href="/tarifs"')
