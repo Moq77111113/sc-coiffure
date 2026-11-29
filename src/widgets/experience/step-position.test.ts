@@ -17,6 +17,6 @@ test('StepPositionFollowsUnevenArticles', () => expect(stepPosition([0, 400, 160
 
 test('StepPositionOfOneArticleIsZero', () => expect(stepPosition([300], 900)).toBe(0))
 
-test('StepPositionIgnoresArticlesAtTheSameTop', () => expect(stepPosition([500, 500], 500)).toBe(0))
+test('StepPositionIgnoresArticlesAtTheSameCentre', () => expect(stepPosition([500, 500], 500)).toBe(0))
 
-test('StepPositionSkipsDuplicateTop', () => expect(stepPosition([0, 0, 800], 700)).toBe(2))
+test('StepPositionSkipsDuplicateCentre', () => expect(stepPosition([0, 0, 800], 700)).toBe(2))

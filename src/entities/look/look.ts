@@ -71,5 +71,8 @@ function linear(hex: string): Colour {
 
 function channel(byte: number): number {
   const srgb = byte / 255
-  return srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4
+  if (srgb <= 0.04045) {
+    return srgb / 12.92
+  }
+  return ((srgb + 0.055) / 1.055) ** 2.4
 }

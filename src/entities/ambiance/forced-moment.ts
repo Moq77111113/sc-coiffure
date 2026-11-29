@@ -1,12 +1,12 @@
 const hour = /^(\d{1,2}):(\d{2})$/
 
 export function forcedMoment(search: string, now: Date): Date {
-  const wanted = new URLSearchParams(search).get('heure')?.match(hour)
-  if (!wanted) {
+  const digits = new URLSearchParams(search).get('heure')?.match(hour)
+  if (!digits) {
     return now
   }
-  const hours = Number(wanted[1])
-  const minutes = Number(wanted[2])
+  const hours = Number(digits[1])
+  const minutes = Number(digits[2])
   if (hours > 23 || minutes > 59) {
     return now
   }
