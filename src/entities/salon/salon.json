@@ -1,0 +1,20 @@
+{
+  "name": "SC Coiffure",
+  "address": { "street": "5 Av. Garibaldi", "zip": "83500", "city": "La Seyne-sur-Mer" },
+  "geo": { "lat": 43.100062, "lon": 5.882509 },
+  "phone": "09 88 04 85 76",
+  "phoneLink": "tel:+33988048576",
+  "email": "contact@sccoiffure83.fr",
+  "links": {
+    "planity": "#a-fournir",
+    "instagram": "https://www.instagram.com/sccoiffure83/",
+    "facebook": "https://www.facebook.com/profile.php?id=61554010650523"
+  },
+  "team": [
+    { "kind": "employee", "name": "Séverine", "craft": "coiffure" },
+    { "kind": "employee", "name": "Cécile", "craft": "coiffure" },
+    { "kind": "employee", "name": "Manon", "craft": "coiffure" },
+    { "kind": "independent", "name": "Jade", "craft": "ongles", "link": "#a-fournir" },
+    { "kind": "independent", "name": "Diana", "craft": "esthetique", "link": "#a-fournir" }
+  ]
+}
