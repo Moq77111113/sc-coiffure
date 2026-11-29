@@ -1,13 +1,13 @@
-import data from './buildings.json'
+import buildings from './buildings.json'
 
 export type Footprint = { ring: [number, number][]; height: number }
 
 export type Port = {
   footprints: Footprint[]
-  coast: [number, number][][]
+  water: [number, number][][]
   bounds: { size: number }
 }
 
 export function port(): Port {
-  return data as Port
+  return buildings as Port
 }
