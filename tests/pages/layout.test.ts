@@ -91,3 +91,9 @@ test('PillStatusWrapsInsteadOfTruncating', () => {
   expect(pill).toMatch(/\.pill \{[^}]*width: fit-content;/)
   expect(pill).toMatch(/\[data-label\] \{[^}]*text-wrap: balance;/)
 })
+
+test('HeadingsBalanceAndBodyTextAvoidsOrphans', () => {
+  const css = readFileSync('src/app/style/base.css', 'utf8')
+  expect(css).toMatch(/h1,\s*h2,\s*h3 \{[^}]*text-wrap: balance;/)
+  expect(css).toMatch(/p,\s*li \{[^}]*text-wrap: pretty;/)
+})

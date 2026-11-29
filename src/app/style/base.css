@@ -55,6 +55,12 @@ h3 {
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 h2 {
