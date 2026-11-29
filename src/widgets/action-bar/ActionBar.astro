@@ -1,7 +1,13 @@
-<a class="book" href="/reserver">Réserver<span aria-hidden="true">→</span></a>
+---
+type Props = { href: string }
+
+const { href } = Astro.props
+---
+
+<a class="action" href={href}><slot /><span aria-hidden="true">→</span></a>
 
 <style>
-  .book {
+  .action {
     position: fixed;
     bottom: calc(env(safe-area-inset-bottom) + var(--frame-inset) + 18px);
     left: 50%;
@@ -22,11 +28,11 @@
     box-shadow: var(--lift);
   }
 
-  .book:focus-visible {
+  .action:focus-visible {
     box-shadow: var(--halo), var(--lift);
   }
 
-  .book span {
+  .action span {
     display: grid;
     place-items: center;
     width: 40px;

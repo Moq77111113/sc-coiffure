@@ -85,3 +85,8 @@ test('ReserverKeepsPlanityInsideColumn', async () => {
     /\.booking :global\(\.planity_appointment_mobile_container\) \{\s*width: auto;\s*margin-inline: 0;\s*\}/,
   )
 })
+
+test('ReserverActionBarCallsTheSalon', async () => {
+  const bars = [...(await page()).matchAll(/<a class="action" href="([^"]*)"[^>]*>([^<]*)/g)]
+  expect(bars.map(([, href, label]) => [href, label])).toEqual([['tel:+33988048576', 'Appeler le salon']])
+})

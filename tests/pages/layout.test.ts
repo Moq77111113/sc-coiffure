@@ -24,8 +24,8 @@ function pill(html: string): string {
   return html.match(/<header class="pill".*?<\/header>/s)?.[0] ?? ''
 }
 
-function bookingBar(html: string): string {
-  return html.match(/<a class="book".*?<\/a>/s)?.[0] ?? ''
+function actionBar(html: string): string {
+  return html.match(/<a class="action".*?<\/a>/s)?.[0] ?? ''
 }
 
 test('PageHeadCarriesJsonLd', async () => {
@@ -76,9 +76,9 @@ test('PillCallsTheSalon', async () => {
   expect(pill(html)).toMatch(/<a class="call" href="tel:\+33988048576" aria-label="Appeler le salon"/)
 })
 
-test('BookingBarLeadsToReserver', async () => {
+test('ActionBarLeadsToReserver', async () => {
   const html = await page()
-  expect(bookingBar(html)).toMatch(/^<a class="book" href="\/reserver"[^>]*>Réserver/)
+  expect(actionBar(html)).toMatch(/^<a class="action" href="\/reserver"[^>]*>Réserver/)
 })
 
 test('FocusScrollsClearOfPillAndBookingBar', () => {

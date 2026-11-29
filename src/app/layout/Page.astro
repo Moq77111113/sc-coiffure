@@ -7,7 +7,7 @@ import '~/app/style/tokens.css'
 import '~/app/style/base.css'
 import { hairSalonSchema } from '~/entities/salon/hair-salon-schema'
 import { shareImage } from '~/entities/salon/share-image'
-import BookingBar from '~/widgets/booking-bar/BookingBar.astro'
+import ActionBar from '~/widgets/action-bar/ActionBar.astro'
 import SiteFooter from '~/widgets/footer/SiteFooter.astro'
 import StatusPill from '~/widgets/status-pill/StatusPill.astro'
 
@@ -53,6 +53,6 @@ function siteUrl(site: URL | undefined): URL {
       <slot />
       <SiteFooter />
     </main>
-    <BookingBar />
+    <slot name="action"><ActionBar href="/reserver">Réserver</ActionBar></slot>
   </body>
 </html>

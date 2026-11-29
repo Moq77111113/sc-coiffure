@@ -1,6 +1,7 @@
 ---
 import Page from '~/app/layout/Page.astro'
 import { salon } from '~/entities/salon/salon'
+import ActionBar from '~/widgets/action-bar/ActionBar.astro'
 import BookingModule from '~/widgets/booking/BookingModule.astro'
 
 const { phone, phoneLink } = salon()
@@ -16,6 +17,7 @@ const { phone, phoneLink } = salon()
     <BookingModule />
     <p class="call">Plutôt par téléphone : <a href={phoneLink}>{phone}</a></p>
   </section>
+  <ActionBar slot="action" href={phoneLink}>Appeler le salon</ActionBar>
 </Page>
 
 <style>
