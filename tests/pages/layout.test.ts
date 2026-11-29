@@ -97,3 +97,8 @@ test('HeadingsBalanceAndBodyTextAvoidsOrphans', () => {
   expect(css).toMatch(/h1,\s*h2,\s*h3 \{[^}]*text-wrap: balance;/)
   expect(css).toMatch(/p,\s*li \{[^}]*text-wrap: pretty;/)
 })
+
+test('LinksUseInkColour', () => {
+  const css = readFileSync('src/app/style/base.css', 'utf8')
+  expect(css).toMatch(/\na \{\s*color: var\(--ink\);/)
+})

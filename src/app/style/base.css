@@ -58,6 +58,10 @@ h3 {
   text-wrap: balance;
 }
 
+a {
+  color: var(--ink);
+}
+
 p,
 li {
   text-wrap: pretty;
