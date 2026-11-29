@@ -49,17 +49,17 @@ test('ExperienceWrapsEveryServiceStep', async () => {
 
 test('ExperienceShowsStillsWithAlt', async () => {
   const html = experience(await page())
-  const stills = [...html.matchAll(/<img[^>]*src="(\/looks\/[a-z]+\.webp)"[^>]*alt="([^"]+)"/g)]
+  const stills = [...html.matchAll(/<img[^>]*src="(\/stills\/[a-z]+\.webp)"[^>]*alt="([^"]+)"/g)]
   expect(stills.map((match) => match[1])).toEqual(
-    ['coupe', 'couleur', 'balayage', 'brillance', 'ongles', 'esthetique'].map((step) => `/looks/${step}.webp`),
+    ['coupe', 'couleur', 'balayage', 'brillance', 'ongles', 'esthetique'].map((step) => `/stills/${step}.webp`),
   )
   expect(stills[0]?.[2]).toBe('Mèche brun expresso, grande boucle')
 })
 
-test('ExperienceLoadsOnlyFirstStillEagerly', async () => {
+test('ExperienceLoadsStillsOnlyWhenShown', async () => {
   const html = experience(await page())
   const loading = [...html.matchAll(/<img[^>]*loading="([a-z]+)"/g)].map((match) => match[1])
-  expect(loading).toEqual(['eager', 'lazy', 'lazy', 'lazy', 'lazy', 'lazy'])
+  expect(loading).toEqual(['lazy', 'lazy', 'lazy', 'lazy', 'lazy', 'lazy'])
 })
 
 test('IndexOrdersSections', async () => {
@@ -157,7 +157,7 @@ test('PortMapCreditsOpenStreetMap', async () => {
 
 test('PortMapShowsStillWithAlt', async () => {
   const html = portMap(await page())
-  expect(html).toMatch(/<img[^>]*src="\/port\.webp"[^>]*alt="Maquette du port de La Seyne, le salon au 5 avenue Garibaldi"/)
+  expect(html).toMatch(/<img[^>]*src="\/stills\/port\.webp"[^>]*alt="Maquette du port de La Seyne, le salon au 5 avenue Garibaldi"/)
 })
 
 test('PortMapKeepsVisitCard', async () => {
@@ -171,7 +171,7 @@ test('PortMapKeepsVisitCard', async () => {
 
 test('NoScriptShowsStills', async () => {
   const html = await page()
-  expect(experience(html)).toContain('src="/looks/coupe.webp"')
-  expect(portMap(html)).toContain('src="/port.webp"')
+  expect(experience(html)).toContain('src="/stills/coupe.webp"')
+  expect(portMap(html)).toContain('src="/stills/port.webp"')
   expect(html).not.toContain('<canvas')
 })

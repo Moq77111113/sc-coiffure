@@ -4,7 +4,7 @@ export type LockUniforms = ReturnType<typeof lockUniforms>
 
 const vertexShader = `
   uniform sampler2D uFrames;
-  uniform float uSeg, uTime, uSpread, uFrizz, uCut, uWidth, uVel;
+  uniform float uSeg, uTime, uSpread, uFrizz, uCut, uWidth, uVel, uGrow;
   attribute float aAlong, aSide;
   attribute vec4 aStrand;
   attribute vec3 aExtra;
@@ -27,7 +27,7 @@ const vertexShader = `
     return c + b * x + n * y;
   }
   void main() {
-    float reach = 1.0 - uCut * (1.0 - aExtra.x);
+    float reach = (1.0 - uCut * (1.0 - aExtra.x)) * uGrow;
     float v = min(aAlong, reach);
     vec3 p = at(v);
     vec3 p2 = at(min(reach, v + 1.0 / uSeg) + 0.0001);
@@ -90,6 +90,7 @@ export function lockUniforms(frames: DataTexture, segments: number, width: numbe
     uSpread: { value: 0.2 },
     uFrizz: { value: 0.01 },
     uCut: { value: 1 },
+    uGrow: { value: 0 },
     uWidth: { value: width },
     uRoot: { value: new Vector3() },
     uTip: { value: new Vector3() },

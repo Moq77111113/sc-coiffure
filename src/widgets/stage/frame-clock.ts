@@ -7,3 +7,7 @@ export function tick(clock: Clock, now: number): Clock {
   const delta = Math.min(deltaCap, (now - clock.last) / 1000)
   return { last: now, time: clock.time + delta, delta }
 }
+
+export function restart(clock: Clock, now: number): Clock {
+  return { last: now, time: clock.time, delta: 0 }
+}

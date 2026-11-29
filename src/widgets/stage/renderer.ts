@@ -1,6 +1,7 @@
 import { Vector2, WebGLRenderer, type Camera, type Scene } from 'three'
 import { canDraw } from './can-draw'
-import { tick, type Clock } from './frame-clock'
+import { restart, tick, type Clock } from './frame-clock'
+import type { Surface } from './stage-surface'
 
 export type Shot = {
   scene: Scene
@@ -13,29 +14,47 @@ export type Stage = { kind: 'playing' } | { kind: 'failed'; error: string }
 
 type Start = { kind: 'ready'; renderer: WebGLRenderer } | { kind: 'failed'; error: string }
 
+export type GpuSurface = Extract<Surface, { kind: 'gpu' }>
+
 const pixelRatioCap = 2
 const fadeIn = 400
 
-export async function playStage(mount: HTMLElement, build: () => Shot): Promise<Stage> {
-  const start = startRenderer()
+export async function playStage(mount: HTMLElement, surface: GpuSurface, build: (renderer: WebGLRenderer) => Shot): Promise<Stage> {
+  const start = startRenderer(surface)
   if (start.kind === 'failed') {
     return start
   }
   const { renderer } = start
-  const shot = build()
-  mount.append(renderer.domElement)
+  const shot = build(renderer)
+  const canvas = renderer.domElement
+  mount.append(canvas)
   fit(renderer, mount, shot)
-  new ResizeObserver(() => fit(renderer, mount, shot)).observe(mount)
-  await renderer.compileAsync(shot.scene, shot.camera)
-  loop(renderer, mount, shot)
+  const resizer = new ResizeObserver(() => fit(renderer, mount, shot))
+  resizer.observe(mount)
+  try {
+    await renderer.compileAsync(shot.scene, shot.camera)
+  } catch (error) {
+    resizer.disconnect()
+    canvas.remove()
+    return { kind: 'failed', error: String(error) }
+  }
+  const stop = loop(renderer, mount, shot)
+  canvas.addEventListener(
+    'webglcontextlost',
+    () => {
+      stop()
+      resizer.disconnect()
+      canvas.remove()
+    },
+    { once: true },
+  )
   return { kind: 'playing' }
 }
 
-function startRenderer(): Start {
-  const canvas = document.createElement('canvas')
+function startRenderer({ canvas, context }: GpuSurface): Start {
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0'
   try {
-    return { kind: 'ready', renderer: new WebGLRenderer({ canvas, antialias: true, alpha: true }) }
+    return { kind: 'ready', renderer: new WebGLRenderer({ canvas, context }) }
   } catch (error) {
     return { kind: 'failed', error: String(error) }
   }
@@ -48,28 +67,41 @@ function fit(renderer: WebGLRenderer, mount: HTMLElement, shot: Shot): void {
   shot.resize(buffer.x, buffer.y)
 }
 
-function loop(renderer: WebGLRenderer, mount: HTMLElement, shot: Shot): void {
+function loop(renderer: WebGLRenderer, mount: HTMLElement, shot: Shot): () => void {
   let entries: IntersectionObserverEntry[] = []
   let frame = 0
   let clock: Clock = { last: 0, time: 0, delta: 0 }
-  const draw = (now: number): void => {
-    clock = tick(clock, now)
+  const paint = (): void => {
     shot.advance(clock.time, clock.delta)
     renderer.render(shot.scene, shot.camera)
     reveal(renderer.domElement)
     frame = requestAnimationFrame(draw)
   }
+  const draw = (now: number): void => {
+    clock = tick(clock, now)
+    paint()
+  }
+  const resume = (now: number): void => {
+    clock = restart(clock, now)
+    paint()
+  }
   const schedule = (): void => {
     cancelAnimationFrame(frame)
     if (canDraw(entries, document)) {
-      frame = requestAnimationFrame(draw)
+      frame = requestAnimationFrame(resume)
     }
   }
-  new IntersectionObserver((changes) => {
+  const observer = new IntersectionObserver((changes) => {
     entries = changes
     schedule()
-  }).observe(mount)
+  })
+  observer.observe(mount)
   document.addEventListener('visibilitychange', schedule)
+  return () => {
+    observer.disconnect()
+    document.removeEventListener('visibilitychange', schedule)
+    cancelAnimationFrame(frame)
+  }
 }
 
 function reveal(canvas: HTMLCanvasElement): void {

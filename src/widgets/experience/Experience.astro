@@ -2,20 +2,26 @@
 import { looks } from '~/entities/look/look'
 
 const stills = looks()
+
+function rgb(tone: [number, number, number]): string {
+  return `rgb(${tone.map((channel) => Math.round(channel * 255)).join(' ')})`
+}
 ---
 
 <section id="experience" aria-label="Prestations">
-  <div class="stage">
+  <div class="stage" style={`--tone: ${rgb(stills[0]?.tone ?? [1, 1, 1])}`}>
     {
       stills.map((look, index) => (
         <img
           class:list={{ on: index === 0 }}
-          src={`/looks/${look.step}.webp`}
+          src={`/stills/${look.step}.webp`}
           alt={look.alt}
-          width="780"
-          height="1688"
-          loading={index === 0 ? 'eager' : 'lazy'}
+          width="640"
+          height="1000"
+          loading="lazy"
           data-step={look.step}
+          data-tone={rgb(look.tone)}
+          style={`--step: ${index + 1}`}
         />
       ))
     }
@@ -27,36 +33,59 @@ const stills = looks()
 </section>
 
 <script>
-  import '~/widgets/experience/stills'
   import '~/widgets/experience/experience'
 </script>
 
 <style>
-  :global(html:has(#experience)) {
-    scroll-snap-type: y proximity;
+  :global(html[data-snap]) {
+    scroll-snap-type: y mandatory;
+    scroll-padding-block: 0;
+  }
+
+  :global(html[data-snap] #cover),
+  .steps :global(li) {
+    scroll-margin-block: 0;
   }
 
   section {
+    --glow-x: 50%;
+    --glow-y: 40%;
+    --night-sky: #130d0d;
+    margin-block-start: -100svh;
     margin-inline: calc(-1 * var(--gutter));
     touch-action: pan-y pinch-zoom;
   }
 
   .stage {
+    --sky: color-mix(in srgb, var(--tone), rgb(255 158 97) calc(var(--golden, 0) * 80%));
     position: sticky;
     top: 0;
     height: 100svh;
     overflow: clip;
-    background: var(--sand);
+    background:
+      radial-gradient(ellipse 66% 83% at var(--glow-x) var(--glow-y), rgb(255 250 240 / 0.18), transparent),
+      linear-gradient(color-mix(in srgb, var(--sky), rgb(255 245 224) 60%), color-mix(in srgb, var(--sky), black 12%));
+  }
+
+  :global(html[data-ambiance='night']) .stage {
+    background:
+      radial-gradient(ellipse 50% 62% at var(--glow-x) var(--glow-y), color-mix(in srgb, var(--sky) 55%, var(--night-sky)), var(--night-sky));
   }
 
   .stage img {
+    display: none;
     position: absolute;
-    inset: 0;
+    top: var(--pill-clearance);
+    left: 0;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: calc(100% - var(--pill-clearance) - var(--bar-clearance) - 12rem);
+    object-fit: contain;
     opacity: 0;
     transition: opacity 400ms;
+  }
+
+  [data-stage='still'] .stage img {
+    display: block;
   }
 
   .stage img.on {
@@ -70,12 +99,60 @@ const stills = looks()
 
   .steps {
     position: relative;
-    margin-block-start: -100svh;
     padding-inline: var(--gutter);
+  }
+
+  @media (min-width: 1024px), (min-width: 640px) and (orientation: landscape) {
+    section {
+      --glow-x: 70%;
+      --glow-y: 50%;
+    }
+
+    .stage img {
+      left: 44%;
+      width: 56%;
+      height: calc(100% - var(--pill-clearance) - var(--bar-clearance));
+    }
+  }
+
+  @media (scripting: none) {
+    section {
+      display: grid;
+      margin-block-start: 0;
+    }
+
+    .stage,
+    .steps,
+    .steps > :global(ol) {
+      display: contents;
+    }
+
+    .mount {
+      display: none;
+    }
+
+    .stage img {
+      display: block;
+      position: relative;
+      top: 0;
+      grid-row: var(--step);
+      grid-column: 1;
+      justify-self: end;
+      height: calc(100svh - var(--pill-clearance) - var(--bar-clearance) - 12rem);
+      margin-block-start: var(--pill-clearance);
+      opacity: 1;
+    }
+
+    .steps :global(li) {
+      grid-row: var(--step);
+      grid-column: 1;
+      padding-inline: var(--gutter);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .stage img {
+      display: block;
       transition: none;
     }
   }

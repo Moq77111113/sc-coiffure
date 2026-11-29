@@ -1,12 +1,21 @@
-<div class="cover">
+<div id="cover">
   <p class="line">{'Salon de coiffure\u00a0· La Seyne-sur-Mer'}</p>
   <h1>SC Coiffure</h1>
 </div>
 
 <style>
-  .cover {
-    padding-block: 32px 64px;
+  #cover {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: end;
+    height: 100svh;
+    margin-block-start: calc(-1 * var(--pill-clearance));
+    padding-block: var(--pill-clearance) var(--bar-clearance);
     text-align: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-block-start: calc(-1 * var(--pill-clearance));
   }
 
   .line {
@@ -23,5 +32,17 @@
     font-weight: 300;
     line-height: 0.9;
     letter-spacing: -0.045em;
+  }
+
+  @media (min-width: 1024px), (min-width: 640px) and (orientation: landscape) {
+    #cover {
+      align-content: center;
+      padding-inline: clamp(24px, 6vw, 96px);
+      text-align: start;
+    }
+
+    h1 {
+      font-size: clamp(4.5rem, 1rem + 7vw, 8.5rem);
+    }
   }
 </style>

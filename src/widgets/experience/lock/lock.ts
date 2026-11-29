@@ -8,7 +8,7 @@ import { strandAttributes } from './strands'
 
 export type Lock = { pivot: Group; uniforms: LockUniforms; frames: Float32Array; texture: DataTexture }
 
-export type Pose = { time: number; velocity: number; rim: number }
+export type Pose = { time: number; velocity: number; rim: number; grow: number }
 
 const segments = 64
 const widths: Record<Pointer, number> = { coarse: 0.0042, fine: 0.0036 }
@@ -37,6 +37,7 @@ export function poseLock(lock: Lock, blend: Blend, pose: Pose): void {
   uniforms.uTime.value = pose.time
   uniforms.uVel.value = pose.velocity
   uniforms.uRimStrength.value = pose.rim
+  uniforms.uGrow.value = pose.grow
   centreFrames(blend.shape, segments, pose.time, lock.frames)
   lock.texture.needsUpdate = true
 }

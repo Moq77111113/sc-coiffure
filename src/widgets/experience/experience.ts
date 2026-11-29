@@ -1,44 +1,47 @@
-import { canAnimate } from '~/widgets/stage/can-animate'
-import type { Stage } from '~/widgets/stage/renderer'
+import { afterPaint } from '~/widgets/stage/after-paint'
+import type { GpuSurface, Stage } from '~/widgets/stage/renderer'
+import { stageSettled } from '~/widgets/stage/stage-settled'
+import { stageSurface } from '~/widgets/stage/stage-surface'
+import { showStills } from './stills'
+import { trackSteps } from './step-tracker'
 
-const nearViewport = '200px'
-
-function wait(): void {
+function start(): void {
   const section = document.querySelector<HTMLElement>('#experience')
   const mount = section?.querySelector<HTMLElement>('.mount')
-  if (!section || !mount) {
+  const cover = document.querySelector<HTMLElement>('#cover')
+  if (!section || !mount || !cover) {
     return
   }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) {
-        return
-      }
-      observer.disconnect()
-      if (!canAnimate(window)) {
-        return
-      }
-      void play(section, mount)
-    },
-    { rootMargin: nearViewport },
-  )
-  observer.observe(section)
+  trackSteps(section, cover)
+  afterPaint(() => void choose(section, mount))
 }
 
-async function play(section: HTMLElement, mount: HTMLElement): Promise<void> {
-  const stage = await lockStage(section, mount)
+async function choose(section: HTMLElement, mount: HTMLElement): Promise<void> {
+  await settle(section, mount)
+  document.dispatchEvent(new Event(stageSettled))
+}
+
+async function settle(section: HTMLElement, mount: HTMLElement): Promise<void> {
+  const surface = stageSurface(window)
+  if (surface.kind === 'still') {
+    showStills(section)
+    return
+  }
+  mount.addEventListener('webglcontextlost', () => showStills(section), { capture: true, once: true })
+  const stage = await lockStage(section, mount, surface)
   if (stage.kind === 'failed') {
-    console.warn('experience: stills kept', stage.error)
+    console.warn('experience: stills shown', stage.error)
+    showStills(section)
   }
 }
 
-async function lockStage(section: HTMLElement, mount: HTMLElement): Promise<Stage> {
+async function lockStage(section: HTMLElement, mount: HTMLElement, surface: GpuSurface): Promise<Stage> {
   try {
     const { playLock } = await import('./lock-scene')
-    return await playLock(section, mount)
+    return await playLock(section, mount, surface)
   } catch (error) {
     return { kind: 'failed', error: String(error) }
   }
 }
 
-wait()
+start()

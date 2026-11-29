@@ -1,24 +1,12 @@
-import { scrollStep } from './scroll-step'
-
-function follow(): void {
-  const articles = [...document.querySelectorAll<HTMLElement>('#experience article[data-step]')]
-  const stills = [...document.querySelectorAll<HTMLImageElement>('#experience .stage img[data-step]')]
-  if (articles.length === 0) {
-    return
-  }
-  let frame = 0
-  const schedule = (): void => {
-    cancelAnimationFrame(frame)
-    frame = requestAnimationFrame(() => show(articles, stills))
-  }
-  addEventListener('scroll', schedule, { passive: true })
-  addEventListener('resize', schedule)
-  show(articles, stills)
+export function showStills(section: HTMLElement): void {
+  const stills = [...section.querySelectorAll<HTMLImageElement>('.stage img[data-step]')]
+  section.dataset['stage'] = 'still'
+  section.addEventListener('stepchange', () => show(section, stills))
+  show(section, stills)
 }
 
-function show(articles: HTMLElement[], stills: HTMLImageElement[]): void {
-  const step = articles[Math.round(scrollStep(articles))]?.dataset['step']
-  stills.forEach((still) => still.classList.toggle('on', still.dataset['step'] === step))
+function show(section: HTMLElement, stills: HTMLImageElement[]): void {
+  const current = stills[Number(section.dataset['active'] ?? 0)]
+  stills.forEach((still) => still.classList.toggle('on', still === current))
+  current?.parentElement?.style.setProperty('--tone', current.dataset['tone'] ?? '')
 }
-
-follow()
