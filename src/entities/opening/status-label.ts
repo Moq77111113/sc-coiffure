@@ -12,9 +12,9 @@ const names: Record<Weekday, string> = {
 
 export function statusLabel(status: OpeningStatus): string {
   if (status.kind === 'open') {
-    return `Ouvert · ferme à ${hour(status.closesAt)}`
+    return `Ouvert\u00a0· ferme à ${hour(status.closesAt)}`
   }
-  return `Fermé · ouvre ${when(status)} ${hour(status.opensAt)}`
+  return `Fermé\u00a0· ouvre ${when(status)} ${hour(status.opensAt)}`
 }
 
 function when(status: Extract<OpeningStatus, { kind: 'closed' }>): string {
