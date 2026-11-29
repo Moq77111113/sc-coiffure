@@ -14,7 +14,7 @@ export function sunElevation(at: Date, place: Place): number {
 }
 
 function fractionalYear(at: Date): number {
-  const day = (at.getTime() - Date.UTC(at.getUTCFullYear(), 0, 0)) / 86_400_000
+  const day = Math.floor((at.getTime() - Date.UTC(at.getUTCFullYear(), 0, 0)) / 86_400_000)
   const hours = at.getUTCHours() + at.getUTCMinutes() / 60
   return ((2 * Math.PI) / 365) * (day - 1 + (hours - 12) / 24)
 }
