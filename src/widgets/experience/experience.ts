@@ -1,8 +1,12 @@
+import { canAnimate } from '~/widgets/stage/can-animate'
 import type { Stage } from '~/widgets/stage/renderer'
 
 const nearViewport = '200px'
 
 function wait(): void {
+  if (!canAnimate(window)) {
+    return
+  }
   const section = document.querySelector<HTMLElement>('#experience')
   const mount = section?.querySelector<HTMLElement>('.mount')
   if (!section || !mount) {

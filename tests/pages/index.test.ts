@@ -172,3 +172,10 @@ test('PortMapKeepsVisitCard', async () => {
   expect(html).toMatch(/<a[^>]*href="tel:\+33988048576"[^>]*>09 88 04 85 76<\/a>/)
   expect(html).toContain('href="https://www.google.com/maps/dir/?api=1&amp;destination=43.100062,5.882509"')
 })
+
+test('NoScriptShowsStills', async () => {
+  const html = await page()
+  expect(experience(html)).toContain('src="/looks/coupe.webp"')
+  expect(portMap(html)).toContain('src="/port.webp"')
+  expect(html).not.toContain('<canvas')
+})
