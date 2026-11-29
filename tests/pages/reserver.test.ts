@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { experimental_AstroContainer } from 'astro/container'
 import { afterEach, expect, test, vi } from 'vitest'
 import { bookingKey } from '~/entities/salon/booking-key'
@@ -70,4 +71,9 @@ test('BookingKeyMissingFailsProductionBuild', () => {
   vi.stubEnv('PUBLIC_PLANITY_KEY', '')
   vi.stubEnv('PROD', true)
   expect(() => bookingKey()).toThrow('missing PUBLIC_PLANITY_KEY')
+})
+
+test('ReserverHidesLoadingLineWithoutScript', () => {
+  const component = readFileSync('src/widgets/booking/BookingModule.astro', 'utf8')
+  expect(component).toMatch(/@media \(scripting: none\) \{\s*#planity \{\s*display: none;\s*\}\s*\}/)
 })
