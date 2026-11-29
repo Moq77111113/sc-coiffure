@@ -15,7 +15,7 @@ const sand: [number, number, number] = [0.87, 0.83, 0.77]
 /** Share of the screen height the view rises by, the salon clears the visit card below. */
 const lift = 0.24
 
-export function playPort(section: HTMLElement, mount: HTMLElement): Stage {
+export function playPort(section: HTMLElement, mount: HTMLElement): Promise<Stage> {
   return playStage(mount, () => portShot(section))
 }
 

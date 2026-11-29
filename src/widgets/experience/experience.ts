@@ -35,7 +35,7 @@ async function play(section: HTMLElement, mount: HTMLElement): Promise<void> {
 async function lockStage(section: HTMLElement, mount: HTMLElement): Promise<Stage> {
   try {
     const { playLock } = await import('./lock-scene')
-    return playLock(section, mount)
+    return await playLock(section, mount)
   } catch (error) {
     return { kind: 'failed', error: String(error) }
   }

@@ -15,7 +15,7 @@ type Motion = { step: number; velocity: number }
 const tallScreen = 0.7
 const velocityCap = 1.2
 
-export function playLock(section: HTMLElement, mount: HTMLElement): Stage {
+export function playLock(section: HTMLElement, mount: HTMLElement): Promise<Stage> {
   return playStage(mount, () => lockShot(section))
 }
 

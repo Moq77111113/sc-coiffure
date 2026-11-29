@@ -35,7 +35,7 @@ async function play(section: HTMLElement, mount: HTMLElement): Promise<void> {
 async function portStage(section: HTMLElement, mount: HTMLElement): Promise<Stage> {
   try {
     const { playPort } = await import('./port-scene')
-    return playPort(section, mount)
+    return await playPort(section, mount)
   } catch (error) {
     return { kind: 'failed', error: String(error) }
   }

@@ -16,7 +16,7 @@ type Start = { kind: 'ready'; renderer: WebGLRenderer } | { kind: 'failed'; erro
 const pixelRatioCap = 2
 const fadeIn = 400
 
-export function playStage(mount: HTMLElement, build: () => Shot): Stage {
+export async function playStage(mount: HTMLElement, build: () => Shot): Promise<Stage> {
   const start = startRenderer()
   if (start.kind === 'failed') {
     return start
@@ -26,6 +26,7 @@ export function playStage(mount: HTMLElement, build: () => Shot): Stage {
   mount.append(renderer.domElement)
   fit(renderer, mount, shot)
   new ResizeObserver(() => fit(renderer, mount, shot)).observe(mount)
+  await renderer.compileAsync(shot.scene, shot.camera)
   loop(renderer, mount, shot)
   return { kind: 'playing' }
 }
