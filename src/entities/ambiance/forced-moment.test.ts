@@ -20,3 +20,8 @@ test('ForcedMomentIsNowWithoutValidHour', () => {
   expect(forcedMoment('?heure=soir', now)).toEqual(now)
   expect(forcedMoment('?heure=25:00', now)).toEqual(now)
 })
+
+test('ForcedMomentUsesTheOffsetOfTheForcedHour', () => {
+  expect(forcedMoment('?heure=20:30', new Date('2027-03-28T00:30:00Z')).toISOString()).toBe('2027-03-28T18:30:00.000Z')
+  expect(forcedMoment('?heure=20:30', new Date('2026-10-25T00:30:00Z')).toISOString()).toBe('2026-10-25T19:30:00.000Z')
+})

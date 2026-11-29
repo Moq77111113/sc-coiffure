@@ -11,10 +11,17 @@ export function forcedMoment(search: string, now: Date): Date {
     return now
   }
   const paris = parisClock(now)
-  return new Date(Date.UTC(paris.year, paris.month - 1, paris.day, hours - paris.offset, minutes))
+  const guess = parisMoment(paris, hours, minutes, paris.offset)
+  return parisMoment(paris, hours, minutes, parisClock(guess).offset)
 }
 
-function parisClock(now: Date): { year: number; month: number; day: number; offset: number } {
+type ParisClock = { year: number; month: number; day: number; offset: number }
+
+function parisMoment(paris: ParisClock, hours: number, minutes: number, offset: number): Date {
+  return new Date(Date.UTC(paris.year, paris.month - 1, paris.day, hours - offset, minutes))
+}
+
+function parisClock(now: Date): ParisClock {
   const parts = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Paris', timeZoneName: 'shortOffset' }).formatToParts(now)
   const part = (type: string): string => parts.find((candidate) => candidate.type === type)?.value ?? ''
   return {
