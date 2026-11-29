@@ -13,12 +13,7 @@ test('AmbianceIsNightBelowSevenDegrees', () => {
   expect(ambiance(-8).night).toBe(1)
 })
 
-test('AmbianceAtFollowsForcedHour', () => {
-  const now = new Date('2026-11-29T10:00:00Z')
-  expect(ambianceAt('?heure=12:00', now).night).toBe(0)
-  expect(ambianceAt('?heure=23:30', now).night).toBe(1)
-})
-
-test('AmbianceAtFollowsNowWithoutHour', () => {
-  expect(ambianceAt('', new Date('2026-11-29T23:00:00Z')).night).toBe(1)
+test('AmbianceAtFollowsTheSunOverLaSeyne', () => {
+  expect(ambianceAt(new Date('2026-11-29T11:00:00Z')).night).toBe(0)
+  expect(ambianceAt(new Date('2026-11-29T22:30:00Z')).night).toBe(1)
 })

@@ -1,4 +1,5 @@
 import { ambianceAt } from '~/entities/ambiance/ambiance'
+import { moment } from '~/entities/ambiance/moment'
 
 const minute = 60_000
 
@@ -8,7 +9,7 @@ function follow(): void {
 }
 
 function show(): void {
-  const ambiance = ambianceAt(location.search, new Date())
+  const ambiance = ambianceAt(moment())
   document.documentElement.dataset['ambiance'] = ambiance.night > 0.5 ? 'night' : 'day'
   document.dispatchEvent(new CustomEvent('ambiance', { detail: ambiance }))
 }

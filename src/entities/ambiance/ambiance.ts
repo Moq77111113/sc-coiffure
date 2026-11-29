@@ -1,5 +1,4 @@
 import { salon } from '~/entities/salon/salon'
-import { forcedMoment } from './forced-moment'
 import { sunElevation } from './sun-elevation'
 
 export type Ambiance = { night: number; golden: number }
@@ -11,8 +10,8 @@ export function ambiance(elevation: number): Ambiance {
   }
 }
 
-export function ambianceAt(search: string, now: Date): Ambiance {
-  return ambiance(sunElevation(forcedMoment(search, now), salon().geo))
+export function ambianceAt(moment: Date): Ambiance {
+  return ambiance(sunElevation(moment, salon().geo))
 }
 
 function smooth(from: number, to: number, x: number): number {
