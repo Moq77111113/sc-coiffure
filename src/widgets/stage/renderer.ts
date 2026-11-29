@@ -1,4 +1,5 @@
 import { Vector2, WebGLRenderer, type Camera, type Scene } from 'three'
+import { canDraw } from './can-draw'
 import { tick, type Clock } from './frame-clock'
 
 export type Shot = {
@@ -47,7 +48,7 @@ function fit(renderer: WebGLRenderer, mount: HTMLElement, shot: Shot): void {
 }
 
 function loop(renderer: WebGLRenderer, mount: HTMLElement, shot: Shot): void {
-  let visible = false
+  let entries: IntersectionObserverEntry[] = []
   let frame = 0
   let clock: Clock = { last: 0, time: 0, delta: 0 }
   const draw = (now: number): void => {
@@ -59,12 +60,12 @@ function loop(renderer: WebGLRenderer, mount: HTMLElement, shot: Shot): void {
   }
   const schedule = (): void => {
     cancelAnimationFrame(frame)
-    if (visible && !document.hidden) {
+    if (canDraw(entries, document)) {
       frame = requestAnimationFrame(draw)
     }
   }
-  new IntersectionObserver((entries) => {
-    visible = entries.at(-1)?.isIntersecting ?? false
+  new IntersectionObserver((changes) => {
+    entries = changes
     schedule()
   }).observe(mount)
   document.addEventListener('visibilitychange', schedule)
