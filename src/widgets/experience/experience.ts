@@ -4,9 +4,6 @@ import type { Stage } from '~/widgets/stage/renderer'
 const nearViewport = '200px'
 
 function wait(): void {
-  if (!canAnimate(window)) {
-    return
-  }
   const section = document.querySelector<HTMLElement>('#experience')
   const mount = section?.querySelector<HTMLElement>('.mount')
   if (!section || !mount) {
@@ -18,6 +15,9 @@ function wait(): void {
         return
       }
       observer.disconnect()
+      if (!canAnimate(window)) {
+        return
+      }
       void play(section, mount)
     },
     { rootMargin: nearViewport },
