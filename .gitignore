@@ -4,3 +4,4 @@ dist/
 .netlify/
 .env*
 tmp/
+!.env.example

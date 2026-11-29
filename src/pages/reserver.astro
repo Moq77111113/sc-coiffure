@@ -1,0 +1,25 @@
+---
+import Page from '~/app/layout/Page.astro'
+import { salon } from '~/entities/salon/salon'
+import BookingModule from '~/widgets/booking/BookingModule.astro'
+
+const { phone, phoneLink } = salon()
+---
+
+<Page
+  title="Réserver · SC Coiffure"
+  description="Réservez votre rendez-vous au salon SC Coiffure à La Seyne-sur-Mer, en ligne ou par téléphone."
+>
+  <section aria-labelledby="booking">
+    <h1 id="booking">Réserver</h1>
+    <p>Choisissez votre prestation et votre créneau</p>
+    <BookingModule />
+    <p class="call">Plutôt par téléphone : <a href={phoneLink}>{phone}</a></p>
+  </section>
+</Page>
+
+<style>
+  .call {
+    margin-top: 32px;
+  }
+</style>

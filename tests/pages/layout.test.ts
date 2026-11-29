@@ -51,9 +51,9 @@ test('PillShowsWeeklyHoursWithoutScript', async () => {
   )
 })
 
-test('PillHidesLogoFromScreenReaders', async () => {
+test('PillLogoLinksHome', async () => {
   const html = await page()
-  expect(pill(html)).toMatch(/<span class="logo" aria-hidden="true"/)
+  expect(pill(html)).toMatch(/<a class="logo" href="\/" aria-label="Accueil SC Coiffure"[^>]*>sc<\/a>/)
 })
 
 test('PillCallsTheSalon', async () => {
@@ -61,7 +61,7 @@ test('PillCallsTheSalon', async () => {
   expect(pill(html)).toMatch(/<a class="call" href="tel:\+33988048576" aria-label="Appeler le salon"/)
 })
 
-test('BookingBarLinksPlanity', async () => {
+test('BookingBarLeadsToReserver', async () => {
   const html = await page()
-  expect(bookingBar(html)).toMatch(/^<a class="book" href="#a-fournir"[^>]*>Réserver sur Planity/)
+  expect(bookingBar(html)).toMatch(/^<a class="book" href="\/reserver"[^>]*>Réserver/)
 })

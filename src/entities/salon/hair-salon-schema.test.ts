@@ -32,8 +32,9 @@ test('SchemaNeverClaimsWalkIns', () =>
 test('SchemaPriceRangeFollowsCatalogue', () =>
   expect(schema.priceRange).toBe('19 € – 82 €'))
 
-test('SchemaSameAsSkipsMissingPlanity', () =>
+test('SchemaSameAsListsPlanity', () =>
   expect(schema.sameAs).toEqual([
+    'https://www.planity.com/sc-coiffure-83500-la-seyne-sur-mer',
     'https://www.instagram.com/sccoiffure83/',
     'https://www.facebook.com/profile.php?id=61554010650523',
   ]))

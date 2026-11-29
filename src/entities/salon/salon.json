@@ -6,7 +6,7 @@
   "phoneLink": "tel:+33988048576",
   "email": "contact@sccoiffure83.fr",
   "links": {
-    "planity": "#a-fournir",
+    "planity": "https://www.planity.com/sc-coiffure-83500-la-seyne-sur-mer",
     "instagram": "https://www.instagram.com/sccoiffure83/",
     "facebook": "https://www.facebook.com/profile.php?id=61554010650523"
   },
@@ -14,7 +14,7 @@
     { "kind": "employee", "name": "Séverine", "craft": "coiffure" },
     { "kind": "employee", "name": "Cécile", "craft": "coiffure" },
     { "kind": "employee", "name": "Manon", "craft": "coiffure" },
-    { "kind": "independent", "name": "Jade", "craft": "ongles", "link": "#a-fournir" },
-    { "kind": "independent", "name": "Diana", "craft": "esthetique", "link": "#a-fournir" }
+    { "kind": "independent", "name": "Jade", "craft": "ongles", "link": "https://www.planity.com/nails-by-jadou-chez-sc-coiffure-manucure-japonaise-russe-83500-la-seyne-sur-mer" },
+    { "kind": "independent", "name": "Diana", "craft": "esthetique", "link": "https://www.dsbeautezen.fr/" }
   ]
 }

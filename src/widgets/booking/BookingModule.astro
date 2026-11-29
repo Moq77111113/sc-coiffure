@@ -1,0 +1,24 @@
+---
+import { bookingKey } from '~/entities/salon/booking-key'
+import { salon } from '~/entities/salon/salon'
+
+const { links, phone, phoneLink } = salon()
+const key = bookingKey()
+---
+
+<div id="planity"></div>
+<noscript>
+  <p>
+    <a href={links.planity}>Réserver sur Planity</a> ou appeler le <a href={phoneLink}>{phone}</a>
+  </p>
+</noscript>
+
+<script is:inline define:vars={{ key }}>
+  window.planity = {
+    key,
+    primaryColor: '#1a1412',
+    appointmentContainer: document.getElementById('planity'),
+  }
+</script>
+<script is:inline src="https://d2skjte8udjqxw.cloudfront.net/widget/production/2/polyfills.latest.js"></script>
+<script is:inline src="https://d2skjte8udjqxw.cloudfront.net/widget/production/2/app.latest.js"></script>

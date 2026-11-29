@@ -7,7 +7,7 @@ const hours = weeklyHours()
 ---
 
 <header class="pill">
-  <span class="logo" aria-hidden="true">sc</span>
+  <a class="logo" href="/" aria-label="Accueil SC Coiffure">sc</a>
   <p class="status" data-status>
     <span class="dot" aria-hidden="true"></span>
     <span data-label title={hours}>{hours}</span>
@@ -59,6 +59,7 @@ const hours = weeklyHours()
     background: var(--ink);
     color: var(--cream);
     font: italic 500 17px/1 var(--serif);
+    text-decoration: none;
   }
 
   .status {
