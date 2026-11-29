@@ -1,4 +1,5 @@
-import { slotOn, weekFromMonday, type Weekday } from './hours'
+import type { Weekday } from './hours'
+import { openingRuns, type OpeningRun } from './opening-runs'
 import { hour } from './status-label'
 
 const abbreviations: Record<Weekday, string> = {
@@ -12,37 +13,18 @@ const abbreviations: Record<Weekday, string> = {
 }
 
 export function weeklyHours(): string {
-  return runs().map(runText).join(' · ')
+  return openingRuns().map(runText).join(' · ')
 }
 
-type Run = { first: Weekday; last: Weekday; text: string }
+function runText(run: OpeningRun): string {
+  return `${dayRange(run.days)} ${hour(run.opens)}–${hour(run.closes)}`
+}
 
-function runs(): Run[] {
-  const found: Run[] = []
-  for (const weekday of weekFromMonday) {
-    const slot = slotOn(weekday)
-    if (!slot) {
-      continue
-    }
-    const text = `${hour(slot.opens)}–${hour(slot.closes)}`
-    const previous = found.at(-1)
-    if (previous && previous.text === text && isNext(previous.last, weekday)) {
-      previous.last = weekday
-    } else {
-      found.push({ first: weekday, last: weekday, text })
-    }
+function dayRange(days: Weekday[]): string {
+  const first = days[0]!
+  const last = days[days.length - 1]!
+  if (first === last) {
+    return abbreviations[first]
   }
-  return found
-}
-
-function isNext(previous: Weekday, weekday: Weekday): boolean {
-  return weekFromMonday.indexOf(weekday) === weekFromMonday.indexOf(previous) + 1
-}
-
-function runText(run: Run): string {
-  const days =
-    run.first === run.last
-      ? abbreviations[run.first]
-      : `${abbreviations[run.first]}–${abbreviations[run.last]}`
-  return `${days} ${run.text}`
+  return `${abbreviations[first]}–${abbreviations[last]}`
 }
