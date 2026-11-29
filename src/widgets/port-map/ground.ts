@@ -1,15 +1,16 @@
 import { Mesh, PlaneGeometry, ShaderMaterial } from 'three'
-import { shading, type PortLight } from './port-light'
+import type { PortLight } from './port-light'
 import { surfaceEdge, surfaceVertex } from './surface'
 
-export function createGround(size: number, light: PortLight): Mesh {
+export function createGround(size: number, light: PortLight, shading: string): Mesh {
   const geometry = new PlaneGeometry(size * 2, size * 2).rotateX(-Math.PI / 2)
   const fragmentShader = `
     ${shading}
     ${surfaceEdge(size)}
     varying vec3 vWorld, vNormal;
     void main() {
-      gl_FragColor = vec4(lit(vec3(0.894, 0.839, 0.765) * 0.9, vNormal), edge(vWorld));
+      vec3 street = vec3(0.6, 0.57, 0.53);
+      gl_FragColor = vec4(lit(street, vNormal, vWorld, openSky(vWorld)), edge(vWorld));
     }`
   const mesh = new Mesh(geometry, new ShaderMaterial({ transparent: true, uniforms: { ...light }, vertexShader: surfaceVertex, fragmentShader }))
   mesh.renderOrder = 0

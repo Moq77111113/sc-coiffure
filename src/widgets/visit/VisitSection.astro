@@ -15,8 +15,8 @@ const { address, phone, phoneLink } = salon()
   <p>{weeklyHours()}</p>
   <p>Sur rendez-vous · Planity ou téléphone</p>
   <div class="actions">
-    <a class="phone" href={phoneLink}>{phone}</a>
-    <a class="route" href={itinerary()}>Itinéraire</a>
+    <a class="button" href={phoneLink}>{phone}</a>
+    <a class="button-line" href={itinerary()}>Itinéraire</a>
   </div>
 </section>
 
@@ -52,23 +52,5 @@ const { address, phone, phoneLink } = salon()
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 24px;
-  }
-
-  .actions a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 52px;
-    padding: 0 22px;
-    border: 2px solid var(--ink);
-    border-radius: 999px;
-    color: var(--ink);
-    font-size: 1.125rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .actions .phone {
-    background: var(--ink);
-    color: var(--cream);
   }
 </style>

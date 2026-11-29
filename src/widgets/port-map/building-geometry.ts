@@ -1,25 +1,30 @@
 import { BufferGeometry, ShapeUtils, Vector2 } from 'three'
 import type { Footprint } from '~/entities/port/port'
 import { gpuAttribute } from '~/widgets/stage/gpu-attribute'
+import { buildingTint, skylineHeight } from './skyline'
 
 type Ring = Footprint['ring']
 
-type Buffers = { position: number[]; normal: number[]; along: number[]; index: number[] }
+type Buffers = { position: number[]; normal: number[]; along: number[]; tint: number[]; index: number[] }
 
 /** Metres added to the wall distance per building, so each facade lights its own windows. */
 const facadeSeed = 97.3
 
 export function buildingGeometry(footprints: Footprint[]): BufferGeometry {
-  const buffers: Buffers = { position: [], normal: [], along: [], index: [] }
+  const buffers: Buffers = { position: [], normal: [], along: [], tint: [], index: [] }
   footprints.forEach(({ ring, height }, number) => {
     const outline = counterClockwise(ring)
-    addWalls(buffers, outline, height, number * facadeSeed)
-    addRoof(buffers, outline, height)
+    const tint = buildingTint(number)
+    const first = buffers.position.length / 3
+    addWalls(buffers, outline, skylineHeight(height, tint), number * facadeSeed)
+    addRoof(buffers, outline, skylineHeight(height, tint))
+    buffers.tint.push(...Array<number>(buffers.position.length / 3 - first).fill(tint))
   })
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', gpuAttribute(new Float32Array(buffers.position), 3))
   geometry.setAttribute('normal', gpuAttribute(new Float32Array(buffers.normal), 3))
   geometry.setAttribute('aAlong', gpuAttribute(new Float32Array(buffers.along), 1))
+  geometry.setAttribute('aTint', gpuAttribute(new Float32Array(buffers.tint), 1))
   geometry.setIndex(gpuAttribute(new Uint32Array(buffers.index), 1))
   geometry.computeBoundingSphere()
   return geometry

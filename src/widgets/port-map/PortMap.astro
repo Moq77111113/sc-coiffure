@@ -1,7 +1,7 @@
 <section id="port" aria-label="Le salon sur le port">
   <div class="stage">
     <img
-      src="/port.webp"
+      src="/stills/port.webp"
       alt="Maquette du port de La Seyne, le salon au 5 avenue Garibaldi"
       width="780"
       height="1688"
@@ -21,15 +21,15 @@
 
 <style>
   section {
+    position: relative;
     margin-inline: calc(-1 * var(--gutter));
   }
 
   .stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
+    position: absolute;
+    inset: 0;
     overflow: clip;
-    background: var(--sand);
+    background: linear-gradient(var(--sand), color-mix(in srgb, var(--sand), black 10%));
   }
 
   img,
@@ -41,12 +41,37 @@
   }
 
   img {
+    display: none;
     object-fit: cover;
-    object-position: 50% 20%;
+    object-position: 50% 2%;
+  }
+
+  [data-stage='still'] img {
+    display: block;
+  }
+
+  :global(html[data-ambiance='night']) img {
+    filter: brightness(0.4) saturate(0.8);
+  }
+
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    img {
+      display: block;
+    }
+  }
+
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 20svh;
+    background: linear-gradient(var(--sand), transparent);
+    pointer-events: none;
   }
 
   .credit {
     position: absolute;
+    z-index: 1;
     right: var(--gutter);
     bottom: calc(var(--bar-clearance) - 0.75rem);
     margin: 0;
@@ -61,10 +86,16 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: 250svh;
-    margin-block-start: -100svh;
-    padding: 0 var(--gutter) calc(var(--bar-clearance) + 2rem);
+    min-height: 100svh;
+    padding: var(--pill-clearance) var(--gutter) calc(var(--bar-clearance) + 2rem);
     pointer-events: none;
+  }
+
+  .overlay > :global(*),
+  .credit {
+    transition:
+      opacity 500ms ease-out,
+      translate 500ms ease-out;
   }
 
   .overlay > :global(*) {
@@ -72,5 +103,25 @@
     max-width: var(--column);
     margin-inline: auto;
     pointer-events: auto;
+  }
+
+  [data-dive='ready'] .overlay > :global(*),
+  [data-dive='play'] .overlay > :global(*),
+  [data-dive='ready'] .credit,
+  [data-dive='play'] .credit {
+    opacity: 0;
+    translate: 0 16px;
+    pointer-events: none;
+  }
+
+  @media (min-width: 1024px), (min-width: 640px) and (orientation: landscape) {
+    .overlay {
+      padding-inline: clamp(24px, 6vw, 96px);
+    }
+
+    .overlay > :global(*) {
+      max-width: 30rem;
+      margin-inline: 0;
+    }
   }
 </style>

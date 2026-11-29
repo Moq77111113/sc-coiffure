@@ -2,6 +2,7 @@ import { Vector3, type BufferAttribute, type BufferGeometry } from 'three'
 import { expect, test } from 'vitest'
 import type { Footprint } from '~/entities/port/port'
 import { buildingGeometry } from './building-geometry'
+import { buildingTint, skylineHeight } from './skyline'
 import shapes from './building-geometry.test.json'
 
 type Triangle = { corners: [Vector3, Vector3, Vector3]; normal: Vector3; area: number }
@@ -53,7 +54,7 @@ test.each(Object.keys(footprints))('BuildingRoofsCoverFootprintFacingUp %s', (na
   const roofs = triangles(buildingGeometry([footprint])).filter(({ normal }) => Math.abs(normal.y) > 0.99)
   roofs.forEach(({ normal, corners }) => {
     expect(normal.y).toBeCloseTo(1)
-    corners.forEach((corner) => expect(corner.y).toBe(footprint.height))
+    corners.forEach((corner) => expect(corner.y).toBe(skylineHeight(footprint.height, buildingTint(0))))
   })
   expect(roofs.reduce((sum, { area }) => sum + area, 0)).toBeCloseTo(ringArea(footprint.ring))
 })
@@ -64,11 +65,23 @@ test('BuildingsMergeIntoOneGeometry', () => {
   const corners = all.reduce((sum, { ring }) => sum + ring.length, 0)
   expect(geometry.getAttribute('position').count).toBe(corners * 5)
   expect(geometry.getAttribute('normal').count).toBe(corners * 5)
+  expect(geometry.getAttribute('aTint').count).toBe(corners * 5)
+})
+
+test('EachBuildingKeepsOneTint', () => {
+  const all = Object.values(footprints)
+  const tints = [...(buildingGeometry(all).getAttribute('aTint').array as Float32Array)]
+  let start = 0
+  all.forEach(({ ring }, number) => {
+    const own = tints.slice(start, start + ring.length * 5)
+    own.forEach((tint) => expect(tint).toBeCloseTo(buildingTint(number)))
+    start += ring.length * 5
+  })
 })
 
 test('BuildingBoundsSurviveUpload', () => {
   const geometry = buildingGeometry(Object.values(footprints))
-  const attributes = ['position', 'normal', 'aAlong'].map((name) => geometry.getAttribute(name) as BufferAttribute)
+  const attributes = ['position', 'normal', 'aAlong', 'aTint'].map((name) => geometry.getAttribute(name) as BufferAttribute)
   for (const attribute of [...attributes, geometry.getIndex()]) {
     attribute?.onUploadCallback()
   }

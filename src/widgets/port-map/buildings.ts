@@ -1,18 +1,20 @@
 import { Mesh, ShaderMaterial } from 'three'
 import type { Footprint } from '~/entities/port/port'
 import { buildingGeometry } from './building-geometry'
-import { shading, type PortLight } from './port-light'
+import { castLayer } from './depth-view'
+import type { PortLight } from './port-light'
 import { surfaceEdge } from './surface'
 
 const vertexShader = `
-  attribute float aAlong;
+  attribute float aAlong, aTint;
   varying vec3 vWorld, vNormal;
-  varying float vAlong;
+  varying float vAlong, vTint;
   void main() {
     vec4 world = modelMatrix * vec4(position, 1.0);
     vWorld = world.xyz;
     vNormal = normalize(mat3(modelMatrix) * normal);
     vAlong = aAlong;
+    vTint = aTint;
     gl_Position = projectionMatrix * viewMatrix * world;
   }`
 
@@ -33,22 +35,37 @@ const windows = `
     return pane.x * pane.y * on * facing;
   }`
 
-export function createBuildings(footprints: Footprint[], size: number, light: PortLight): Mesh {
+/** GLSL: Provence colours, tiled roofs over limewashed walls, each building its own shade. */
+const palette = `
+  vec3 roof(float tint) {
+    return mix(vec3(0.72, 0.33, 0.2), vec3(0.84, 0.5, 0.33), tint);
+  }
+  vec3 wall(float tint) {
+    vec3 cream = vec3(0.96, 0.9, 0.79);
+    vec3 ochre = vec3(0.95, 0.8, 0.6);
+    vec3 rose = vec3(0.95, 0.83, 0.76);
+    return mix(mix(cream, ochre, smoothstep(0.55, 0.85, tint)), rose, smoothstep(0.1, 0.0, tint) * 0.8);
+  }`
+
+export function createBuildings(footprints: Footprint[], size: number, light: PortLight, shading: string): Mesh {
   const fragmentShader = `
     ${shading}
     ${windows}
+    ${palette}
     ${surfaceEdge(size)}
     varying vec3 vWorld, vNormal;
-    varying float vAlong;
+    varying float vAlong, vTint;
     void main() {
-      vec3 sand = vec3(0.894, 0.839, 0.765);
-      float wall = 1.0 - step(0.5, abs(vNormal.y));
-      vec3 color = lit(sand * mix(1.08, 1.0, wall), vNormal);
-      color += vec3(1.0, 0.84, 0.62) * windows(vAlong, vWorld, vNormal) * wall * uDark * 0.4;
+      float isWall = 1.0 - step(0.5, abs(vNormal.y));
+      vec3 base = mix(roof(vTint), wall(vTint), isWall);
+      float sky = mix(openSky(vWorld), mix(0.5, 1.0, smoothstep(0.0, 7.0, vWorld.y)), isWall);
+      vec3 color = lit(base, vNormal, vWorld, sky);
+      color += vec3(1.0, 0.84, 0.62) * windows(vAlong, vWorld, vNormal) * isWall * uDark * 0.4;
       gl_FragColor = vec4(color, edge(vWorld));
     }`
   const material = new ShaderMaterial({ transparent: true, uniforms: { ...light }, vertexShader, fragmentShader })
   const mesh = new Mesh(buildingGeometry(footprints), material)
   mesh.renderOrder = 2
+  mesh.layers.enable(castLayer)
   return mesh
 }
