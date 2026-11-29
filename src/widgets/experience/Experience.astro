@@ -31,6 +31,10 @@ const stills = looks()
 </script>
 
 <style>
+  :global(html:has(#experience)) {
+    scroll-snap-type: y proximity;
+  }
+
   section {
     margin-inline: calc(-1 * var(--gutter));
   }

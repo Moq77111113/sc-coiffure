@@ -16,3 +16,7 @@ test('StepPositionIsHalfwayAtMidpoint', () => expect(stepPosition([0, 800], 400)
 test('StepPositionFollowsUnevenArticles', () => expect(stepPosition([0, 400, 1600], 1000)).toBeCloseTo(1.5))
 
 test('StepPositionOfOneArticleIsZero', () => expect(stepPosition([300], 900)).toBe(0))
+
+test('StepPositionIgnoresArticlesAtTheSameTop', () => expect(stepPosition([500, 500], 500)).toBe(0))
+
+test('StepPositionSkipsDuplicateTop', () => expect(stepPosition([0, 0, 800], 700)).toBe(2))

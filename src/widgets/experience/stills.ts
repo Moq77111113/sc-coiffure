@@ -1,10 +1,9 @@
 import { stepPosition } from './step-position'
 
 function follow(): void {
-  const stage = document.querySelector<HTMLElement>('#experience .stage')
   const articles = [...document.querySelectorAll<HTMLElement>('#experience article[data-step]')]
   const stills = [...document.querySelectorAll<HTMLImageElement>('#experience .stage img[data-step]')]
-  if (!stage || articles.length === 0) {
+  if (articles.length === 0) {
     return
   }
   let frame = 0

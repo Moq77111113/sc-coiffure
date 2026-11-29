@@ -19,6 +19,9 @@ function rawPosition(articleTops: number[], viewportMiddle: number): number {
   const step = Math.min(last - 1, Math.max(0, before))
   const from = articleTops[step] as number
   const to = articleTops[step + 1] as number
+  if (to === from) {
+    return step
+  }
   return Math.min(last, Math.max(0, step + (viewportMiddle - from) / (to - from)))
 }
 
