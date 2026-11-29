@@ -2,7 +2,7 @@ import prices from './prices.json'
 
 export type Length = 'short' | 'medium' | 'long'
 
-export type Service = { name: string; amounts: Record<Length, number> }
+export type Treatment = { name: string; amounts: Record<Length, number> }
 
 const labels: Record<Length, string> = {
   short: 'Courts',
@@ -10,12 +10,12 @@ const labels: Record<Length, string> = {
   long: 'Longs',
 }
 
-export function services(): Service[] {
+export function treatments(): Treatment[] {
   return prices
 }
 
-export function startingAmount(service: Service): number {
-  return Math.min(...Object.values(service.amounts))
+export function startingAmount(treatment: Treatment): number {
+  return Math.min(...Object.values(treatment.amounts))
 }
 
 export function lengthLabel(length: Length): string {

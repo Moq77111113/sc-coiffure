@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
-import { services, startingAmount } from './catalogue'
+import { treatments, startingAmount } from './catalogue'
 
-test('CatalogueListsFiveServices', () => expect(services()).toHaveLength(5))
+test('CatalogueListsFiveTreatments', () => expect(treatments()).toHaveLength(5))
 
 test('StartingAmountIsTheShortHairPrice', () =>
-  expect(startingAmount(services()[1]!)).toBe(3200))
+  expect(startingAmount(treatments()[1]!)).toBe(3200))
