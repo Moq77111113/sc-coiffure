@@ -135,14 +135,29 @@ test('NightAmbianceSwapsTheTextOnInkAndTheButtonOnGlass', () => {
   expect(nightTokens()).toMatch(/--glass-button: rgb\(255 255 255 \/ 0\.14\);/)
 })
 
+function rule(file: string, selector: string): string {
+  const css = readFileSync(file, 'utf8')
+  const start = css.indexOf(`${selector} {`)
+  return css.slice(start, css.indexOf('}', start))
+}
+
 test('InkFilledControlsReadTheirTextFromTokens', () => {
-  const bar = readFileSync('src/widgets/action-bar/ActionBar.astro', 'utf8')
-  const pill = readFileSync('src/widgets/status-pill/StatusPill.astro', 'utf8')
-  expect(bar).toMatch(/\.action \{[^}]*color: var\(--on-ink\);/)
-  expect(pill).toMatch(/\.call \{[^}]*background: var\(--glass-button\);/)
+  expect(rule('src/widgets/action-bar/ActionBar.astro', '.action')).toContain('color: var(--on-ink);')
+  expect(rule('src/widgets/status-pill/StatusPill.astro', '.call')).toContain('background: var(--glass-button);')
 })
 
-test('BookingWidgetKeepsItsDayPaletteAtNight', () => {
+test('BookingWidgetReadsRoleTokensKeptOutOfNight', () => {
+  const booking = rule('src/widgets/booking/BookingModule.astro', '.booking')
+  expect(booking).toContain('background: var(--booking-surface);')
+  expect(booking).toContain('color: var(--booking-text);')
+  expect(nightTokens()).not.toContain('--booking-')
+  const css = readFileSync('src/app/style/tokens.css', 'utf8')
+  expect(css).toMatch(/--booking-surface: #e8dccb;/)
+  expect(css).toMatch(/--booking-text: #1a1412;/)
+})
+
+test('PlanityPrimaryColourComesFromTheBookingTextToken', () => {
   const module = readFileSync('src/widgets/booking/BookingModule.astro', 'utf8')
-  expect(module).toMatch(/\.booking \{[^}]*background: #e8dccb;[^}]*color: #1a1412;/)
+  expect(module).toContain("getPropertyValue('--booking-text')")
+  expect(module).not.toContain('#1a1412')
 })

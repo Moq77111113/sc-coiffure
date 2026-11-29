@@ -9,6 +9,8 @@
   --glass-edge: rgb(255 255 255 / 0.7);
   --glass-button: rgb(255 255 255 / 0.85);
   --on-ink: #fff;
+  --booking-surface: #e8dccb;
+  --booking-text: #1a1412;
   --serif: 'Fraunces Variable', Georgia, serif;
   --sans: 'Inter Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;

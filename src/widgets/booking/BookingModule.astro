@@ -20,7 +20,7 @@ const key = bookingKey()
 <script is:inline define:vars={{ key }}>
   window.planity = {
     key,
-    primaryColor: '#1a1412',
+    primaryColor: getComputedStyle(document.documentElement).getPropertyValue('--booking-text').trim(),
     appointmentContainer: document.getElementById('planity'),
   }
 </script>
@@ -30,8 +30,8 @@ const key = bookingKey()
 <style>
   .booking {
     border-radius: 16px;
-    background: #e8dccb;
-    color: #1a1412;
+    background: var(--booking-surface);
+    color: var(--booking-text);
   }
 
   .booking :global(.planity_appointment_mobile_container) {
