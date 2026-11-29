@@ -9,6 +9,7 @@ import { hairSalonSchema } from '~/entities/salon/hair-salon-schema'
 import { shareImage } from '~/entities/salon/share-image'
 import ActionBar from '~/widgets/action-bar/ActionBar.astro'
 import SiteFooter from '~/widgets/footer/SiteFooter.astro'
+import EarlyAmbiance from '~/widgets/ambiance/EarlyAmbiance.astro'
 import StatusPill from '~/widgets/status-pill/StatusPill.astro'
 
 type Props = { title: string; description: string }
@@ -32,7 +33,7 @@ function siteUrl(site: URL | undefined): URL {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="text-scale" content="scale" />
-    <meta name="theme-color" content="#e8dccb" />
+    <EarlyAmbiance />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />

@@ -44,7 +44,39 @@ test('PageHeadHasOgImageAndIcon', async () => {
   expect(html).toContain('<meta property="og:image:height" content="630">')
   expect(html).toContain('<meta name="twitter:card" content="summary_large_image">')
   expect(html).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml">')
-  expect(html).toContain('<meta name="theme-color" content="#e8dccb">')
+  expect(html).toMatch(/<meta name="theme-color" content="#e8dccb"/)
+})
+
+function earlyScript(html: string): string {
+  const head = html.match(/<head>(.*?)<\/head>/s)?.[1] ?? ''
+  return head.match(/<script>(.*?)<\/script>/s)?.[1] ?? ''
+}
+
+function runEarly(script: string, utc: string): { ambiance: string; themeColor: string } {
+  const root = { dataset: {} as Record<string, string> }
+  const meta = { dataset: { day: '#e8dccb', night: '#16110e' }, content: '', setAttribute: (_: string, value: string) => (meta.content = value) }
+  const document = { documentElement: root, querySelector: () => meta }
+  const moment = new Date(utc).getTime()
+  const Fixed = class extends Date {
+    constructor() {
+      super(moment)
+    }
+  }
+  new Function('document', 'Date', script)(document, Fixed)
+  return { ambiance: root.dataset['ambiance'] ?? '', themeColor: meta.content }
+}
+
+test('HeadScriptSetsNightBeforeFirstPaint', async () => {
+  const script = earlyScript(await page())
+  expect(runEarly(script, '2026-11-29T19:30:00Z')).toEqual({ ambiance: 'night', themeColor: '#16110e' })
+  expect(runEarly(script, '2026-11-29T10:00:00Z')).toEqual({ ambiance: 'day', themeColor: '#e8dccb' })
+})
+
+test('ThemeColorsAreTheSandTokens', async () => {
+  const meta = (await page()).match(/<meta name="theme-color"[^>]*>/)?.[0] ?? ''
+  const css = readFileSync('src/app/style/tokens.css', 'utf8')
+  expect(meta).toContain(`data-day="${css.match(/:root \{[^}]*--sand: (#[0-9a-f]+);/)?.[1]}"`)
+  expect(meta).toContain(`data-night="${nightTokens().match(/--sand: (#[0-9a-f]+);/)?.[1]}"`)
 })
 
 test('PageHeadCarriesCanonicalAndOpenGraph', async () => {
@@ -146,11 +178,12 @@ test('InkFilledControlsReadTheirTextFromTokens', () => {
   expect(rule('src/widgets/status-pill/StatusPill.astro', '.call')).toContain('background: var(--glass-button);')
 })
 
-test('BookingWidgetReadsRoleTokensKeptOutOfNight', () => {
+test('BookingWidgetReadsRoleTokensThatFollowTheNight', () => {
   const booking = rule('src/widgets/booking/BookingModule.astro', '.booking')
   expect(booking).toContain('background: var(--booking-surface);')
   expect(booking).toContain('color: var(--booking-text);')
-  expect(nightTokens()).not.toContain('--booking-')
+  expect(nightTokens()).toMatch(/--booking-surface: #1f1814;/)
+  expect(nightTokens()).toMatch(/--booking-text: #efe8df;/)
   const css = readFileSync('src/app/style/tokens.css', 'utf8')
   expect(css).toMatch(/--booking-surface: #e8dccb;/)
   expect(css).toMatch(/--booking-text: #1a1412;/)

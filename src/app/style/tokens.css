@@ -20,7 +20,7 @@
   --frame-inset: 8px;
   --frame-radius: 26px;
   --pill-clearance: calc(env(safe-area-inset-top) + 56px + 2.5rem);
-  --bar-clearance: calc(env(safe-area-inset-bottom) + 56px + 3rem);
+  --bar-clearance: calc(env(safe-area-inset-bottom) + 48px + 2.5rem);
   --gutter: 20px;
   --column: 40rem;
 }
@@ -40,4 +40,6 @@
   --glass-edge: rgb(255 255 255 / 0.14);
   --glass-button: rgb(255 255 255 / 0.14);
   --on-ink: #16110e;
+  --booking-surface: #1f1814;
+  --booking-text: #efe8df;
 }

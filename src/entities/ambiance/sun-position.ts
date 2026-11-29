@@ -1,16 +1,23 @@
 export type Place = { lat: number; lon: number }
 
+/** Degrees: elevation above the horizon, azimuth clockwise from north. */
+export type Sun = { elevation: number; azimuth: number }
+
 const radians = Math.PI / 180
 
-/** NOAA solar position approximation, elevation in degrees. */
-export function sunElevation(at: Date, place: Place): number {
+/** NOAA solar position approximation. */
+export function sunPosition(at: Date, place: Place): Sun {
   const g = fractionalYear(at)
   const solarMinutes = minutesOfDay(at) + equationOfTime(g) + 4 * place.lon
   const hourAngle = (solarMinutes / 4 - 180) * radians
   const lat = place.lat * radians
   const decl = declination(g)
   const cosZenith = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(hourAngle)
-  return 90 - Math.acos(Math.min(1, Math.max(-1, cosZenith))) / radians
+  const azimuth = Math.atan2(Math.sin(hourAngle), Math.cos(hourAngle) * Math.sin(lat) - Math.tan(decl) * Math.cos(lat))
+  return {
+    elevation: 90 - Math.acos(Math.min(1, Math.max(-1, cosZenith))) / radians,
+    azimuth: 180 + azimuth / radians,
+  }
 }
 
 function fractionalYear(at: Date): number {

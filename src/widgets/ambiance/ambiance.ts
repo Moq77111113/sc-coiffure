@@ -1,5 +1,6 @@
-import { ambianceAt, type Ambiance } from '~/entities/ambiance/ambiance'
+import { ambianceAt, isDark, type Ambiance } from '~/entities/ambiance/ambiance'
 import { moment } from '~/entities/ambiance/moment'
+import type { Theme } from '~/entities/ambiance/night-hours'
 
 const minute = 60_000
 
@@ -10,12 +11,17 @@ function follow(): void {
 
 function show(): void {
   const ambiance = ambianceAt(moment())
-  document.documentElement.dataset['ambiance'] = theme(ambiance)
+  const root = document.documentElement
+  const name = theme(ambiance)
+  root.dataset['ambiance'] = name
+  root.style.setProperty('--golden', String(ambiance.golden))
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+  meta?.setAttribute('content', meta.dataset[name] ?? meta.content)
   document.dispatchEvent(new CustomEvent('ambiance', { detail: ambiance }))
 }
 
-function theme(ambiance: Ambiance): 'night' | 'day' {
-  if (ambiance.night > 0.5) {
+function theme(ambiance: Ambiance): Theme {
+  if (isDark(ambiance)) {
     return 'night'
   }
   return 'day'
