@@ -11,5 +11,14 @@ test.each([
   ['2026-06-02T15:30:00Z', 'Ouvert · ferme à 18h'],
   ['2026-05-14T08:00:00Z', 'Fermé · ouvre demain 9h'],
   ['2026-12-25T09:00:00Z', 'Fermé · ouvre demain 9h'],
+  ['2026-03-29T07:30:00Z', 'Fermé · ouvre mardi 9h'],
+  ['2026-10-27T07:30:00Z', "Fermé · ouvre aujourd'hui 9h"],
+  ['2026-03-31T16:30:00Z', 'Fermé · ouvre demain 9h'],
 ])('StatusAt %s', (instant, label) =>
   expect(statusLabel(openingStatus(new Date(instant)))).toBe(label))
+
+test.each([
+  ['09:30', 'Fermé · ouvre demain 9h30'],
+  ['09:00', 'Fermé · ouvre demain 9h'],
+])('LabelHourFormat %s', (opensAt, label) =>
+  expect(statusLabel({ kind: 'closed', opensAt, opensIn: 1, opensOn: 'tuesday' })).toBe(label))

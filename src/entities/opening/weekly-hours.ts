@@ -1,5 +1,4 @@
-import hours from './hours.json'
-import { slotOn, weekdays, type Weekday } from './hours'
+import { slotOn, weekFromMonday, type Weekday } from './hours'
 import { hour } from './status-label'
 
 const abbreviations: Record<Weekday, string> = {
@@ -20,7 +19,7 @@ type Run = { first: Weekday; last: Weekday; text: string }
 
 function runs(): Run[] {
   const found: Run[] = []
-  for (const weekday of [...weekdays.slice(1), 'sunday' as const]) {
+  for (const weekday of weekFromMonday) {
     const slot = slotOn(weekday)
     if (!slot) {
       continue
@@ -37,8 +36,7 @@ function runs(): Run[] {
 }
 
 function isNext(previous: Weekday, weekday: Weekday): boolean {
-  const order = Object.keys(hours)
-  return order.indexOf(weekday) === order.indexOf(previous) + 1
+  return weekFromMonday.indexOf(weekday) === weekFromMonday.indexOf(previous) + 1
 }
 
 function runText(run: Run): string {

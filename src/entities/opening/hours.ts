@@ -28,3 +28,5 @@ export function slotOn(weekday: Weekday): Slot | undefined {
   }
   return { opens, closes }
 }
+
+export const weekFromMonday: Weekday[] = [...weekdays.slice(1), 'sunday']
