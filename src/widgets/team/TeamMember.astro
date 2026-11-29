@@ -37,6 +37,10 @@ function role(member: Member): string {
     gap: 16px;
   }
 
+  .member > div {
+    min-width: 0;
+  }
+
   .initials {
     display: grid;
     flex: none;
@@ -46,11 +50,11 @@ function role(member: Member): string {
     border-radius: 50%;
     background: var(--ink);
     color: var(--cream);
-    font: italic 400 26px/1 var(--serif);
+    font: italic 400 1.625rem/1 var(--serif);
   }
 
   h3 {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
 
   .role {

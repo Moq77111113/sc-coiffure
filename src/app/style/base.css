@@ -17,6 +17,7 @@ body {
 body {
   color: var(--ink);
   font: 400 1.0625rem/1.5 var(--sans);
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -60,6 +61,7 @@ h3 {
 
 a {
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 p,
@@ -68,5 +70,5 @@ li {
 }
 
 h2 {
-  font-size: 40px;
+  font-size: 2.5rem;
 }

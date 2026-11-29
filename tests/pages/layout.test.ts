@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { experimental_AstroContainer } from 'astro/container'
 import { expect, test } from 'vitest'
 import Page from '~/app/layout/Page.astro'
@@ -101,4 +101,16 @@ test('HeadingsBalanceAndBodyTextAvoidsOrphans', () => {
 test('LinksUseInkColour', () => {
   const css = readFileSync('src/app/style/base.css', 'utf8')
   expect(css).toMatch(/\na \{\s*color: var\(--ink\);/)
+})
+
+test('PageOptsIntoOsTextScale', async () => {
+  expect(await page()).toContain('<meta name="text-scale" content="scale">')
+})
+
+test('FontSizesFollowTextScale', () => {
+  const styles = readdirSync('src', { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.astro') || file.endsWith('.css'))
+    .map((file) => readFileSync(`src/${file}`, 'utf8'))
+    .join('\n')
+  expect(styles.match(/font(-size)?:[^;]*\d+px/g) ?? []).toEqual([])
 })

@@ -15,8 +15,8 @@
   --lift: 0 16px 40px -14px rgb(0 0 0 / 0.55);
   --frame-inset: 8px;
   --frame-radius: 26px;
-  --pill-clearance: calc(env(safe-area-inset-top) + 96px);
-  --bar-clearance: calc(env(safe-area-inset-bottom) + 104px);
+  --pill-clearance: calc(env(safe-area-inset-top) + 56px + 2.5rem);
+  --bar-clearance: calc(env(safe-area-inset-bottom) + 56px + 3rem);
   --gutter: 20px;
   --column: 40rem;
 }

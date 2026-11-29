@@ -10,21 +10,24 @@ const { href } = Astro.props
   .action {
     position: fixed;
     bottom: calc(env(safe-area-inset-bottom) + var(--frame-inset) + 18px);
-    left: 50%;
-    translate: -50% 0;
+    inset-inline: 0;
     z-index: 5;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 12px;
-    height: 56px;
-    padding: 0 8px 0 24px;
+    width: fit-content;
+    max-width: calc(100vw - 2 * var(--frame-inset) - 12px);
+    min-height: 56px;
+    margin-inline: auto;
+    padding: 8px 8px 8px 24px;
     border-radius: 999px;
     background: var(--ink);
     color: #fff;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
+    line-height: 1.2;
     text-decoration: none;
-    white-space: nowrap;
+    text-wrap: balance;
     box-shadow: var(--lift);
   }
 
@@ -34,12 +37,13 @@ const { href } = Astro.props
 
   .action span {
     display: grid;
+    flex: none;
     place-items: center;
     width: 40px;
     height: 40px;
     border-radius: 50%;
     background: var(--cream);
     color: var(--ink);
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 </style>
