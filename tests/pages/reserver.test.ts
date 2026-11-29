@@ -13,6 +13,17 @@ async function page(): Promise<string> {
   })
 }
 
+type Planity = { primaryColor?: string }
+
+function planity(html: string): Planity {
+  const script = html.match(/<script>([^<]*window\.planity[^<]*)<\/script>/)?.[1] ?? ''
+  const window: { planity?: Planity } = {}
+  const page = { documentElement: {}, getElementById: () => null }
+  const style = () => ({ getPropertyValue: (name: string) => (name === '--booking-text' ? ' #abcdef ' : '') })
+  new Function('window', 'document', 'getComputedStyle', script)(window, page, style)
+  return window.planity ?? {}
+}
+
 function noscript(html: string): string {
   return html.match(/<noscript>.*?<\/noscript>/s)?.[0] ?? ''
 }
@@ -36,6 +47,10 @@ test('ReserverPageDeclaresPlanityBeforeItsScripts', async () => {
   const config = html.indexOf('window.planity')
   expect(config).not.toBe(-1)
   expect(config).toBeLessThan(html.indexOf('polyfills.latest.js'))
+})
+
+test('PlanityPrimaryColourComesFromTheBookingTextToken', async () => {
+  expect(planity(await page()).primaryColor).toBe('#abcdef')
 })
 
 test('ReserverPagePassesBookingKey', async () => {

@@ -35,11 +35,6 @@ test('IndexOpensWithNameAndLine', async () => {
   expect(html).toContain('>Salon de coiffure\u00a0· La Seyne-sur-Mer<')
 })
 
-test('IndexHasExperienceMount', async () => {
-  const html = await page()
-  expect(html).toContain('id="experience"')
-})
-
 function experience(html: string): string {
   return section(html, 'id="experience"')
 }
@@ -47,6 +42,7 @@ function experience(html: string): string {
 test('ExperienceWrapsEveryServiceStep', async () => {
   const html = experience(await page())
   expect(html).toContain('aria-label="Prestations"')
+  expect(html).toMatch(/<div class="mount"/)
   const steps = [...html.matchAll(/<article[^>]*data-step="([a-z]+)"/g)].map((match) => match[1])
   expect(steps).toEqual(['coupe', 'couleur', 'balayage', 'brillance', 'ongles', 'esthetique'])
 })

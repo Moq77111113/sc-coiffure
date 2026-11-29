@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import { blendLooks, looks, type Look } from './look'
+import colours from './look.test.json'
 
 const [coupe, couleur] = looks() as [Look, Look]
 
@@ -45,9 +46,4 @@ test('BlendMixesColoursLinearly', () => {
   expect(middle[0]).toBeCloseTo((start[0] + end[0]) / 2)
 })
 
-test('EveryLookHasFrenchAlt', () => {
-  expect(coupe.alt).toBe('Mèche brun expresso, grande boucle')
-  for (const look of looks()) {
-    expect(look.alt.length).toBeGreaterThan(10)
-  }
-})
+test.each(looks())('LookAltNamesItsSpecColour $step', ({ step, alt }) => expect(alt).toContain(colours[step]))

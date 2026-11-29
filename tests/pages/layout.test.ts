@@ -155,9 +155,3 @@ test('BookingWidgetReadsRoleTokensKeptOutOfNight', () => {
   expect(css).toMatch(/--booking-surface: #e8dccb;/)
   expect(css).toMatch(/--booking-text: #1a1412;/)
 })
-
-test('PlanityPrimaryColourComesFromTheBookingTextToken', () => {
-  const module = readFileSync('src/widgets/booking/BookingModule.astro', 'utf8')
-  expect(module).toContain("getPropertyValue('--booking-text')")
-  expect(module).not.toContain('#1a1412')
-})
