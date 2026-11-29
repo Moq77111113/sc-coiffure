@@ -27,3 +27,11 @@
     --frame-radius: 32px;
   }
 }
+
+:root[data-ambiance='night'] {
+  --ink: #efe8df;
+  --cream: #16110e;
+  --sand: #16110e;
+  --glass: rgb(22 17 14 / 0.72);
+  --glass-edge: rgb(255 255 255 / 0.14);
+}

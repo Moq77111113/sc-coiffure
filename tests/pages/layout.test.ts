@@ -114,3 +114,12 @@ test('FontSizesFollowTextScale', () => {
     .join('\n')
   expect(styles.match(/font(-size)?:[^;]*\d+px/g) ?? []).toEqual([])
 })
+
+test('PageStartsInDayAmbiance', async () => {
+  expect(await page()).toMatch(/<html lang="fr" data-ambiance="day"/)
+})
+
+test('NightAmbianceTurnsInkIntoCreamText', () => {
+  const css = readFileSync('src/app/style/tokens.css', 'utf8')
+  expect(css).toMatch(/:root\[data-ambiance='night'\]\s*\{[^}]*--ink: #efe8df;[^}]*--sand: #16110e;[^}]*--glass: rgb\(22 17 14/)
+})

@@ -27,7 +27,7 @@ function siteUrl(site: URL | undefined): URL {
 }
 ---
 
-<html lang="fr">
+<html lang="fr" data-ambiance="day">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -55,5 +55,8 @@ function siteUrl(site: URL | undefined): URL {
       <SiteFooter />
     </main>
     <slot name="action"><ActionBar href="/reserver">Réserver</ActionBar></slot>
+    <script>
+      import '~/widgets/ambiance/ambiance'
+    </script>
   </body>
 </html>
