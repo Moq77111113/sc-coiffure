@@ -1,0 +1,54 @@
+---
+import { euros } from '~/entities/price/euros'
+import type { Step } from './steps'
+
+type Props = { step: Step; position: number; count: number }
+
+const { step, position, count } = Astro.props
+const rank = `${twoDigits(position)} / ${twoDigits(count)}`
+
+function twoDigits(value: number): string {
+  return String(value).padStart(2, '0')
+}
+---
+
+<li>
+  <article>
+    <p class="rank" aria-hidden="true">{rank}</p>
+    <h2>{step.name}</h2>
+    {step.kind === 'independent' && <a class="line" href={step.link}>{step.line}</a>}
+    {step.kind !== 'independent' && <p class="line">{step.line}</p>}
+    {step.kind === 'treatment' && <p class="price">dès {euros(step.amount)}</p>}
+  </article>
+</li>
+
+<style>
+  .rank {
+    margin: 0;
+    font: 500 14px/1.4 var(--mono);
+    letter-spacing: 0.12em;
+  }
+
+  h2 {
+    margin-top: 8px;
+    font-size: 44px;
+  }
+
+  .line {
+    display: inline-block;
+    margin: 12px 0 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  a.line {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  .price {
+    margin: 4px 0 0;
+    font-size: 18px;
+  }
+</style>

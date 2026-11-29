@@ -1,0 +1,23 @@
+---
+import ServiceItem from './ServiceItem.astro'
+import { steps } from './steps'
+
+const list = steps()
+---
+
+<section aria-label="Prestations">
+  <ol class="steps">
+    {list.map((step, index) => <ServiceItem step={step} position={index + 1} count={list.length} />)}
+  </ol>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    gap: 64px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+</style>

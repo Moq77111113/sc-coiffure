@@ -15,6 +15,10 @@
   --lift: 0 16px 40px -14px rgb(0 0 0 / 0.55);
   --frame-inset: 8px;
   --frame-radius: 26px;
+  --pill-clearance: calc(env(safe-area-inset-top) + 96px);
+  --bar-clearance: calc(env(safe-area-inset-bottom) + 104px);
+  --gutter: 20px;
+  --column: 40rem;
 }
 
 @media (min-width: 900px) {

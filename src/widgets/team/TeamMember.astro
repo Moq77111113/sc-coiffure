@@ -1,0 +1,51 @@
+---
+import { craftLabel } from '~/entities/salon/craft-label'
+import type { Member } from '~/entities/salon/salon'
+
+type Props = { member: Member }
+
+const { member } = Astro.props
+
+function role(member: Member): string {
+  if (member.kind === 'independent') {
+    return `${craftLabel(member.craft)}, indépendante au salon`
+  }
+  return craftLabel(member.craft)
+}
+---
+
+<li class="member">
+  <span class="initials" aria-hidden="true">{member.name.charAt(0)}</span>
+  <div>
+    <h3>{member.name}</h3>
+    <p class="role">{role(member)}</p>
+  </div>
+</li>
+
+<style>
+  .member {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .initials {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    font: italic 400 26px/1 var(--serif);
+  }
+
+  h3 {
+    font-size: 26px;
+  }
+
+  .role {
+    margin: 2px 0 0;
+  }
+</style>
