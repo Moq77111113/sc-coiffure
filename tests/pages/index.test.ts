@@ -29,6 +29,32 @@ test('IndexHasExperienceMount', async () => {
   expect(html).toContain('id="experience"')
 })
 
+function experience(html: string): string {
+  return html.match(/<section[^>]*id="experience".*?<\/section>/s)?.[0] ?? ''
+}
+
+test('ExperienceWrapsEveryServiceStep', async () => {
+  const html = experience(await page())
+  expect(html).toContain('aria-label="Prestations"')
+  const steps = [...html.matchAll(/<article[^>]*data-step="([a-z]+)"/g)].map((match) => match[1])
+  expect(steps).toEqual(['coupe', 'couleur', 'balayage', 'brillance', 'ongles', 'esthetique'])
+})
+
+test('ExperienceShowsStillsWithAlt', async () => {
+  const html = experience(await page())
+  const stills = [...html.matchAll(/<img[^>]*src="(\/looks\/[a-z]+\.webp)"[^>]*alt="([^"]+)"/g)]
+  expect(stills.map((match) => match[1])).toEqual(
+    ['coupe', 'couleur', 'balayage', 'brillance', 'ongles', 'esthetique'].map((step) => `/looks/${step}.webp`),
+  )
+  expect(stills[0]?.[2]).toBe('Mèche brun expresso, grande boucle')
+})
+
+test('ExperienceLoadsOnlyFirstStillEagerly', async () => {
+  const html = experience(await page())
+  const loading = [...html.matchAll(/<img[^>]*loading="([a-z]+)"/g)].map((match) => match[1])
+  expect(loading).toEqual(['eager', 'lazy', 'lazy', 'lazy', 'lazy', 'lazy'])
+})
+
 test('IndexOrdersSections', async () => {
   const html = await page()
   const positions = ['>SC Coiffure<', 'id="experience"', '>Coupe<', '>Nos marques<', '>Les coulisses<', '>L’équipe<', '>Passez nous voir<'].map(

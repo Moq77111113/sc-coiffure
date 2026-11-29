@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { looks } from '~/entities/look/look'
 import { salon } from '~/entities/salon/salon'
 import { steps } from './steps'
 
@@ -11,6 +12,9 @@ test('StepsFollowSpecOrder', () =>
     'Ongles',
     'Esthétique',
   ]))
+
+test('StepsNameTheLookThatIllustratesThem', () =>
+  expect(steps().map((step) => step.look)).toEqual(looks().map((look) => look.step)))
 
 test('IndependentStepsLinkTheirMember', () => {
   const links = steps().flatMap((step) => (step.kind === 'independent' ? [step.link] : []))

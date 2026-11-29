@@ -5,17 +5,12 @@ import { steps } from './steps'
 const list = steps()
 ---
 
-<section aria-label="Prestations">
-  <ol class="steps">
-    {list.map((step, index) => <ServiceItem step={step} position={index + 1} count={list.length} />)}
-  </ol>
-</section>
+<ol class="steps">
+  {list.map((step, index) => <ServiceItem step={step} position={index + 1} count={list.length} />)}
+</ol>
 
 <style>
   .steps {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 64px;
     margin: 0;
     padding: 0;
     list-style: none;

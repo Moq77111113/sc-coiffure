@@ -17,6 +17,7 @@ export type Hair = { root: string; tip: string; balayage: number }
 
 export type Look = {
   step: StepName
+  alt: string
   tone: [number, number, number]
   gloss: number
   shape: Shape

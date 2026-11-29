@@ -13,7 +13,7 @@ function twoDigits(value: number): string {
 ---
 
 <li>
-  <article>
+  <article data-step={step.look}>
     <p class="rank" aria-hidden="true">{rank}</p>
     <h2>{step.name}</h2>
     {step.kind === 'independent' && <a class="line" href={step.link}>{step.line}</a>}
@@ -23,6 +23,15 @@ function twoDigits(value: number): string {
 </li>
 
 <style>
+  li {
+    display: grid;
+    min-height: 100svh;
+    align-items: end;
+    padding-block-end: var(--bar-clearance);
+    scroll-snap-align: start;
+    scroll-margin-block-start: calc(-1 * var(--pill-clearance));
+  }
+
   .rank {
     margin: 0;
     font: 500 0.875rem/1.4 var(--mono);

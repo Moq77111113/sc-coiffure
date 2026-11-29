@@ -44,3 +44,10 @@ test('BlendMixesColoursLinearly', () => {
   const middle = blendLooks(coupe, couleur, 0.5).hair.tip
   expect(middle[0]).toBeCloseTo((start[0] + end[0]) / 2)
 })
+
+test('EveryLookHasFrenchAlt', () => {
+  expect(coupe.alt).toBe('Mèche brun expresso, grande boucle')
+  for (const look of looks()) {
+    expect(look.alt.length).toBeGreaterThan(10)
+  }
+})
