@@ -1,5 +1,6 @@
 import { experimental_AstroContainer } from 'astro/container'
 import { expect, test } from 'vitest'
+import { weeklyHours } from '~/entities/opening/weekly-hours'
 import Index from '~/pages/index.astro'
 
 async function page(): Promise<string> {
@@ -115,7 +116,7 @@ test('IndexLinksInstagramBackstage', async () => {
 test('IndexShowsVisitDetails', async () => {
   const html = visit(await page())
   expect(html).toContain('5 Av. Garibaldi')
-  expect(html).toContain('>Mar–Ven 9h–18h · Sam 9h–17h<')
+  expect(html).toContain(`>${weeklyHours()}<`)
   expect(html).toContain('Sur rendez-vous · Planity ou téléphone')
   expect(html).toMatch(/<a[^>]*href="tel:\+33988048576"[^>]*>09 88 04 85 76<\/a>/)
   expect(html).toContain('href="https://www.google.com/maps/dir/?api=1&amp;destination=43.100062,5.882509"')

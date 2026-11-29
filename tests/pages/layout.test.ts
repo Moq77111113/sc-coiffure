@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { experimental_AstroContainer } from 'astro/container'
 import { expect, test } from 'vitest'
 import Page from '~/app/layout/Page.astro'
+import { weeklyHours } from '~/entities/opening/weekly-hours'
 
 async function page(): Promise<string> {
   const container = await experimental_AstroContainer.create({
@@ -61,9 +62,8 @@ test('PageRendersItsContent', async () => {
 
 test('PillShowsWeeklyHoursWithoutScript', async () => {
   const html = await page()
-  expect(pill(html)).toMatch(
-    /<span data-label title="Mar–Ven 9h–18h · Sam 9h–17h"[^>]*>Mar–Ven 9h–18h · Sam 9h–17h<\/span>/,
-  )
+  expect(pill(html)).toContain(`<span data-label title="${weeklyHours()}"`)
+  expect(pill(html)).toContain(`>${weeklyHours()}</span>`)
 })
 
 test('PillLogoLinksHome', async () => {
@@ -84,4 +84,10 @@ test('BookingBarLeadsToReserver', async () => {
 test('FocusScrollsClearOfPillAndBookingBar', () => {
   const css = readFileSync('src/app/style/base.css', 'utf8')
   expect(css).toMatch(/html\s*\{[^}]*scroll-padding-block: var\(--pill-clearance\) var\(--bar-clearance\);/)
+})
+
+test('PillStatusWrapsInsteadOfTruncating', () => {
+  const pill = readFileSync('src/widgets/status-pill/StatusPill.astro', 'utf8')
+  expect(pill).toMatch(/\.pill \{[^}]*width: fit-content;/)
+  expect(pill).toMatch(/\[data-label\] \{[^}]*text-wrap: balance;/)
 })

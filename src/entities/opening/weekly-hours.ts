@@ -12,12 +12,14 @@ const abbreviations: Record<Weekday, string> = {
   saturday: 'Sam',
 }
 
+const joiner = '\u2060'
+
 export function weeklyHours(): string {
-  return openingRuns().map(runText).join(' · ')
+  return openingRuns().map(runText).join('\u00a0· ')
 }
 
 function runText(run: OpeningRun): string {
-  return `${dayRange(run.days)} ${hour(run.opens)}–${hour(run.closes)}`
+  return `${dayRange(run.days)}\u00a0${hour(run.opens)}–${joiner}${hour(run.closes)}`
 }
 
 function dayRange(days: Weekday[]): string {
@@ -26,5 +28,5 @@ function dayRange(days: Weekday[]): string {
   if (first === last) {
     return abbreviations[first]
   }
-  return `${abbreviations[first]}–${abbreviations[last]}`
+  return `${abbreviations[first]}–${joiner}${abbreviations[last]}`
 }

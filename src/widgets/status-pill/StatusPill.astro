@@ -27,20 +27,20 @@ const hours = weeklyHours()
   .pill {
     position: fixed;
     top: calc(env(safe-area-inset-top) + var(--frame-inset) + 12px);
-    left: 50%;
-    translate: -50% 0;
+    inset-inline: 0;
     z-index: 5;
     display: flex;
     align-items: center;
     gap: 6px;
+    width: fit-content;
     max-width: calc(100vw - 2 * var(--frame-inset) - 12px);
+    margin-inline: auto;
     padding: 6px;
     border: 1px solid var(--glass-edge);
     border-radius: 999px;
     background: var(--glass);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     backdrop-filter: blur(18px) saturate(1.4);
-    white-space: nowrap;
   }
 
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -75,8 +75,8 @@ const hours = weeklyHours()
 
   [data-label] {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
   .call {
