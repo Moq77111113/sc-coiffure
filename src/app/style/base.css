@@ -33,12 +33,12 @@ body {
   background: var(--sand);
 }
 
-.frame > * {
+.frame > :not(#experience) {
   max-width: var(--column);
   margin-inline: auto;
 }
 
-.frame > section {
+.frame > section:not(#experience) {
   margin-block-start: 88px;
 }
 
