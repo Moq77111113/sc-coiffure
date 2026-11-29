@@ -1,4 +1,4 @@
-import { stepPosition } from './step-position'
+import { scrollStep } from './scroll-step'
 
 function follow(): void {
   const articles = [...document.querySelectorAll<HTMLElement>('#experience article[data-step]')]
@@ -17,12 +17,7 @@ function follow(): void {
 }
 
 function show(articles: HTMLElement[], stills: HTMLImageElement[]): void {
-  const centres = articles.map((article) => {
-    const box = article.getBoundingClientRect()
-    return box.top + box.height / 2
-  })
-  const current = Math.round(stepPosition(centres, innerHeight / 2))
-  const step = articles[current]?.dataset['step']
+  const step = articles[Math.round(scrollStep(articles))]?.dataset['step']
   stills.forEach((still) => still.classList.toggle('on', still.dataset['step'] === step))
 }
 
