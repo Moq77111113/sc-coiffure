@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { beforeAll, expect, inject, test } from 'vitest'
 import { weeklyHours } from '~/entities/opening/weekly-hours'
 import { resetNews } from '../supabase/local-supabase'
@@ -195,4 +196,9 @@ test('NoScriptShowsStills', async () => {
   expect(experience(html)).toContain('src="/stills/coupe.webp"')
   expect(portMap(html)).toContain('src="/stills/port.webp"')
   expect(html).not.toContain('<canvas')
+})
+
+test('StageSkyFillsTheScreenOnceTheAddressBarHides', () => {
+  const css = readFileSync('src/widgets/experience/Experience.astro', 'utf8')
+  expect(css).toMatch(/\.stage \{[^}]*height: 100lvh;/)
 })
