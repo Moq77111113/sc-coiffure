@@ -15,6 +15,7 @@
     { "kind": "employee", "name": "Séverine", "craft": "coiffure" },
     { "kind": "employee", "name": "Cécile", "craft": "coiffure" },
     { "kind": "employee", "name": "Manon", "craft": "coiffure" },
+    { "kind": "employee", "name": "Geneviève", "craft": "coiffure" },
     {
       "kind": "independent",
       "name": "Jade",

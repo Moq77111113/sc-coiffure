@@ -142,12 +142,9 @@ test('IndexNeverClaimsWalkIns', async () => {
   expect(html.toLowerCase()).not.toContain('sans rendez-vous')
 })
 
-test('IndexShowsTeamWithoutGenevieve', async () => {
-  const html = await page()
-  for (const name of ['Séverine', 'Cécile', 'Manon']) {
-    expect(html).toContain(`>${name}<`)
-  }
-  expect(html).not.toContain('Geneviève')
+test('IndexShowsTeamInOrder', async () => {
+  const names = [...team(await page()).matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map((match) => match[1])
+  expect(names).toEqual(['Séverine', 'Cécile', 'Manon', 'Geneviève', 'Jade', 'Diana'])
 })
 
 test('IndexLinksIndependentPages', async () => {
