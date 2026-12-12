@@ -1,0 +1,7 @@
+[
+  { "name": "Shampooing brushing", "amounts": { "short": 1900, "medium": 2100, "long": 3100 } },
+  { "name": "Shampooing coupe brushing", "amounts": { "short": 3200, "medium": 3400, "long": 3900 } },
+  { "name": "Shampooing coupe couleur avec ammoniaque", "amounts": { "short": 4800, "medium": 5800, "long": 6800 } },
+  { "name": "Shampooing coupe couleur sans ammoniaque", "amounts": { "short": 5500, "medium": 6500, "long": 7500 } },
+  { "name": "Shampooing coupe balayage soin", "amounts": { "short": 6200, "medium": 7200, "long": 8200 } }
+]

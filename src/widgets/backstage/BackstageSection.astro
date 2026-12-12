@@ -1,0 +1,16 @@
+---
+import { salon } from '~/entities/salon/salon'
+
+const { links } = salon()
+---
+
+<section aria-labelledby="backstage">
+  <h2 id="backstage">Les coulisses</h2>
+  <a class="button-line" href={links.instagram}>Suivre @sccoiffure83</a>
+</section>
+
+<style>
+  a {
+    margin-top: 20px;
+  }
+</style>

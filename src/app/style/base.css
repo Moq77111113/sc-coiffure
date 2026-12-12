@@ -1,0 +1,113 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-block: var(--pill-clearance) var(--bar-clearance);
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--night);
+}
+
+body {
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--sans);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: var(--ring);
+  outline-offset: 3px;
+  box-shadow: var(--halo);
+}
+
+.frame {
+  display: flow-root;
+  position: relative;
+  min-height: calc(100dvh - 2 * var(--frame-inset));
+  margin: var(--frame-inset);
+  border-radius: var(--frame-radius);
+  overflow: clip;
+  padding: var(--pill-clearance) var(--gutter) var(--bar-clearance);
+  background: var(--sand);
+}
+
+.frame > :not(#cover, #experience, #port) {
+  max-width: var(--column);
+  margin-inline: auto;
+}
+
+.frame > section:not(#experience) {
+  margin-block-start: 88px;
+}
+
+.frame > .home + section:not(#experience) {
+  margin-block-start: 16px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.28em;
+  transition: text-decoration-color 150ms ease-out;
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.button,
+.button-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.button {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.button-line {
+  color: var(--ink);
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+h2 {
+  font-size: 2.5rem;
+}

@@ -1,0 +1,35 @@
+{
+  "name": "SC Coiffure",
+  "address": { "street": "5 Av. Garibaldi", "zip": "83500", "city": "La Seyne-sur-Mer" },
+  "geo": { "lat": 43.100062, "lon": 5.882509 },
+  "phone": "09 88 04 85 76",
+  "phoneLink": "tel:+33988048576",
+  "email": "contact@sccoiffure83.fr",
+  "towns": ["La Seyne-sur-Mer", "Six-Fours-les-Plages", "Sanary-sur-Mer", "Toulon", "Saint-Mandrier-sur-Mer"],
+  "links": {
+    "planity": "https://www.planity.com/sc-coiffure-83500-la-seyne-sur-mer",
+    "instagram": "https://www.instagram.com/sccoiffure83/",
+    "facebook": "https://www.facebook.com/profile.php?id=61554010650523"
+  },
+  "team": [
+    { "kind": "employee", "name": "Séverine", "craft": "coiffure" },
+    { "kind": "employee", "name": "Cécile", "craft": "coiffure" },
+    { "kind": "employee", "name": "Manon", "craft": "coiffure" },
+    {
+      "kind": "independent",
+      "name": "Jade",
+      "craft": "ongles",
+      "business": "Nails by Jadou",
+      "link": "https://www.planity.com/nails-by-jadou-chez-sc-coiffure-manucure-japonaise-russe-83500-la-seyne-sur-mer",
+      "profiles": [{ "label": "Instagram @nailsbyjadouu", "link": "https://www.instagram.com/nailsbyjadouu/" }]
+    },
+    {
+      "kind": "independent",
+      "name": "Diana",
+      "craft": "esthetique",
+      "business": "DS Beauté Zen",
+      "link": "https://www.dsbeautezen.fr/",
+      "profiles": []
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+---
+import { craftLabel } from '~/entities/salon/craft-label'
+import type { Member } from '~/entities/salon/salon'
+
+type Props = { member: Member }
+
+const { member } = Astro.props
+
+function role(member: Member): string {
+  if (member.kind === 'independent') {
+    return `${craftLabel(member.craft)}, indépendante au salon`
+  }
+  return craftLabel(member.craft)
+}
+---
+
+<li class="member">
+  <span class="initials" aria-hidden="true">{member.name.charAt(0)}</span>
+  <div>
+    <h3>{member.name}</h3>
+    <p class="role">{role(member)}</p>
+    {
+      member.kind === 'independent' && (
+        <p class="links">
+          <a href={member.link}>{member.business}</a>
+          {member.profiles.map((profile) => <a href={profile.link}>{profile.label}</a>)}
+        </p>
+      )
+    }
+  </div>
+</li>
+
+<style>
+  .member {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .member > div {
+    min-width: 0;
+  }
+
+  .initials {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    font: italic 400 1.625rem/1 var(--serif);
+  }
+
+  h3 {
+    font-size: 1.625rem;
+  }
+
+  .role {
+    margin: 2px 0 0;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin: 0;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+  }
+</style>

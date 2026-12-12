@@ -1,0 +1,49 @@
+---
+type Props = { href: string }
+
+const { href } = Astro.props
+---
+
+<a class="action" href={href}><slot /><span aria-hidden="true">→</span></a>
+
+<style>
+  .action {
+    position: fixed;
+    bottom: calc(env(safe-area-inset-bottom) + var(--frame-inset) + 12px);
+    inset-inline: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    max-width: calc(100vw - 2 * var(--frame-inset) - 12px);
+    min-height: 48px;
+    margin-inline: auto;
+    padding: 5px 5px 5px 20px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--on-ink);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    text-wrap: balance;
+    box-shadow: var(--lift);
+  }
+
+  .action:focus-visible {
+    box-shadow: var(--halo), var(--lift);
+  }
+
+  .action span {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 1.125rem;
+  }
+</style>

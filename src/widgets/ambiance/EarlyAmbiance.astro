@@ -1,0 +1,14 @@
+---
+import { nightHours, themeAt } from '~/entities/ambiance/night-hours'
+
+const hours = JSON.stringify(nightHours(new Date().getUTCFullYear()))
+const script = `(() => {
+  const theme = (${themeAt.toString()})(${hours}, new Date());
+  document.documentElement.dataset.ambiance = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  meta?.setAttribute('content', meta.dataset[theme]);
+})()`
+---
+
+<meta name="theme-color" content="#e8dccb" data-day="#e8dccb" data-night="#16110e" />
+<script is:inline set:html={script} />

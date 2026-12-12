@@ -1,0 +1,16 @@
+---
+import Page from '~/app/layout/Page.astro'
+import BackHome from '~/widgets/back-home/BackHome.astro'
+import PriceTable from '~/widgets/price-table/PriceTable.astro'
+---
+
+<Page
+  title="Tarifs coiffure à La Seyne-sur-Mer · SC Coiffure"
+  description="Prix des coupes, couleurs et balayages selon la longueur des cheveux. Salon SC Coiffure, sur le port de La Seyne-sur-Mer."
+>
+  <BackHome />
+  <section aria-labelledby="prices">
+    <h1 id="prices">Tarifs</h1>
+    <PriceTable />
+  </section>
+</Page>

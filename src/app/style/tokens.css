@@ -1,0 +1,45 @@
+:root {
+  --ink: #1a1412;
+  --cream: #efe8df;
+  --sand: #e8dccb;
+  --night: #141110;
+  --open: #23a85a;
+  --closed: #e0453a;
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-edge: rgb(255 255 255 / 0.7);
+  --glass-button: rgb(255 255 255 / 0.85);
+  --on-ink: #fff;
+  --booking-surface: #e8dccb;
+  --booking-text: #1a1412;
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --sans: 'Inter Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --ring: 3px solid var(--ink);
+  --halo: 0 0 0 3px var(--cream);
+  --lift: 0 16px 40px -14px rgb(0 0 0 / 0.55);
+  --frame-inset: 8px;
+  --frame-radius: 26px;
+  --pill-clearance: calc(env(safe-area-inset-top) + 56px + 2.5rem);
+  --bar-clearance: calc(env(safe-area-inset-bottom) + 48px + 2.5rem);
+  --gutter: 20px;
+  --column: 40rem;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --frame-inset: 14px;
+    --frame-radius: 32px;
+  }
+}
+
+:root[data-ambiance='night'] {
+  --ink: #efe8df;
+  --cream: #16110e;
+  --sand: #16110e;
+  --glass: rgb(22 17 14 / 0.72);
+  --glass-edge: rgb(255 255 255 / 0.14);
+  --glass-button: rgb(255 255 255 / 0.14);
+  --on-ink: #16110e;
+  --booking-surface: #1f1814;
+  --booking-text: #efe8df;
+}

@@ -1,4 +1,0 @@
-packages:
-  - 'packages/site'
-  - 'packages/cli'
-  - 'packages/core'

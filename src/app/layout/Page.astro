@@ -1,0 +1,63 @@
+---
+import '@fontsource-variable/fraunces/opsz.css'
+import '@fontsource-variable/fraunces/opsz-italic.css'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/jetbrains-mono'
+import '~/app/style/tokens.css'
+import '~/app/style/base.css'
+import { hairSalonSchema } from '~/entities/salon/hair-salon-schema'
+import { shareImage } from '~/entities/salon/share-image'
+import ActionBar from '~/widgets/action-bar/ActionBar.astro'
+import SiteFooter from '~/widgets/footer/SiteFooter.astro'
+import EarlyAmbiance from '~/widgets/ambiance/EarlyAmbiance.astro'
+import StatusPill from '~/widgets/status-pill/StatusPill.astro'
+
+type Props = { title: string; description: string }
+
+const { title, description } = Astro.props
+const site = siteUrl(Astro.site)
+const canonical = new URL(Astro.routePattern, site).href
+const image = shareImage(site)
+const schema = JSON.stringify(hairSalonSchema(site))
+
+function siteUrl(site: URL | undefined): URL {
+  if (!site) {
+    throw new Error('missing site in astro config')
+  }
+  return site
+}
+---
+
+<html lang="fr" data-ambiance="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="text-scale" content="scale" />
+    <EarlyAmbiance />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content={image.url} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={schema} />
+  </head>
+  <body>
+    <StatusPill />
+    <main class="frame">
+      <slot />
+      <SiteFooter />
+    </main>
+    <slot name="action"><ActionBar href="/reserver">Réserver</ActionBar></slot>
+    <script>
+      import '~/widgets/ambiance/ambiance'
+    </script>
+  </body>
+</html>

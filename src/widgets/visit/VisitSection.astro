@@ -1,0 +1,56 @@
+---
+import { weeklyHours } from '~/entities/opening/weekly-hours'
+import { itinerary } from '~/entities/salon/itinerary'
+import { salon } from '~/entities/salon/salon'
+
+const { address, phone, phoneLink } = salon()
+---
+
+<section class="card" aria-labelledby="visit">
+  <h2 id="visit">Passez nous voir</h2>
+  <address>
+    {address.street}<br />
+    {address.zip} {address.city}
+  </address>
+  <p>{weeklyHours()}</p>
+  <p>Sur rendez-vous · Planity ou téléphone</p>
+  <div class="actions">
+    <a class="button" href={phoneLink}>{phone}</a>
+    <a class="button-line" href={itinerary()}>Itinéraire</a>
+  </div>
+</section>
+
+<style>
+  .card {
+    padding: 28px 24px;
+    border: 1px solid var(--glass-edge);
+    border-radius: 24px;
+    background: var(--glass);
+    box-shadow: var(--lift);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .card {
+      background: var(--cream);
+    }
+  }
+
+  address {
+    margin-top: 16px;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 8px 0 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+</style>

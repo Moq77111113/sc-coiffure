@@ -1,0 +1,24 @@
+---
+import { salon } from '~/entities/salon/salon'
+import TeamMember from './TeamMember.astro'
+
+const { team } = salon()
+---
+
+<section aria-labelledby="team">
+  <h2 id="team">L’équipe</h2>
+  <ul class="members">
+    {team.map((member) => <TeamMember member={member} />)}
+  </ul>
+</section>
+
+<style>
+  .members {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

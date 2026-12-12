@@ -1,0 +1,19 @@
+---
+import ServiceItem from './ServiceItem.astro'
+import { steps } from './steps'
+
+const list = steps()
+---
+
+<ol class="steps">
+  {list.map((step, index) => <ServiceItem step={step} position={index + 1} count={list.length} />)}
+</ol>
+
+<style>
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+</style>

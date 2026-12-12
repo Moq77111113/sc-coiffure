@@ -1,0 +1,50 @@
+<footer>
+  <nav aria-label="Informations">
+    <ul>
+      <li><a href="/tarifs">Tarifs</a></li>
+      <li><a href="/mentions-legales">Mentions légales</a></li>
+      <li><a href="/confidentialite">Confidentialité</a></li>
+    </ul>
+  </nav>
+</footer>
+
+<style>
+  footer {
+    margin-block-start: 72px;
+    padding-block-start: 8px;
+    border-block-start: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    border-block-start: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+  }
+
+  @media (min-width: 640px) {
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 32px;
+    }
+
+    li + li {
+      border-block-start: 0;
+    }
+
+    a {
+      display: inline-flex;
+      min-height: 48px;
+    }
+  }
+</style>
