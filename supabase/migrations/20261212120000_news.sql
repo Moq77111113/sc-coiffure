@@ -20,3 +20,7 @@ create policy "staff edit news" on public.news
 
 create policy "staff remove news" on public.news
   for delete to authenticated using (true);
+
+grant select on public.news to anon, authenticated;
+
+grant insert, update, delete on public.news to authenticated;
