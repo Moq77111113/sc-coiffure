@@ -28,7 +28,7 @@ if (Astro.request.method === 'POST') {
       <input type="hidden" name="email" value={email} />
       <label>
         Code reçu
-        <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+        <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required />
       </label>
       {problem && <p class="problem">{problem}</p>}
       <button class="button" type="submit">Valider</button>
