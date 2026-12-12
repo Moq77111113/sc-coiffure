@@ -6,7 +6,7 @@ export function newsPosting(news: News, site: URL) {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: news.title,
-    datePublished: news.published,
+    datePublished: news.from,
     url: new URL(`/actus/${news.slug}`, site).href,
     publisher: { '@type': 'HairSalon', name: salon().name, url: site.href },
   }

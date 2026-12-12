@@ -2,8 +2,9 @@ create table public.news (
   slug text primary key,
   title text not null check (char_length(title) between 1 and 80),
   text text not null check (char_length(text) between 1 and 2000),
-  published timestamptz not null default now(),
-  banner_until date not null
+  from_date date not null,
+  until_date date not null check (until_date >= from_date),
+  created_at timestamptz not null default now()
 );
 
 alter table public.news enable row level security;

@@ -81,33 +81,42 @@ test('AdminListsNewsWithEditLinks', async () => {
   expect(html).toContain('href="/admin/news?slug=fermeture-ete"')
 })
 
+test('AdminShowsEachNewsPhase', async () => {
+  const html = await (await fetch(`${inject('site')}/admin`, { headers: { Cookie: await sessionCookie() } })).text()
+  const phases = [...html.matchAll(/<span class="phase[^"]*"[^>]*>([^<]+)</g)].map((match) => match[1])
+  expect(phases).toEqual(['À venir', 'En ligne', 'En ligne', 'Terminée'])
+})
+
 test('WriteWithoutSessionSavesNothing', async () => {
-  const saved = await post('/admin/news', { title: 'Intrus', text: 'x', bannerUntil: '2099-01-01' })
+  const saved = await post('/admin/news', { title: 'Intrus', text: 'x', from: '2099-01-01', until: '2099-01-02' })
   expect(saved.status).toBe(302)
   expect(saved.headers.get('location')).toBe('/admin')
   const removed = await post('/admin/delete', { slug: 'ouverture-samedi' })
   expect(removed.status).toBe(302)
-  expect((await news()).map((item) => item.slug)).toEqual(['ouverture-samedi', 'fermeture-ete'])
+  expect((await news()).map((item) => item.slug)).toEqual(['a-venir', 'horaires-noel', 'ouverture-samedi', 'fermeture-ete'])
 })
 
 test('StaffPublishesNews', async () => {
-  const before = Date.now()
   const response = await post(
     '/admin/news',
-    { title: 'Travaux janvier', text: 'Fermé du 5 au 17.', bannerUntil: '2099-01-18' },
+    { title: 'Travaux janvier', text: 'Fermé du 5 au 17.', from: '2099-01-05', until: '2099-01-18' },
     await sessionCookie(),
   )
   expect(response.status).toBe(303)
   expect(response.headers.get('location')).toBe('/admin')
-  const [newest] = await news()
-  expect(newest).toMatchObject({ slug: 'travaux-janvier', title: 'Travaux janvier', bannerUntil: '2099-01-18' })
-  expect(Date.parse(newest?.published ?? '')).toBeGreaterThanOrEqual(before - 1000)
+  expect(await news()).toContainEqual({
+    slug: 'travaux-janvier',
+    title: 'Travaux janvier',
+    text: 'Fermé du 5 au 17.',
+    from: '2099-01-05',
+    until: '2099-01-18',
+  })
 })
 
-test('StaffEditKeepsSlugAndPublished', async () => {
+test('StaffEditKeepsSlug', async () => {
   const response = await post(
     '/admin/news?slug=ouverture-samedi',
-    { title: 'Ouvert aussi le lundi', text: 'Nouveau texte.', bannerUntil: '2099-06-30' },
+    { title: 'Ouvert aussi le lundi', text: 'Nouveau texte.', from: '2026-01-10', until: '2099-06-30' },
     await sessionCookie(),
   )
   expect(response.status).toBe(303)
@@ -115,13 +124,13 @@ test('StaffEditKeepsSlugAndPublished', async () => {
     slug: 'ouverture-samedi',
     title: 'Ouvert aussi le lundi',
     text: 'Nouveau texte.',
-    published: '2026-01-10T09:00:00+00:00',
-    bannerUntil: '2099-06-30',
+    from: '2026-01-10',
+    until: '2099-06-30',
   })
 })
 
 test('StaffSeesProblemAndTypedValues', async () => {
-  const response = await post('/admin/news', { title: '', text: 'Gardé', bannerUntil: '2099-01-01' }, await sessionCookie())
+  const response = await post('/admin/news', { title: '', text: 'Gardé', from: '2099-01-01', until: '2099-01-02' }, await sessionCookie())
   expect(response.status).toBe(200)
   const html = await response.text()
   expect(html).toContain('Titre manquant')
@@ -132,5 +141,5 @@ test('StaffDeletesNews', async () => {
   const response = await post('/admin/delete', { slug: 'ouverture-samedi' }, await sessionCookie())
   expect(response.status).toBe(303)
   expect(response.headers.get('location')).toBe('/admin')
-  expect((await news()).map((item) => item.slug)).toEqual(['fermeture-ete'])
+  expect((await news()).map((item) => item.slug)).toEqual(['a-venir', 'horaires-noel', 'fermeture-ete'])
 })

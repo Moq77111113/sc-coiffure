@@ -7,13 +7,14 @@ export type Outcome = { kind: 'ok' } | { kind: 'error'; message: string }
 
 const readDeadline = 2_000
 
-type Row = { slug: string; title: string; text: string; published: string; banner_until: string }
+type Row = { slug: string; title: string; text: string; from_date: string; until_date: string }
 
 export async function readNews(client: SupabaseClient): Promise<Feed> {
   const { data, error } = await client
     .from('news')
-    .select('slug, title, text, published, banner_until')
-    .order('published', { ascending: false })
+    .select('slug, title, text, from_date, until_date')
+    .order('from_date', { ascending: false })
+    .order('created_at', { ascending: false })
     .abortSignal(AbortSignal.timeout(readDeadline))
     .returns<Row[]>()
   if (error || !data) {
@@ -32,12 +33,12 @@ export async function deleteNews(client: SupabaseClient, slug: string): Promise<
   return outcome(error)
 }
 
-function news({ banner_until, ...rest }: Row): News {
-  return { ...rest, bannerUntil: banner_until }
+function news({ from_date, until_date, ...rest }: Row): News {
+  return { ...rest, from: from_date, until: until_date }
 }
 
-function row({ bannerUntil, ...rest }: News): Row {
-  return { ...rest, banner_until: bannerUntil }
+function row({ from, until, ...rest }: News): Row {
+  return { ...rest, from_date: from, until_date: until }
 }
 
 function outcome(error: { message: string } | null): Outcome {

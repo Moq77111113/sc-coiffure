@@ -9,6 +9,8 @@ import { longDate } from '~/entities/news/long-date'
 import type { News } from '~/entities/news/news'
 import { newsPosting } from '~/entities/news/news-posting'
 import { paragraphs } from '~/entities/news/paragraphs'
+import { parisDate } from '~/entities/news/paris-date'
+import { phase } from '~/entities/news/phase'
 import { summary } from '~/entities/news/summary'
 import BackHome from '~/widgets/back-home/BackHome.astro'
 
@@ -29,13 +31,24 @@ if (shown.kind === 'missing') {
 
 function view(feed: Feed, slug: string): View {
   if (feed.kind === 'outage') {
-    return { kind: 'missing', heading: 'Actus indisponibles', description: elsewhere, status: 503 }
+    return missing('Actus indisponibles', 503)
   }
   const news = feed.news.find((item) => item.slug === slug)
   if (!news) {
-    return { kind: 'missing', heading: 'Actu introuvable', description: elsewhere, status: 404 }
+    return missing('Actu introuvable', 404)
+  }
+  const current = phase(news, parisDate(new Date()))
+  if (current === 'upcoming') {
+    return missing('Actu introuvable', 404)
+  }
+  if (current === 'ended') {
+    return missing('Actu terminée', 410)
   }
   return { kind: 'news', news, heading: news.title, description: summary(news.text) }
+}
+
+function missing(heading: string, status: number): View {
+  return { kind: 'missing', heading, description: elsewhere, status }
 }
 ---
 
@@ -47,7 +60,7 @@ function view(feed: Feed, slug: string): View {
   }
   <BackHome />
   <article aria-labelledby="actu">
-    {shown.kind === 'news' && <time datetime={shown.news.published}>{longDate(shown.news.published)}</time>}
+    {shown.kind === 'news' && <time datetime={shown.news.from}>{longDate(shown.news.from)}</time>}
     <h1 id="actu">{shown.heading}</h1>
     {shown.kind === 'news' && paragraphs(shown.news.text).map((paragraph) => <p>{paragraph}</p>)}
   </article>

@@ -3,7 +3,7 @@ import { staff } from '~/app/admin/staff'
 import { invalidateNews } from '~/app/cache/news-cache'
 import AdminPage from '~/app/layout/AdminPage.astro'
 import { type Feed, readNews, saveNews } from '~/app/supabase/news-table'
-import { type Draft, defaultBannerUntil, draft } from '~/entities/news/draft'
+import { type Draft, defaultUntil, draft } from '~/entities/news/draft'
 import type { News } from '~/entities/news/news'
 import { parisDate } from '~/entities/news/paris-date'
 import { slug } from '~/entities/news/slug'
@@ -21,9 +21,9 @@ const today = parisDate(new Date())
 const edited = Astro.url.searchParams.get('slug') ?? ''
 const feed = await readNews(client)
 const existing = editedNews(feed)
-let fields = { title: '', text: '', bannerUntil: defaultBannerUntil(today) }
+let fields = { title: '', text: '', from: today, until: defaultUntil(today) }
 if (existing) {
-  fields = { title: existing.title, text: existing.text, bannerUntil: existing.bannerUntil }
+  fields = { title: existing.title, text: existing.text, from: existing.from, until: existing.until }
 }
 let problem = ''
 if (feed.kind === 'outage') {
@@ -32,7 +32,7 @@ if (feed.kind === 'outage') {
 
 if (Astro.request.method === 'POST' && feed.kind === 'news') {
   const form = await Astro.request.formData()
-  fields = { title: raw(form, 'title'), text: raw(form, 'text'), bannerUntil: raw(form, 'bannerUntil') }
+  fields = { title: raw(form, 'title'), text: raw(form, 'text'), from: raw(form, 'from'), until: raw(form, 'until') }
   const result = draft(form, today)
   problem = await publish(result, feed.news)
   if (!problem) {
@@ -53,12 +53,12 @@ async function publish(result: Draft, all: News[]): Promise<string> {
 }
 
 function written(valid: Valid, all: News[]): News {
-  const { title, text, bannerUntil } = valid
+  const { title, text, from, until } = valid
   if (existing) {
-    return { ...existing, title, text, bannerUntil }
+    return { ...existing, title, text, from, until }
   }
   const taken = all.map((item) => item.slug)
-  return { slug: slug(title, taken), title, text, bannerUntil, published: new Date().toISOString() }
+  return { slug: slug(title, taken), title, text, from, until }
 }
 
 function editedNews(feed: Feed): News | undefined {
@@ -87,9 +87,20 @@ function raw(form: FormData, name: string): string {
     <form method="post">
       <label>Titre <input name="title" value={fields.title} maxlength="80" required /></label>
       <label>Texte <textarea name="text" rows="8" maxlength="2000" required>{fields.text}</textarea></label>
-      <label>Bandeau jusqu'au <input type="date" name="bannerUntil" value={fields.bannerUntil} min={today} required /></label>
+      <div class="period">
+        <label>Du <input type="date" name="from" value={fields.from} required /></label>
+        <label>Au <input type="date" name="until" value={fields.until} min={today} required /></label>
+      </div>
       {problem && <p class="problem">{problem}</p>}
       <button class="button" type="submit">Publier</button>
     </form>
   </section>
 </AdminPage>
+
+<style>
+  .period {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+</style>

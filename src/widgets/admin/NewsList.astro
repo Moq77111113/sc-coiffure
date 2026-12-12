@@ -1,10 +1,19 @@
 ---
 import type { Feed } from '~/app/supabase/news-table'
 import { longDate } from '~/entities/news/long-date'
+import { parisDate } from '~/entities/news/paris-date'
+import { type Phase, phase } from '~/entities/news/phase'
 
 type Props = { feed: Feed }
 
 const { feed } = Astro.props
+const today = parisDate(new Date())
+
+const phaseLabels: Record<Phase, string> = {
+  upcoming: 'À venir',
+  online: 'En ligne',
+  ended: 'Terminée',
+}
 ---
 
 <section aria-labelledby="news">
@@ -17,7 +26,10 @@ const { feed } = Astro.props
         {feed.news.map((item) => (
           <li>
             <a href={`/admin/news?slug=${item.slug}`}>{item.title}</a>
-            <span>Bandeau jusqu'au {longDate(item.bannerUntil)}</span>
+            <span class={`phase ${phase(item, today)}`}>{phaseLabels[phase(item, today)]}</span>
+            <span>
+              Du {longDate(item.from)} au {longDate(item.until)}
+            </span>
             <form method="post" action="/admin/delete" onsubmit="return confirm('Supprimer cette actu ?')">
               <input type="hidden" name="slug" value={item.slug} />
               <button class="button-line" type="submit">Supprimer</button>
@@ -40,5 +52,18 @@ const { feed } = Astro.props
   .list li {
     display: grid;
     gap: 8px;
+  }
+
+  .phase {
+    justify-self: start;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--sand);
+    font: 600 0.8125rem/1.4 var(--mono);
+  }
+
+  .phase.online {
+    background: var(--open);
+    color: var(--on-ink);
   }
 </style>

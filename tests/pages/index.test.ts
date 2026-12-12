@@ -9,13 +9,25 @@ async function page(): Promise<string> {
   return response.text()
 }
 
-test('HomeShowsCurrentNewsBanner', async () => {
+test('HomeStacksCurrentNewsLatestFirst', async () => {
   const html = await page()
-  const banner = html.match(/<a class="news-banner"[^>]*href="\/actus\/ouverture-samedi".*?<\/a>/s)?.[0] ?? ''
-  expect(banner).toContain('Ouvert le samedi')
-  expect(banner).toContain('Le salon ouvre le samedi.')
-  expect(banner).not.toContain('Actu<')
-  expect(html).not.toContain('Fermé en août')
+  const cards = [...html.matchAll(/<a class="news-card"[^>]*href="\/actus\/([a-z-]+)"/g)].map((match) => match[1])
+  expect(cards).toEqual(['horaires-noel', 'ouverture-samedi'])
+  const card = html.match(/<a class="news-card"[^>]*href="\/actus\/ouverture-samedi".*?<\/a>/s)?.[0] ?? ''
+  expect(card).toContain('Ouvert le samedi')
+  expect(card).toContain('Le salon ouvre le samedi.')
+})
+
+test('HomeTucksOlderNewsBehindTheFirst', async () => {
+  const html = await page()
+  const cards = [...html.matchAll(/<a class="news-card"[^>]*>/g)].map((match) => match[0])
+  expect(cards[0]).not.toContain('inert')
+  expect(cards[1]).toContain('inert')
+  const toggle = html.match(/<button[^>]*class="deck-toggle".*?<\/button>/s)?.[0] ?? ''
+  expect(toggle).toMatch(/aria-expanded="false"/)
+  expect(toggle).toMatch(/aria-label="2 actus"/)
+  expect(toggle.match(/class="dot"/g)).toHaveLength(2)
+  expect(toggle).not.toContain('+')
 })
 
 function section(html: string, marker: string): string {

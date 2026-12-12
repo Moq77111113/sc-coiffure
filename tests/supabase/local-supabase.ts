@@ -15,7 +15,12 @@ export function secretClient(): SupabaseClient {
 export async function resetNews(): Promise<void> {
   const client = secretClient()
   await client.from('news').delete().neq('slug', '')
-  const rows = news.map(({ bannerUntil, ...rest }) => ({ ...rest, banner_until: bannerUntil }))
+  const rows = news.map(({ from, until, ...rest }, index) => ({
+    ...rest,
+    from_date: from,
+    until_date: until,
+    created_at: new Date(Date.UTC(2026, 0, 1) + index).toISOString(),
+  }))
   const { error } = await client.from('news').insert(rows)
   if (error) {
     throw new Error(error.message)
