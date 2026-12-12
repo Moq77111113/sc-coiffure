@@ -1,0 +1,5 @@
+[
+  { "slug": "newest", "title": "N", "text": "N", "from": "2026-12-11", "until": "2026-12-15" },
+  { "slug": "later", "title": "L", "text": "L", "from": "2026-12-20", "until": "2026-12-31" },
+  { "slug": "oldest", "title": "O", "text": "O", "from": "2026-12-01", "until": "2026-12-20" }
+]

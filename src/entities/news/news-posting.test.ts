@@ -5,8 +5,8 @@ const news = {
   slug: 'travaux',
   title: 'Fermé pour travaux',
   text: 'Réouverture le 18.',
-  published: '2026-12-12T10:00:00+00:00',
-  bannerUntil: '2027-01-18',
+  from: '2026-12-12',
+  until: '2027-01-18',
 }
 
 test('NewsPostingNamesTheSalonAsPublisher', () => {
@@ -14,7 +14,7 @@ test('NewsPostingNamesTheSalonAsPublisher', () => {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'Fermé pour travaux',
-    datePublished: '2026-12-12T10:00:00+00:00',
+    datePublished: '2026-12-12',
     url: 'https://sccoiffure83.fr/actus/travaux',
     publisher: { '@type': 'HairSalon', name: 'SC Coiffure', url: 'https://sccoiffure83.fr/' },
   })

@@ -18,7 +18,7 @@ test('ActuShowsParagraphsAndPosting', async () => {
   expect(html).toMatch(/<h1[^>]*>Ouvert le samedi<\/h1>/)
   expect(html).toContain('<meta name="description" content="Le salon ouvre le samedi.">')
   expect(html).toMatch(/<p[^>]*>Le salon ouvre le samedi\.<\/p>\s*<p[^>]*>De 9 h à 17 h\.<\/p>/)
-  expect(html).toMatch(/<time[^>]*datetime="2026-01-10T09:00:00\+00:00"/)
+  expect(html).toMatch(/<time[^>]*datetime="2026-01-10"/)
   expect(jsonLd(html)).toContainEqual(expect.objectContaining({ '@type': 'BlogPosting', headline: 'Ouvert le samedi' }))
 })
 
@@ -39,11 +39,26 @@ test('ActuAnswers404ForUnknownSlug', async () => {
   expect(html).not.toContain('href="/actus"')
 })
 
-test('SitemapListsEveryNews', async () => {
+test('ActuAnswers410OnceEnded', async () => {
+  const { status, html } = await get('/actus/fermeture-ete')
+  expect(status).toBe(410)
+  expect(html).toContain('Actu terminée')
+  expect(html).not.toContain('deux semaines en août')
+})
+
+test('ActuStaysHiddenBeforeItsStart', async () => {
+  const { status, html } = await get('/actus/a-venir')
+  expect(status).toBe(404)
+  expect(html).not.toContain('Une surprise.')
+})
+
+test('SitemapListsCurrentNewsOnly', async () => {
   const response = await fetch(`${inject('site')}/sitemap-actus.xml`)
   expect(response.headers.get('content-type')).toContain('application/xml')
   const xml = await response.text()
   expect(xml).not.toContain('<loc>https://sccoiffure83.fr/actus</loc>')
-  expect(xml).toContain('<loc>https://sccoiffure83.fr/actus/ouverture-samedi</loc><lastmod>2026-01-10T09:00:00+00:00</lastmod>')
-  expect(xml).toContain('<loc>https://sccoiffure83.fr/actus/fermeture-ete</loc>')
+  expect(xml).toContain('<loc>https://sccoiffure83.fr/actus/ouverture-samedi</loc><lastmod>2026-01-10</lastmod>')
+  expect(xml).toContain('<loc>https://sccoiffure83.fr/actus/horaires-noel</loc>')
+  expect(xml).not.toContain('fermeture-ete')
+  expect(xml).not.toContain('a-venir')
 })

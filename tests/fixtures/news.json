@@ -1,16 +1,30 @@
 [
   {
+    "slug": "horaires-noel",
+    "title": "Horaires de Noël",
+    "text": "Ouvert le 24 jusqu'à 15 h.",
+    "from": "2026-02-01",
+    "until": "2099-12-31"
+  },
+  {
     "slug": "ouverture-samedi",
     "title": "Ouvert le samedi",
     "text": "Le salon ouvre le samedi.\n\nDe 9 h à 17 h.",
-    "published": "2026-01-10T09:00:00+00:00",
-    "bannerUntil": "2099-12-31"
+    "from": "2026-01-10",
+    "until": "2099-12-31"
   },
   {
     "slug": "fermeture-ete",
     "title": "Fermé en août",
     "text": "Le salon ferme deux semaines en août.",
-    "published": "2025-07-01T09:00:00+00:00",
-    "bannerUntil": "2025-08-31"
+    "from": "2025-07-01",
+    "until": "2025-08-31"
+  },
+  {
+    "slug": "a-venir",
+    "title": "Bientôt",
+    "text": "Une surprise.",
+    "from": "2099-01-01",
+    "until": "2099-01-31"
   }
 ]

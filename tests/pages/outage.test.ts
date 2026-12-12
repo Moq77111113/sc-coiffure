@@ -16,7 +16,7 @@ afterAll(() => site.stop())
 test('HomeSkipsBannerDuringOutage', async () => {
   const response = await fetch(site.url)
   expect(response.status).toBe(200)
-  expect(await response.text()).not.toContain('<a class="news-banner"')
+  expect(await response.text()).not.toContain('<a class="news-card"')
 })
 
 test('ActuAnswers503DuringOutage', async () => {
