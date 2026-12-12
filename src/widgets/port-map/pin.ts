@@ -1,8 +1,9 @@
 import { CanvasTexture, SRGBColorSpace, Sprite, SpriteMaterial } from 'three'
+import { logomarkPaths, logomarkSize } from '~/widgets/logomark/logomark-paths'
 
 const ink = '#1a1412'
 const cream = '#efe8df'
-const font = 'italic 500 60px "Fraunces Variable", Georgia, serif'
+const peach = '#e8c7ae'
 
 /** Sprite scale without size attenuation: the pin keeps its screen size from the bay to the salon. */
 const height = 0.12
@@ -12,10 +13,6 @@ export function createPin(): Sprite {
   const texture = new CanvasTexture(canvas)
   texture.colorSpace = SRGBColorSpace
   draw(canvas)
-  void document.fonts.load(font).then(() => {
-    draw(canvas)
-    texture.needsUpdate = true
-  })
   const pin = new Sprite(new SpriteMaterial({ map: texture, sizeAttenuation: false, depthTest: false, transparent: true }))
   pin.center.set(0.5, 0)
   pin.scale.set((height * 160) / 360, height, 1)
@@ -62,11 +59,20 @@ function drawDisc(context: CanvasRenderingContext2D): void {
   context.fill()
   context.beginPath()
   context.arc(80, 78, 62, 0, Math.PI * 2)
-  context.fillStyle = ink
+  context.fillStyle = peach
   context.fill()
-  context.fillStyle = cream
-  context.font = font
-  context.textAlign = 'center'
-  context.textBaseline = 'middle'
-  context.fillText('sc', 78, 74)
+  drawMonogram(context)
+}
+
+function drawMonogram(context: CanvasRenderingContext2D): void {
+  const scale = 116 / logomarkSize.height
+  context.save()
+  context.translate(80 - (logomarkSize.width * scale) / 2, 78 - (logomarkSize.height * scale) / 2)
+  context.scale(scale * 0.1, -scale * 0.1)
+  context.translate(0, -logomarkSize.height * 10)
+  context.fillStyle = ink
+  for (const path of logomarkPaths) {
+    context.fill(new Path2D(path))
+  }
+  context.restore()
 }

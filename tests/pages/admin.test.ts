@@ -63,6 +63,13 @@ test('SignInRefusesUnknownAddress', async () => {
   expect(await response.text()).toContain('Adresse inconnue')
 })
 
+test('CodeFieldTakesAnySupabaseCodeLength', async () => {
+  const html = await (await fetch(`${inject('site')}/admin/code?email=${staffEmail}`)).text()
+  const field = html.match(/<input[^>]*name="code"[^>]*>/)?.[0] ?? ''
+  expect(field).toContain('pattern="[0-9]{6,10}"')
+  expect(field).toContain('maxlength="10"')
+})
+
 test('SignInRefusesWrongCode', async () => {
   const response = await post('/admin/code', { email: staffEmail, code: '000000' })
   expect(response.status).toBe(200)

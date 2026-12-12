@@ -14,9 +14,9 @@ export function steps(): Step[] {
     treatment('coupe', 'Coupe', 'Shampooing, coupe, brushing', 'Shampooing coupe brushing'),
     treatment('couleur', 'Couleur', 'Avec ou sans ammoniaque', 'Shampooing coupe couleur avec ammoniaque'),
     treatment('balayage', 'Balayage', 'Pointes éclaircies, soin compris', 'Shampooing coupe balayage soin'),
-    { kind: 'product', look: 'brillance', name: 'Brillance', line: 'Soins Color Wow, en vente au salon' },
-    independent('ongles', 'Ongles', 'ongles'),
-    independent('esthetique', 'Esthétique', 'esthetique'),
+    { kind: 'product', look: 'brillance', name: 'Brillance', line: 'Coiffants Color Wow, en vente au salon' },
+    independent('ongles', 'Manucure', 'ongles'),
+    independent('esthetique', 'Beauté', 'esthetique'),
   ]
 }
 
@@ -26,7 +26,7 @@ function treatment(look: StepName, name: string, line: string, treatmentName: st
 
 function independent(look: StepName, name: string, craft: Craft): Step {
   const member = independentFor(craft)
-  return { kind: 'independent', look, name, line: `Avec ${member.name}, indépendante au salon`, link: member.link }
+  return { kind: 'independent', look, name, line: `Avec notre partenaire ${member.name}`, link: member.link }
 }
 
 function treatmentNamed(name: string): Treatment {

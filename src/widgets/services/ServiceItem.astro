@@ -2,19 +2,13 @@
 import { euros } from '~/entities/price/euros'
 import type { Step } from './steps'
 
-type Props = { step: Step; position: number; count: number }
+type Props = { step: Step; position: number }
 
-const { step, position, count } = Astro.props
-const rank = `${twoDigits(position)} / ${twoDigits(count)}`
-
-function twoDigits(value: number): string {
-  return String(value).padStart(2, '0')
-}
+const { step, position } = Astro.props
 ---
 
 <li style={`--step: ${position}`}>
   <article data-step={step.look}>
-    <p class="rank" aria-hidden="true">{rank}</p>
     <h2>{step.name}</h2>
     {step.kind === 'independent' && <a class="line" href={step.link}>{step.line}</a>}
     {step.kind !== 'independent' && <p class="line">{step.line}</p>}
@@ -33,14 +27,7 @@ function twoDigits(value: number): string {
     scroll-margin-block-start: calc(-1 * var(--pill-clearance));
   }
 
-  .rank {
-    margin: 0;
-    font: 500 0.875rem/1.4 var(--mono);
-    letter-spacing: 0.12em;
-  }
-
   h2 {
-    margin-top: 8px;
     font-size: 2.75rem;
   }
 

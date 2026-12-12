@@ -1,18 +1,125 @@
-<footer>
-  <nav aria-label="Informations">
-    <ul>
-      <li><a href="/tarifs">Tarifs</a></li>
-      <li><a href="/mentions-legales">Mentions légales</a></li>
-      <li><a href="/confidentialite">Confidentialité</a></li>
-    </ul>
-  </nav>
+---
+import { weeklyHours } from '~/entities/opening/weekly-hours'
+import { itinerary } from '~/entities/salon/itinerary'
+import { salon } from '~/entities/salon/salon'
+import Logomark from '~/widgets/logomark/Logomark.astro'
+
+const { name, address, phone, phoneLink, links } = salon()
+const year = new Date().getFullYear()
+---
+
+<footer id="site-footer">
+  <div class="inner">
+    <div class="brand">
+      <span class="mark"><Logomark /></span>
+      <div>
+        <p class="name">{name}</p>
+        <p class="line">Sur le port de La Seyne-sur-Mer</p>
+      </div>
+    </div>
+
+    <div class="columns">
+      <section aria-labelledby="footer-address">
+        <h2 id="footer-address">Adresse</h2>
+        <address>
+          {address.street}<br />
+          {address.zip} {address.city}
+        </address>
+        <a href={itinerary()}>Itinéraire</a>
+      </section>
+      <section aria-labelledby="footer-hours">
+        <h2 id="footer-hours">Horaires</h2>
+        <p>{weeklyHours()}</p>
+        <p>Sur rendez-vous</p>
+      </section>
+      <section aria-labelledby="footer-contact">
+        <h2 id="footer-contact">Contact</h2>
+        <a class="phone" href={phoneLink}>{phone}</a>
+        <ul class="social">
+          <li><a href={links.instagram}>Instagram</a></li>
+          <li><a href={links.facebook}>Facebook</a></li>
+          <li><a href={links.planity}>Planity</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <nav aria-label="Informations">
+      <ul>
+        <li><a href="/tarifs">Tarifs</a></li>
+        <li><a href="/mentions-legales">Mentions légales</a></li>
+        <li><a href="/confidentialite">Confidentialité</a></li>
+      </ul>
+      <p>© {year} {name}</p>
+    </nav>
+  </div>
 </footer>
 
 <style>
   footer {
-    margin-block-start: 72px;
-    padding-block-start: 8px;
-    border-block-start: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    margin: 88px calc(-1 * var(--gutter)) calc(-1 * var(--bar-clearance));
+    padding: 40px var(--gutter) calc(var(--bar-clearance) + 8px);
+    background: #1a1412;
+    color: #efe8df;
+  }
+
+  .inner {
+    display: grid;
+    gap: 28px;
+    max-width: var(--column);
+    margin-inline: auto;
+  }
+
+  .brand {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .mark {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    padding: 4px;
+    border-radius: 50%;
+    background: var(--peach);
+    color: #1a1412;
+  }
+
+  .name {
+    margin: 0;
+    font: italic 400 1.75rem/1 var(--serif);
+  }
+
+  .line {
+    margin: 4px 0 0;
+    font-size: 0.9375rem;
+    opacity: 0.7;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+  }
+
+  section:last-child {
+    grid-column: 1 / -1;
+  }
+
+  h2 {
+    margin-block-end: 6px;
+    color: var(--peach);
+    font: 600 0.75rem/1.4 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  address,
+  p {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-style: normal;
+    line-height: 1.5;
   }
 
   ul {
@@ -21,30 +128,44 @@
     list-style: none;
   }
 
-  li + li {
-    border-block-start: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
   }
 
-  a {
+  .phone {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .social,
+  nav ul {
     display: flex;
-    align-items: center;
-    min-height: 52px;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+
+  nav {
+    display: grid;
+    padding-block-start: 8px;
+    border-block-start: 1px solid rgb(239 232 223 / 0.16);
+    font-size: 0.875rem;
+  }
+
+  nav p {
+    font-size: 0.8125rem;
+    opacity: 0.55;
   }
 
   @media (min-width: 640px) {
-    ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 32px;
+    .columns {
+      grid-template-columns: repeat(3, 1fr);
     }
 
-    li + li {
-      border-block-start: 0;
-    }
-
-    a {
-      display: inline-flex;
-      min-height: 48px;
+    section:last-child {
+      grid-column: auto;
     }
   }
 </style>

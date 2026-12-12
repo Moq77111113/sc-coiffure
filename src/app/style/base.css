@@ -38,7 +38,7 @@ body {
   background: var(--sand);
 }
 
-.frame > :not(#cover, #experience, #port) {
+.frame > :not(#cover, #experience, #port, #site-footer) {
   max-width: var(--column);
   margin-inline: auto;
 }
