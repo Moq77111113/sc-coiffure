@@ -31,6 +31,7 @@ test('LegalTitlesUseDotSeparator', async () => {
 test('FooterLinksToEveryPage', async () => {
   const html = await render(MentionsLegales, '/mentions-legales')
   expect(html).toContain('href="/tarifs"')
+  expect(html).not.toContain('href="/actus"')
   expect(html).toContain('href="/mentions-legales"')
   expect(html).toContain('href="/confidentialite"')
 })

@@ -1,13 +1,14 @@
 ---
 import { weeklyHours } from '~/entities/opening/weekly-hours'
 import { salon } from '~/entities/salon/salon'
+import Logomark from '~/widgets/logomark/Logomark.astro'
 
 const { phoneLink } = salon()
 const hours = weeklyHours()
 ---
 
 <header class="pill">
-  <a class="logo" href="/" aria-label="Accueil SC Coiffure">sc</a>
+  <a class="logo" href="/" aria-label="Accueil SC Coiffure"><Logomark /></a>
   <p class="status" data-status>
     <span class="dot" aria-hidden="true"></span>
     <span data-label title={hours}>{hours}</span>
@@ -56,10 +57,9 @@ const hours = weeklyHours()
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(--ink);
-    color: var(--cream);
-    font: italic 500 1.0625rem/1 var(--serif);
-    text-decoration: none;
+    padding: 3px;
+    background: var(--peach);
+    color: #1a1412;
   }
 
   .status {

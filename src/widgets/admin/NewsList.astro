@@ -1,0 +1,44 @@
+---
+import type { Feed } from '~/app/supabase/news-table'
+import { longDate } from '~/entities/news/long-date'
+
+type Props = { feed: Feed }
+
+const { feed } = Astro.props
+---
+
+<section aria-labelledby="news">
+  <h1 id="news">Actus</h1>
+  <a class="button" href="/admin/news">Nouvelle actu</a>
+  {feed.kind === 'outage' && <p class="problem">Service indisponible</p>}
+  {
+    feed.kind === 'news' && (
+      <ul class="list">
+        {feed.news.map((item) => (
+          <li>
+            <a href={`/admin/news?slug=${item.slug}`}>{item.title}</a>
+            <span>Bandeau jusqu'au {longDate(item.bannerUntil)}</span>
+            <form method="post" action="/admin/delete" onsubmit="return confirm('Supprimer cette actu ?')">
+              <input type="hidden" name="slug" value={item.slug} />
+              <button class="button-line" type="submit">Supprimer</button>
+            </form>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>
+
+<style>
+  .list {
+    display: grid;
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .list li {
+    display: grid;
+    gap: 8px;
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import { signInProblem } from '~/app/admin/sign-in-problem'
+import AdminPage from '~/app/layout/AdminPage.astro'
+import { sessionClient } from '~/app/supabase/session-client'
+
+export const prerender = false
+
+let email = Astro.url.searchParams.get('email') ?? ''
+let problem = ''
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData()
+  email = String(form.get('email') ?? '')
+  const token = String(form.get('code') ?? '').trim()
+  const { error } = await sessionClient(Astro).auth.verifyOtp({ email, token, type: 'email' })
+  if (!error) {
+    return Astro.redirect('/admin', 303)
+  }
+  problem = signInProblem(error, 'Code invalide')
+}
+---
+
+<AdminPage title="Code">
+  <section aria-labelledby="code">
+    <h1 id="code">Code</h1>
+    <p>{email}</p>
+    <form method="post">
+      <input type="hidden" name="email" value={email} />
+      <label>
+        Code reçu
+        <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+      </label>
+      {problem && <p class="problem">{problem}</p>}
+      <button class="button" type="submit">Valider</button>
+    </form>
+    <a href="/admin">Autre adresse</a>
+  </section>
+</AdminPage>

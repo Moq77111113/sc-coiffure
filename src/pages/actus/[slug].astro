@@ -1,0 +1,65 @@
+---
+import Page from '~/app/layout/Page.astro'
+import { cacheNews } from '~/app/cache/news-cache'
+import { jsonLd } from '~/app/site/json-ld'
+import { siteUrl } from '~/app/site/site-url'
+import { type Feed, readNews } from '~/app/supabase/news-table'
+import { publicClient } from '~/app/supabase/public-client'
+import { longDate } from '~/entities/news/long-date'
+import type { News } from '~/entities/news/news'
+import { newsPosting } from '~/entities/news/news-posting'
+import { paragraphs } from '~/entities/news/paragraphs'
+import { summary } from '~/entities/news/summary'
+import BackHome from '~/widgets/back-home/BackHome.astro'
+
+export const prerender = false
+
+type View =
+  | { kind: 'news'; news: News; heading: string; description: string }
+  | { kind: 'missing'; heading: string; description: string; status: number }
+
+const elsewhere = 'Les actus du salon SC Coiffure, sur le port de La Seyne-sur-Mer.'
+
+const feed = await readNews(publicClient())
+cacheNews(Astro.cache, feed, new Date())
+const shown = view(feed, Astro.params.slug ?? '')
+if (shown.kind === 'missing') {
+  Astro.response.status = shown.status
+}
+
+function view(feed: Feed, slug: string): View {
+  if (feed.kind === 'outage') {
+    return { kind: 'missing', heading: 'Actus indisponibles', description: elsewhere, status: 503 }
+  }
+  const news = feed.news.find((item) => item.slug === slug)
+  if (!news) {
+    return { kind: 'missing', heading: 'Actu introuvable', description: elsewhere, status: 404 }
+  }
+  return { kind: 'news', news, heading: news.title, description: summary(news.text) }
+}
+---
+
+<Page title={`${shown.heading} · SC Coiffure`} description={shown.description}>
+  {
+    shown.kind === 'news' && (
+      <script slot="head" type="application/ld+json" is:inline set:html={jsonLd(newsPosting(shown.news, siteUrl(Astro.site)))} />
+    )
+  }
+  <BackHome />
+  <article aria-labelledby="actu">
+    {shown.kind === 'news' && <time datetime={shown.news.published}>{longDate(shown.news.published)}</time>}
+    <h1 id="actu">{shown.heading}</h1>
+    {shown.kind === 'news' && paragraphs(shown.news.text).map((paragraph) => <p>{paragraph}</p>)}
+  </article>
+</Page>
+
+<style>
+  time {
+    font: 500 0.875rem/1.4 var(--mono);
+    text-transform: uppercase;
+  }
+
+  p {
+    white-space: pre-line;
+  }
+</style>

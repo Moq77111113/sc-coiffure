@@ -1,0 +1,5 @@
+[
+  { "slug": "a", "title": "A", "text": "A", "published": "2026-12-10T09:00:00Z", "bannerUntil": "2026-12-20" },
+  { "slug": "b", "title": "B", "text": "B", "published": "2026-12-11T09:00:00Z", "bannerUntil": "2026-12-11" },
+  { "slug": "c", "title": "C", "text": "C", "published": "2026-12-11T15:00:00Z", "bannerUntil": "2026-12-15" }
+]

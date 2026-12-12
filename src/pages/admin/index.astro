@@ -1,0 +1,28 @@
+---
+import { signInProblem } from '~/app/admin/sign-in-problem'
+import { staff } from '~/app/admin/staff'
+import AdminPage from '~/app/layout/AdminPage.astro'
+import { readNews } from '~/app/supabase/news-table'
+import { sessionClient } from '~/app/supabase/session-client'
+import NewsList from '~/widgets/admin/NewsList.astro'
+import SignInForm from '~/widgets/admin/SignInForm.astro'
+
+export const prerender = false
+
+const person = await staff(Astro)
+let problem = ''
+
+if (person.kind === 'visitor' && Astro.request.method === 'POST') {
+  const email = String((await Astro.request.formData()).get('email') ?? '').trim()
+  const { error } = await sessionClient(Astro).auth.signInWithOtp({ email, options: { shouldCreateUser: false } })
+  if (!error) {
+    return Astro.redirect(`/admin/code?email=${encodeURIComponent(email)}`, 303)
+  }
+  problem = signInProblem(error, 'Adresse inconnue')
+}
+---
+
+<AdminPage title="Actus">
+  {person.kind === 'visitor' && <SignInForm problem={problem} />}
+  {person.kind === 'staff' && <NewsList feed={await readNews(person.client)} />}
+</AdminPage>

@@ -100,7 +100,7 @@ test('PillShowsWeeklyHoursWithoutScript', async () => {
 
 test('PillLogoLinksHome', async () => {
   const html = await page()
-  expect(pill(html)).toMatch(/<a class="logo" href="\/" aria-label="Accueil SC Coiffure"[^>]*>sc<\/a>/)
+  expect(pill(html)).toMatch(/<a class="logo" href="\/" aria-label="Accueil SC Coiffure"[^>]*>\s*<svg[^>]*class="logomark"/)
 })
 
 test('PillCallsTheSalon', async () => {

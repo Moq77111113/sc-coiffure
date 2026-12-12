@@ -1,0 +1,14 @@
+---
+type Props = { problem: string }
+
+const { problem } = Astro.props
+---
+
+<section aria-labelledby="sign-in">
+  <h1 id="sign-in">Connexion</h1>
+  <form method="post">
+    <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+    {problem && <p class="problem">{problem}</p>}
+    <button class="button" type="submit">Continuer</button>
+  </form>
+</section>

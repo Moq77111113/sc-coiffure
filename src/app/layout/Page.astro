@@ -5,6 +5,8 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import '~/app/style/tokens.css'
 import '~/app/style/base.css'
+import { jsonLd } from '~/app/site/json-ld'
+import { siteUrl } from '~/app/site/site-url'
 import { hairSalonSchema } from '~/entities/salon/hair-salon-schema'
 import { shareImage } from '~/entities/salon/share-image'
 import ActionBar from '~/widgets/action-bar/ActionBar.astro'
@@ -18,14 +20,7 @@ const { title, description } = Astro.props
 const site = siteUrl(Astro.site)
 const canonical = new URL(Astro.routePattern, site).href
 const image = shareImage(site)
-const schema = JSON.stringify(hairSalonSchema(site))
-
-function siteUrl(site: URL | undefined): URL {
-  if (!site) {
-    throw new Error('missing site in astro config')
-  }
-  return site
-}
+const schema = jsonLd(hairSalonSchema(site))
 ---
 
 <html lang="fr" data-ambiance="day">
@@ -48,6 +43,7 @@ function siteUrl(site: URL | undefined): URL {
     <meta property="og:image:height" content={String(image.height)} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={schema} />
+    <slot name="head" />
   </head>
   <body>
     <StatusPill />

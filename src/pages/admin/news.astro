@@ -1,0 +1,95 @@
+---
+import { staff } from '~/app/admin/staff'
+import { invalidateNews } from '~/app/cache/news-cache'
+import AdminPage from '~/app/layout/AdminPage.astro'
+import { type Feed, readNews, saveNews } from '~/app/supabase/news-table'
+import { type Draft, defaultBannerUntil, draft } from '~/entities/news/draft'
+import type { News } from '~/entities/news/news'
+import { parisDate } from '~/entities/news/paris-date'
+import { slug } from '~/entities/news/slug'
+
+export const prerender = false
+
+type Valid = Extract<Draft, { kind: 'valid' }>
+
+const person = await staff(Astro)
+if (person.kind === 'visitor') {
+  return Astro.redirect('/admin')
+}
+const { client } = person
+const today = parisDate(new Date())
+const edited = Astro.url.searchParams.get('slug') ?? ''
+const feed = await readNews(client)
+const existing = editedNews(feed)
+let fields = { title: '', text: '', bannerUntil: defaultBannerUntil(today) }
+if (existing) {
+  fields = { title: existing.title, text: existing.text, bannerUntil: existing.bannerUntil }
+}
+let problem = ''
+if (feed.kind === 'outage') {
+  problem = 'Service indisponible'
+}
+
+if (Astro.request.method === 'POST' && feed.kind === 'news') {
+  const form = await Astro.request.formData()
+  fields = { title: raw(form, 'title'), text: raw(form, 'text'), bannerUntil: raw(form, 'bannerUntil') }
+  const result = draft(form, today)
+  problem = await publish(result, feed.news)
+  if (!problem) {
+    await invalidateNews(Astro.cache)
+    return Astro.redirect('/admin', 303)
+  }
+}
+
+async function publish(result: Draft, all: News[]): Promise<string> {
+  if (result.kind === 'invalid') {
+    return result.problem
+  }
+  const outcome = await saveNews(client, written(result, all))
+  if (outcome.kind === 'error') {
+    return 'Enregistrement impossible'
+  }
+  return ''
+}
+
+function written(valid: Valid, all: News[]): News {
+  const { title, text, bannerUntil } = valid
+  if (existing) {
+    return { ...existing, title, text, bannerUntil }
+  }
+  const taken = all.map((item) => item.slug)
+  return { slug: slug(title, taken), title, text, bannerUntil, published: new Date().toISOString() }
+}
+
+function editedNews(feed: Feed): News | undefined {
+  if (feed.kind === 'outage') {
+    return undefined
+  }
+  return feed.news.find((item) => item.slug === edited)
+}
+
+function heading(): string {
+  if (existing) {
+    return 'Modifier'
+  }
+  return 'Nouvelle actu'
+}
+
+function raw(form: FormData, name: string): string {
+  return String(form.get(name) ?? '')
+}
+---
+
+<AdminPage title="Actu">
+  <a class="home" href="/admin"><span aria-hidden="true">←</span> Actus</a>
+  <section aria-labelledby="edit">
+    <h1 id="edit">{heading()}</h1>
+    <form method="post">
+      <label>Titre <input name="title" value={fields.title} maxlength="80" required /></label>
+      <label>Texte <textarea name="text" rows="8" maxlength="2000" required>{fields.text}</textarea></label>
+      <label>Bandeau jusqu'au <input type="date" name="bannerUntil" value={fields.bannerUntil} min={today} required /></label>
+      {problem && <p class="problem">{problem}</p>}
+      <button class="button" type="submit">Publier</button>
+    </form>
+  </section>
+</AdminPage>
