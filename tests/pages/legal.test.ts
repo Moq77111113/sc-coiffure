@@ -36,6 +36,17 @@ test('FooterLinksToEveryPage', async () => {
   expect(html).toContain('href="/confidentialite"')
 })
 
+test('FooterSignsWithSalonDetails', async () => {
+  const html = (await render(MentionsLegales, '/mentions-legales')).match(/<footer.*<\/footer>/s)?.[0] ?? ''
+  expect(html).toContain('5 Av. Garibaldi')
+  expect(html).toContain('83500 La Seyne-sur-Mer')
+  expect(html).toContain('href="tel:+33988048576"')
+  expect(html).toContain('href="https://www.instagram.com/sccoiffure83/"')
+  expect(html).toContain('href="https://www.planity.com/sc-coiffure-83500-la-seyne-sur-mer"')
+  expect(html).toMatch(/<svg[^>]*class="logomark"/)
+  expect(html).toContain(`© ${new Date().getFullYear()} SC Coiffure`)
+})
+
 test('OldLegalUrlsRedirect', () => {
   const toml = readFileSync('netlify.toml', 'utf8')
   expect(toml).toMatch(/from = "\/legal"\s+to = "\/mentions-legales"\s+status = 301/)
