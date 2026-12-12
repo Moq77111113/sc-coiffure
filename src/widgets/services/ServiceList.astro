@@ -6,7 +6,7 @@ const list = steps()
 ---
 
 <ol class="steps">
-  {list.map((step, index) => <ServiceItem step={step} position={index + 1} count={list.length} />)}
+  {list.map((step, index) => <ServiceItem step={step} position={index + 1} />)}
 </ol>
 
 <style>
