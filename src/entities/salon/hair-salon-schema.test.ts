@@ -62,7 +62,7 @@ test('SchemaServesNeighbourTowns', () =>
 test('SchemaKnowsBrands', () =>
   expect(schema.knowsAbout).toEqual([
     'Coloration L’Oréal Professionnel INOA',
-    'Soins brillance Color Wow',
+    'Coiffants Color Wow',
     'Lisseurs et brushing ghd',
   ]))
 

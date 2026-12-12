@@ -2,8 +2,8 @@ import type { Craft } from './salon'
 
 const labels: Record<Craft, string> = {
   coiffure: 'Coiffure',
-  ongles: 'Ongles',
-  esthetique: 'Esthétique',
+  ongles: 'Manucure',
+  esthetique: 'Beauté',
 }
 
 export function craftLabel(craft: Craft): string {

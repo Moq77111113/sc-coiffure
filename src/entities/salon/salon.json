@@ -21,7 +21,7 @@
       "craft": "ongles",
       "business": "Nails by Jadou",
       "link": "https://www.planity.com/nails-by-jadou-chez-sc-coiffure-manucure-japonaise-russe-83500-la-seyne-sur-mer",
-      "profiles": [{ "label": "Instagram @nailsbyjadouu", "link": "https://www.instagram.com/nailsbyjadouu/" }]
+      "profiles": [{ "label": "@nailsbyjadouu", "link": "https://www.instagram.com/nailsbyjadouu/" }]
     },
     {
       "kind": "independent",
@@ -29,7 +29,7 @@
       "craft": "esthetique",
       "business": "DS Beauté Zen",
       "link": "https://www.dsbeautezen.fr/",
-      "profiles": []
+      "profiles": [{ "label": "@dsbeautezen", "link": "https://www.instagram.com/dsbeautezen/" }]
     }
   ]
 }

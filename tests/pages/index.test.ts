@@ -73,7 +73,7 @@ test('ExperienceShowsStillsWithAlt', async () => {
   expect(stills.map((match) => match[1])).toEqual(
     ['coupe', 'couleur', 'balayage', 'brillance', 'ongles', 'esthetique'].map((step) => `/stills/${step}.webp`),
   )
-  expect(stills[0]?.[2]).toBe('Mèche brun expresso, grande boucle')
+  expect(stills[0]?.[2]).toBe('Mèche brune bouclée')
 })
 
 test('ExperienceLoadsStillsOnlyWhenShown', async () => {
@@ -93,7 +93,7 @@ test('IndexOrdersSections', async () => {
 
 test('IndexListsEveryService', async () => {
   const html = await page()
-  for (const name of ['Coupe', 'Couleur', 'Balayage', 'Brillance', 'Ongles', 'Esthétique']) {
+  for (const name of ['Coupe', 'Couleur', 'Balayage', 'Brillance', 'Manucure', 'Beauté']) {
     expect(html).toContain(`>${name}<`)
   }
 })
@@ -106,7 +106,7 @@ test('IndexTitleLeadsWithLocalQuery', async () => {
 test('IndexDescriptionNamesServices', async () => {
   const html = await page()
   expect(html).toContain(
-    '<meta name="description" content="Salon de coiffure sur le port de La Seyne-sur-Mer : coupe, couleur, balayage, soins Color Wow, ongles et esthétique. Réservation en ligne.">',
+    '<meta name="description" content="Salon de coiffure sur le port de La Seyne-sur-Mer : coupe, couleur, balayage, coiffants Color Wow, manucure et beauté. Réservation en ligne.">',
   )
 })
 
@@ -115,7 +115,7 @@ test('IndexListsBrands', async () => {
   expect(html).toContain('>L’Oréal Professionnel<')
   expect(html).toContain('>Coloration INOA, sans ammoniaque<')
   expect(html).toContain('>Color Wow<')
-  expect(html).toContain('>Soins brillance, en vente au salon<')
+  expect(html).toContain('>Coiffants brillance, en vente au salon<')
   expect(html).toContain('>ghd<')
   expect(html).toContain('>Lisseurs et brushing<')
   expect(html).not.toContain('Subtil')
@@ -128,10 +128,13 @@ test('IndexShowsStartingPrices', async () => {
   expect(html).toContain('dès 62\u00a0€')
 })
 
-test('IndexNamesIndependents', async () => {
+test('IndexNamesPartners', async () => {
   const html = await page()
-  expect(html).toContain('Avec Jade, indépendante au salon')
-  expect(html).toContain('Avec Diana, indépendante au salon')
+  expect(html).toContain('Avec notre partenaire Jade')
+  expect(html).toContain('Avec notre partenaire Diana')
+  expect(team(html)).toContain('Manucure, notre partenaire')
+  expect(team(html)).toContain('Beauté, notre partenaire')
+  expect(html).not.toContain('indépendante')
 })
 
 test('IndexNeverClaimsWalkIns', async () => {
@@ -152,7 +155,8 @@ test('IndexLinksIndependentPages', async () => {
   expect(html).toMatch(
     /<a[^>]*href="https:\/\/www\.planity\.com\/nails-by-jadou-chez-sc-coiffure-manucure-japonaise-russe-83500-la-seyne-sur-mer"[^>]*>Nails by Jadou<\/a>/,
   )
-  expect(html).toMatch(/<a[^>]*href="https:\/\/www\.instagram\.com\/nailsbyjadouu\/"[^>]*>Instagram @nailsbyjadouu<\/a>/)
+  expect(html).toMatch(/<a[^>]*href="https:\/\/www\.instagram\.com\/nailsbyjadouu\/"[^>]*>@nailsbyjadouu<\/a>/)
+  expect(html).toMatch(/<a[^>]*href="https:\/\/www\.instagram\.com\/dsbeautezen\/"[^>]*>@dsbeautezen<\/a>/)
   expect(html).toMatch(/<a[^>]*href="https:\/\/www\.dsbeautezen\.fr\/"[^>]*>DS Beauté Zen<\/a>/)
 })
 

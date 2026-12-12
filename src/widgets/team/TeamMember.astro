@@ -8,7 +8,7 @@ const { member } = Astro.props
 
 function role(member: Member): string {
   if (member.kind === 'independent') {
-    return `${craftLabel(member.craft)}, indépendante au salon`
+    return `${craftLabel(member.craft)}, notre partenaire`
   }
   return craftLabel(member.craft)
 }
