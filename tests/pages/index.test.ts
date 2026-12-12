@@ -1,14 +1,22 @@
-import { experimental_AstroContainer } from 'astro/container'
-import { expect, test } from 'vitest'
+import { beforeAll, expect, inject, test } from 'vitest'
 import { weeklyHours } from '~/entities/opening/weekly-hours'
-import Index from '~/pages/index.astro'
+import { resetNews } from '../supabase/local-supabase'
+
+beforeAll(resetNews)
 
 async function page(): Promise<string> {
-  const container = await experimental_AstroContainer.create({
-    astroConfig: { site: 'https://sccoiffure83.fr' },
-  })
-  return container.renderToString(Index, { request: new Request('https://sccoiffure83.fr/') })
+  const response = await fetch(inject('site'))
+  return response.text()
 }
+
+test('HomeShowsCurrentNewsBanner', async () => {
+  const html = await page()
+  const banner = html.match(/<a class="news-banner"[^>]*href="\/actus\/ouverture-samedi".*?<\/a>/s)?.[0] ?? ''
+  expect(banner).toContain('Ouvert le samedi')
+  expect(banner).toContain('Le salon ouvre le samedi.')
+  expect(banner).not.toContain('Actu<')
+  expect(html).not.toContain('Fermé en août')
+})
 
 function section(html: string, marker: string): string {
   const start = html.search(new RegExp(`<section[^>]*${marker}`))
