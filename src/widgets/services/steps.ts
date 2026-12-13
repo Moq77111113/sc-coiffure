@@ -12,11 +12,11 @@ type Independent = Extract<Member, { kind: 'independent' }>
 export function steps(): Step[] {
   return [
     treatment('coupe', 'Coupe', 'Shampooing, coupe, brushing', 'Shampooing coupe brushing'),
-    treatment('couleur', 'Couleur', 'Avec ou sans ammoniaque', 'Shampooing coupe couleur avec ammoniaque'),
-    treatment('balayage', 'Balayage', 'Pointes éclaircies, soin compris', 'Shampooing coupe balayage soin'),
+    treatment('couleur', 'Couleur', 'Coloration, coupe et brushing', 'Shampooing coupe couleur avec ammoniaque'),
+    treatment('balayage', 'Balayage', '	Éclaircissement et soin', 'Shampooing coupe balayage soin'),
     { kind: 'product', look: 'brillance', name: 'Brillance', line: 'Coiffants Color Wow, en vente au salon' },
-    independent('ongles', 'Manucure', 'ongles'),
-    independent('esthetique', 'Beauté', 'esthetique'),
+    independent('ongles', 'Prothésiste ongulaire', 'ongles'),
+    independent('esthetique', 'Soins esthétiques', 'esthetique'),
   ]
 }
 
