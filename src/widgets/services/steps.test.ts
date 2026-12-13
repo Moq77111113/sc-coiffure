@@ -9,8 +9,8 @@ test('StepsFollowSpecOrder', () =>
     'Couleur',
     'Balayage',
     'Brillance',
-    'Manucure',
-    'Beauté',
+    'Prothésiste ongulaire',
+    'Soins esthétiques',
   ]))
 
 test('StepsNameTheLookThatIllustratesThem', () =>

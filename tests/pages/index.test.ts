@@ -94,20 +94,20 @@ test('IndexOrdersSections', async () => {
 
 test('IndexListsEveryService', async () => {
   const html = await page()
-  for (const name of ['Coupe', 'Couleur', 'Balayage', 'Brillance', 'Manucure', 'Beauté']) {
+  for (const name of ['Coupe', 'Couleur', 'Balayage', 'Brillance', 'Prothésiste ongulaire', 'Esthéticienne']) {
     expect(html).toContain(`>${name}<`)
   }
 })
 
 test('IndexTitleLeadsWithLocalQuery', async () => {
   const html = await page()
-  expect(html).toContain('<title>Coiffeur à La Seyne-sur-Mer · SC Coiffure, salon sur le port</title>')
+  expect(html).toContain('<title>SC Coiffure | Salon de coiffure à La Seyne-sur-Mer</title>')
 })
 
 test('IndexDescriptionNamesServices', async () => {
   const html = await page()
   expect(html).toContain(
-    '<meta name="description" content="Salon de coiffure sur le port de La Seyne-sur-Mer : coupe, couleur, balayage, coiffants Color Wow, manucure et beauté. Réservation en ligne.">',
+    '<meta name="description" content="Salon de coiffure sur le port de La Seyne-sur-Mer : coupe, couleur, balayage, coiffants Color Wow, Prothésiste ongulaire et Esthéticienne. Réservation en ligne.">',
   )
 })
 
@@ -133,8 +133,8 @@ test('IndexNamesPartners', async () => {
   const html = await page()
   expect(html).toContain('Avec notre partenaire Jade')
   expect(html).toContain('Avec notre partenaire Diana')
-  expect(team(html)).toContain('Manucure, notre partenaire')
-  expect(team(html)).toContain('Beauté, notre partenaire')
+  expect(team(html)).toContain('Prothésiste ongulaire, notre partenaire')
+  expect(team(html)).toContain('Esthéticienne, notre partenaire')
   expect(html).not.toContain('indépendante')
 })
 
